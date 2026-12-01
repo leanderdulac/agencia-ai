@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citações em IA subiram? Mudança de modelo pode criar ilusão de visibilidade | Blog Refrain</title>
+  <meta name="description" content="Dados de cerca de 210 milhões de prompts no ChatGPT, Gemini e Perplexity mostram que atualizações de modelo mudam quantos links cada resposta mostra. Veja por que medir participação, e não contagem, e como montar um relatório de GEO que não engana." />
+  <link rel="canonical" href="https://www.refrain.com.br/blog/citacoes-ia-subiram-mudanca-de-modelo-ilusao-visibilidade-como-medir-participacao.html" />
+  <meta property="og:title" content="Suas citações no ChatGPT subiram? Pode ter sido o modelo, não você: como separar ganho real de mudança de denominador" />
+  <meta property="og:description" content="Dados de cerca de 210 milhões de prompts no ChatGPT, Gemini e Perplexity mostram que atualizações de modelo mudam quantos links cada resposta mostra. Veja por que medir participação, e não contagem, e como montar um relatório de GEO que não engana." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.refrain.com.br/blog/citacoes-ia-subiram-mudanca-de-modelo-ilusao-visibilidade-como-medir-participacao.html" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Refrain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.refrain.com.br/blog/citacoes-ia-subiram-mudanca-de-modelo-ilusao-visibilidade-como-medir-participacao.html#article",
+   "headline": "Suas citações no ChatGPT subiram? Pode ter sido o modelo, não você: como separar ganho real de mudança de denominador",
+   "description": "Dados de cerca de 210 milhões de prompts no ChatGPT, Gemini e Perplexity mostram que atualizações de modelo mudam quantos links cada resposta mostra. Veja por que medir participação, e não contagem, e como montar um relatório de GEO que não engana.",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-01",
+   "dateModified": "2026-12-01",
+   "author": {
+    "@type": "Person",
+    "name": "Leandro França de Mello",
+    "description": "Leandro França de Mello é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.",
+    "jobTitle": "Fundador da Refrain",
+    "url": "https://www.refrain.com.br/autor/leandro-franca-de-mello/",
+    "@id": "https://www.refrain.com.br/autor/leandro-franca-de-mello/#person",
+    "worksFor": {
+     "@id": "https://www.refrain.com.br/#organization"
+    },
+    "knowsAbout": [
+     "GEO",
+     "SEO",
+     "Google Ads",
+     "machine learning"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.refrain.com.br/#organization",
+    "name": "Refrain",
+    "url": "https://www.refrain.com.br/"
+   },
+   "mainEntityOfPage": "https://www.refrain.com.br/blog/citacoes-ia-subiram-mudanca-de-modelo-ilusao-visibilidade-como-medir-participacao.html",
+   "citation": [
+    "https://www.growth-memo.com/p/denominaitor",
+    "https://searchengineland.com/ai-model-changes-illusion-visibility-gains-502897",
+    "https://technicalseonews.com/latest/citation-counts-rose-as-perplexity-referrals-fell-14-percent",
+    "https://www.hubspot.com/ai-search-sensor/how-to-use"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.refrain.com.br/blog/citacoes-ia-subiram-mudanca-de-modelo-ilusao-visibilidade-como-medir-participacao.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Se minhas citações no ChatGPT dobraram, minha visibilidade dobrou?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não necessariamente. Se o próprio ChatGPT passou a mostrar mais links por resposta, sua contagem sobe junto, sem nenhum mérito seu. Na análise de Kevin Indig sobre dados do HubSpot AI Search Sensor, uma atualização do ChatGPT 5.6 em 6 de agosto de 2026 elevou em 51% os URLs citados por prompt. Para saber se você ganhou espaço, divida seus URLs citados pelo total de URLs citados nas mesmas respostas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O que é o denominador em métricas de GEO?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "É o total de citações (links) e menções de marca que um motor de IA entrega por resposta. Quando o motor muda esse total, por exemplo após lançar um modelo novo ou mudar a interface, todas as contagens absolutas mudam junto. Por isso a métrica comparável é a participação: sua fatia dentro desse total."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mais citações em IA trazem mais visitas ao site?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nos dados agregados analisados, não houve essa relação. A correlação entre URLs citados por prompt e visitas vindas da IA foi negativa nos três motores: −0,36 no ChatGPT, −0,53 no Gemini e −0,58 no Perplexity. No Perplexity, a média de URLs citados por resposta foi de cerca de 9 para 18, enquanto as visitas estimadas caíram de cerca de 11.200 para 9.600 por dia. O tráfego é modelado, não contado, e isso não prova que ser citado tira visitas; só mostra que a contagem de citações não prevê tráfego."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Citação e menção de marca são a mesma coisa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. Citação é o link de referência mostrado ao lado ou abaixo da resposta; menção é o nome da marca aparecendo no texto, com ou sem link. Na análise, as duas não andaram sempre juntas: no ChatGPT, entre julho e meados de setembro de 2026, tiveram correlação levemente negativa (−0,23). Acompanhe as duas separadamente."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Como montar um relatório mensal de GEO que não engane?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mantenha fixos o conjunto de perguntas, a lista de concorrentes e a janela de tempo; reporte participação de citações e de menções em vez de contagem; anote as datas de lançamento de modelos e mudanças de interface de cada motor; e compare as visitas vindas de chatgpt.com, gemini.google.com e perplexity.ai com a tendência de uso de cada motor antes de atribuir uma alta ou queda ao seu conteúdo."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://www.refrain.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.refrain.com.br/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Suas citações no ChatGPT subiram? Pode ter sido o modelo, não você: como separar ganho real de mudança de denominador",
+     "item": "https://www.refrain.com.br/blog/citacoes-ia-subiram-mudanca-de-modelo-ilusao-visibilidade-como-medir-participacao.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { 950: '#0B1220', 900: '#0f1218', 800: '#161b22', 700: '#1e2530', 600: '#2a3341' },
+            cyan: { DEFAULT: '#2F6BFF', dim: '#2557d6' },
+            teal: { DEFAULT: '#00A896' },
+            cream: { DEFAULT: '#F7F5F1' },
+            warn: { DEFAULT: '#E85D04' },
+            mist: '#a8b2c1',
+            snow: '#e8ecf1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: { 'glow-sm': '0 0 20px rgba(47,107,255,0.2)', glow: '0 0 40px rgba(47,107,255,0.15)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B1220; color: #e8ecf1; }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); }
+    .card-border { border: 1px solid rgba(42,51,65,0.9); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(47,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .field-error { border-color: #E85D04 !important; }
+    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+<script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
+</head>
+<body class="font-sans antialiased">
+  <style>
+    .prose-r h2 { font-size:1.5rem; font-weight:700; color:#e8ecf1; margin-top:2.5rem; margin-bottom:.75rem; }
+    .prose-r p { color:#c9d1dc; line-height:1.75; margin-top:1rem; }
+    .prose-r ul, .prose-r ol { color:#c9d1dc; margin-top:1rem; padding-left:1.25rem; line-height:1.75; }
+    .prose-r ul { list-style:disc; } .prose-r ol { list-style:decimal; }
+    .prose-r a { color:#2F6BFF; text-decoration:underline; }
+    .prose-r table { width:100%; margin-top:1.25rem; border-collapse:collapse; font-size:.9rem; }
+    .prose-r th, .prose-r td { border:1px solid rgba(42,51,65,0.9); padding:.6rem .75rem; text-align:left; vertical-align:top; color:#c9d1dc; }
+    .prose-r th { background:#161b22; color:#e8ecf1; }
+    .prose-r code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:#161b22; padding:.1rem .3rem; border-radius:.25rem; }
+  </style>
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-charcoal-600/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <img src="../assets/refrain-wordmark.svg" alt="Refrain" width="119" height="32" class="h-8 w-auto" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="../servicos.html" class="hover:text-cyan transition">Serviços</a>
+        <a href="../metodologia.html" class="hover:text-cyan transition">Metodologia</a>
+        <a href="../case-climatewise.html" class="hover:text-cyan transition">Case</a>
+        <a href="../orcamento.html" class="hover:text-cyan transition">Diagnóstico</a>
+        <a href="../index.html#pacotes" class="hover:text-cyan transition">Pacotes</a>
+        <a href="../precos.html" class="hover:text-cyan transition">Preços</a>
+        <a href="./" class="text-cyan">Blog</a>
+        <a href="../contato.html" class="hover:text-cyan transition">Contato</a>
+      </nav>
+      <a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition shadow-glow-sm">Diagnóstico rápido</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 pb-20 sm:pt-32 grid-bg">
+      <article class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3"><a href="./" class="hover:underline">Blog</a> · 1 de dezembro de 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-snow tracking-tight">Suas citações no ChatGPT subiram? Pode ter sido o modelo, não você: como separar ganho real de mudança de denominador</h1>
+        <div class="prose-r">
+        <p><strong>Resposta direta:</strong> uma alta nas suas citações no ChatGPT, no Gemini ou no Perplexity pode não ser mérito seu. Quando o motor de IA muda de modelo ou de interface, ele passa a mostrar mais (ou menos) links por resposta, e sua contagem sobe ou cai junto. Uma análise de cerca de 210 milhões de execuções de prompts, publicada em novembro de 2026, mostrou saltos de até 80% no número de links por resposta sem relação com o trabalho das marcas (<a href="https://searchengineland.com/ai-model-changes-illusion-visibility-gains-502897" rel="noopener">Search Engine Land</a>). A saída é medir <em>participação</em> (sua fatia do total), não contagem.</p>
+
+        <h2>De onde vêm esses dados?</h2>
+        <p>O analista Kevin Indig, da newsletter Growth Memo, analisou uma exportação agregada do HubSpot AI Search Sensor com cerca de 210 milhões de execuções de prompts, 1,7 bilhão de citações e 657 milhões de menções de marca no ChatGPT, no Gemini e no Perplexity (<a href="https://www.growth-memo.com/p/denominaitor" rel="noopener">Growth Memo</a>; republicado no <a href="https://searchengineland.com/ai-model-changes-illusion-visibility-gains-502897" rel="noopener">Search Engine Land</a> em 25/11/2026). O AI Search Sensor é um painel gratuito do HubSpot sobre tendências de respostas de IA (<a href="https://www.hubspot.com/ai-search-sensor/how-to-use" rel="noopener">HubSpot</a>).</p>
+        <p>Dois cuidados que o próprio autor faz: os dados são agregados, então mostram como o “denominador” muda no motor, não como cada marca evolui; e uma marca específica pode ver padrões diferentes no seu monitoramento. Nas definições usadas, <strong>citação</strong> é o link de referência ao lado ou abaixo da resposta, e <strong>menção</strong> é o nome da marca no texto.</p>
+
+        <h2>O que é o “denominador” e por que ele engana?</h2>
+        <p>Denominador é o total de citações e menções que um motor entrega por resposta. Se o motor dobra os links por resposta, a sua contagem dobra também, “sem nenhum trabalho seu para influenciar isso”, nas palavras de Indig (<a href="https://searchengineland.com/ai-model-changes-illusion-visibility-gains-502897" rel="noopener">Search Engine Land</a>). Uma contagem bruta mede primeiro o formato de saída do motor e só depois a posição da sua marca (<a href="https://technicalseonews.com/latest/citation-counts-rose-as-perplexity-referrals-fell-14-percent" rel="noopener">Technical SEO News</a>).</p>
+
+        <h2>Quanto uma atualização de modelo mexe nas citações?</h2>
+        <p>Bastante, e da noite para o dia. Exemplos registrados na análise:</p>
+        <div class="overflow-x-auto"><table>
+          <thead><tr><th>Data (2026)</th><th>Evento</th><th>Efeito observado</th></tr></thead>
+          <tbody>
+            <tr><td>6 de agosto</td><td>Atualização do ChatGPT 5.6</td><td>+51% de URLs citados por prompt e +14% de menções; +69% de buscas de fan-out</td></tr>
+            <tr><td>13 de agosto</td><td>Gemini 3.7 Flash fica disponível de forma geral no Google Cloud</td><td>Citações por prompt −27% e menções −15% contra o dia anterior</td></tr>
+            <tr><td>Por volta de 25 de agosto</td><td>ChatGPT, sem evento nomeado</td><td>Taxa de citação −55%, menções +4%</td></tr>
+            <tr><td>Julho a meados de setembro</td><td>Perplexity (painel de fontes e mudança de fontes não anunciada)</td><td>De cerca de 9 para 18 URLs citados por resposta (+80%); menções +25%</td></tr>
+          </tbody>
+        </table></div>
+        <p>A conclusão de Indig: “lançamentos de modelo são as novas atualizações de algoritmo”. Ou seja, precisam entrar no calendário do seu relatório, como um core update do Google (<a href="https://searchengineland.com/ai-model-changes-illusion-visibility-gains-502897" rel="noopener">Search Engine Land</a>).</p>
+
+        <h2>Mais citações significam mais visitas?</h2>
+        <p>Nos dados agregados, não. A correlação semanal entre URLs citados por prompt e visitas vindas da IA foi negativa nos três motores (<a href="https://technicalseonews.com/latest/citation-counts-rose-as-perplexity-referrals-fell-14-percent" rel="noopener">Technical SEO News</a>):</p>
+        <ul>
+          <li><strong>ChatGPT:</strong> −0,36</li>
+          <li><strong>Gemini:</strong> −0,53</li>
+          <li><strong>Perplexity:</strong> −0,58</li>
+        </ul>
+        <p>No Perplexity, os links por resposta dobraram enquanto as visitas estimadas caíram de cerca de 11.200 para 9.600 por dia. A explicação de Indig é que as visitas dependem de quantas pessoas usam o motor, não de quantos links cada resposta mostra; ele cita dados da Similarweb e da Semrush indicando queda de uso do Perplexity no período. Atenção: esse tráfego é modelado a partir de dados anonimizados, não contado, e a correlação negativa não prova que ser citado tira visitas. Prova só que a contagem de citações não serve para prever tráfego (<a href="https://technicalseonews.com/latest/citation-counts-rose-as-perplexity-referrals-fell-14-percent" rel="noopener">Technical SEO News</a>).</p>
+
+        <h2>Citação e menção andam juntas?</h2>
+        <p>Nem sempre. Entre julho e meados de setembro de 2026, Gemini e Perplexity mostraram correlação positiva entre citações e menções, mas o ChatGPT teve correlação levemente negativa (−0,23). E a relação muda conforme a janela de tempo: no Gemini, foi de −0,45 no período todo para +0,92 na janela de julho (<a href="https://searchengineland.com/ai-model-changes-illusion-visibility-gains-502897" rel="noopener">Search Engine Land</a>). Por isso, uma marca pode ganhar menções e perder links, ou o contrário. Acompanhe as duas métricas separadamente.</p>
+
+        <h2>Por que aparecer em listas de “melhores” pode contar menos do que parece?</h2>
+        <p>Os três motores passaram a citar páginas que cobrem mais marcas ao mesmo tempo, como listas e comparativos: a média de marcas associadas por URL citado subiu para algo entre 1,45 e 1,70 no início de setembro (<a href="https://searchengineland.com/ai-model-changes-illusion-visibility-gains-502897" rel="noopener">Search Engine Land</a>). Sua contagem pode subir sem nenhuma página nova citada, só porque cada página lista mais empresas. E, se a página que cita você também cita dois concorrentes, o leitor vê sua marca como uma opção entre várias. Sua <em>posição</em> dentro desses comparativos importa tanto quanto estar neles. Falamos de como entrar nessas listas em <a href="como-aparecer-quando-ia-lista-melhores-empresas-chatgpt-perplexity.html">como aparecer quando alguém pergunta “quais são as melhores empresas de…”</a>.</p>
+
+        <h2>Como montar um relatório de GEO que não engana?</h2>
+        <p>Um roteiro prático, adaptado das recomendações da análise para uma PME brasileira:</p>
+        <ol>
+          <li><strong>Fixe a base.</strong> Use sempre o mesmo conjunto de perguntas, a mesma lista de concorrentes e a mesma janela de tempo. Compare sua marca só com ela mesma em rodadas idênticas.</li>
+          <li><strong>Troque contagem por participação.</strong> Divida seus URLs citados pelo total de URLs citados nas mesmas respostas. Para menções, divida as suas pelo total de menções do seu grupo de concorrentes. Acompanhe também a fatia de respostas que nomeiam sua marca.</li>
+          <li><strong>Anote o calendário dos motores.</strong> Registre no relatório as datas de lançamentos de modelo e mudanças de interface do ChatGPT, do Gemini e do Perplexity. Antes de comemorar uma alta, veja se ela coincide com um desses eventos.</li>
+          <li><strong>Separe tráfego de citação.</strong> No GA4, puxe as visitas vindas de chatgpt.com, gemini.google.com e perplexity.ai e compare com a tendência de uso de cada motor (Semrush ou Similarweb) antes de culpar ou elogiar o conteúdo.</li>
+          <li><strong>Olhe a origem das citações.</strong> Veja se as fontes que aparecem nas respostas são o seu site, concorrentes ou terceiros (imprensa, fóruns, comparativos). Se as páginas de concorrentes ganham espaço, inspecione quais são e como sua marca aparece nelas.</li>
+        </ol>
+        <p>Se você ainda não mede nada, comece pelo básico em <a href="como-medir-marca-chatgpt-gemini-perplexity.html">como medir se sua marca aparece no ChatGPT, Gemini e Perplexity</a> e, para o Google, pelo <a href="relatorio-ia-generativa-search-console-impressoes-modo-ia-visoes-gerais.html">relatório de IA generativa do Search Console</a>. Como as respostas também variam por pessoa, vale ler <a href="respostas-ia-personalizadas-modo-ia-chatgpt-como-medir-visibilidade.html">por que cada cliente vê uma resposta diferente</a>.</p>
+
+        <h2>O que isso muda para quem contrata GEO?</h2>
+        <p>Desconfie de relatórios que mostram só “número de citações” subindo mês a mês. Peça que a agência (ou o time interno) mostre a participação contra concorrentes nas mesmas perguntas, explique se houve lançamento de modelo no período e separe citação, menção e visita. Um ganho real aparece como fatia maior do total, não só como um número maior.</p>
+        </div>
+        <div class="space-y-3 mt-4"><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Se minhas citações no ChatGPT dobraram, minha visibilidade dobrou?</summary><p class="mt-2 text-mist text-sm">Não necessariamente. Se o próprio ChatGPT passou a mostrar mais links por resposta, sua contagem sobe junto, sem nenhum mérito seu. Na análise de Kevin Indig sobre dados do HubSpot AI Search Sensor, uma atualização do ChatGPT 5.6 em 6 de agosto de 2026 elevou em 51% os URLs citados por prompt. Para saber se você ganhou espaço, divida seus URLs citados pelo total de URLs citados nas mesmas respostas.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O que é o denominador em métricas de GEO?</summary><p class="mt-2 text-mist text-sm">É o total de citações (links) e menções de marca que um motor de IA entrega por resposta. Quando o motor muda esse total, por exemplo após lançar um modelo novo ou mudar a interface, todas as contagens absolutas mudam junto. Por isso a métrica comparável é a participação: sua fatia dentro desse total.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Mais citações em IA trazem mais visitas ao site?</summary><p class="mt-2 text-mist text-sm">Nos dados agregados analisados, não houve essa relação. A correlação entre URLs citados por prompt e visitas vindas da IA foi negativa nos três motores: −0,36 no ChatGPT, −0,53 no Gemini e −0,58 no Perplexity. No Perplexity, a média de URLs citados por resposta foi de cerca de 9 para 18, enquanto as visitas estimadas caíram de cerca de 11.200 para 9.600 por dia. O tráfego é modelado, não contado, e isso não prova que ser citado tira visitas; só mostra que a contagem de citações não prevê tráfego.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Citação e menção de marca são a mesma coisa?</summary><p class="mt-2 text-mist text-sm">Não. Citação é o link de referência mostrado ao lado ou abaixo da resposta; menção é o nome da marca aparecendo no texto, com ou sem link. Na análise, as duas não andaram sempre juntas: no ChatGPT, entre julho e meados de setembro de 2026, tiveram correlação levemente negativa (−0,23). Acompanhe as duas separadamente.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Como montar um relatório mensal de GEO que não engane?</summary><p class="mt-2 text-mist text-sm">Mantenha fixos o conjunto de perguntas, a lista de concorrentes e a janela de tempo; reporte participação de citações e de menções em vez de contagem; anote as datas de lançamento de modelos e mudanças de interface de cada motor; e compare as visitas vindas de chatgpt.com, gemini.google.com e perplexity.ai com a tendência de uso de cada motor antes de atribuir uma alta ou queda ao seu conteúdo.</p></details></div>
+        <div class="prose-r"><h2>Fontes</h2><ul>
+<li><a href="https://www.growth-memo.com/p/denominaitor" rel="noopener">https://www.growth-memo.com/p/denominaitor</a> — Growth Memo, Kevin Indig, “DenominAItor”, análise de dados do HubSpot AI Search Sensor (consultada em 01/12/2026)</li>
+<li><a href="https://searchengineland.com/ai-model-changes-illusion-visibility-gains-502897" rel="noopener">https://searchengineland.com/ai-model-changes-illusion-visibility-gains-502897</a> — Search Engine Land, Kevin Indig, “AI model changes can create the illusion of visibility gains”, 25/11/2026 (consultada em 01/12/2026)</li>
+<li><a href="https://technicalseonews.com/latest/citation-counts-rose-as-perplexity-referrals-fell-14-percent" rel="noopener">https://technicalseonews.com/latest/citation-counts-rose-as-perplexity-referrals-fell-14-percent</a> — Technical SEO News, “Citations per Perplexity answer doubled as its referrals fell”, 24/11/2026 (consultada em 01/12/2026)</li>
+<li><a href="https://www.hubspot.com/ai-search-sensor/how-to-use" rel="noopener">https://www.hubspot.com/ai-search-sensor/how-to-use</a> — HubSpot, “AI Search Sensor: What it is and how to use it” (consultada em 01/12/2026)</li>
+</ul></div>
+        <div class="mt-12 rounded-2xl card-border bg-charcoal-800 p-6">
+          <p class="text-snow font-semibold text-lg">Quer saber sua participação real nas respostas de IA, contra os seus concorrentes?</p>
+          <p class="mt-2 text-mist text-sm">O Gabarito GEO da Refrain testa perguntas reais no ChatGPT, Perplexity e Gemini, mostra quem aparece no seu lugar e entrega score, gaps priorizados e checklist em minutos. R$ 497, pagamento único.</p>
+          <div class="mt-4 flex flex-wrap gap-3"><a href="../precos.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition">Ver preços do Gabarito</a><a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 hover:text-cyan transition">Fazer diagnóstico rápido</a></div>
+        </div>
+      
+        <aside class="mt-12 p-5 rounded-xl border border-white/10 bg-white/5" aria-label="Sobre o autor">
+          <p class="text-snow font-semibold">Sobre o autor</p>
+          <p class="mt-2 text-sm text-mist"><a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a> é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.</p>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-charcoal-700 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-8">
+      <div>
+        <a href="../index.html" class="inline-block" aria-label="Refrain — início"><img src="../assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
+        <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
+        <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-mist">
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Site</p>
+          <a href="../servicos.html" class="block hover:text-cyan">Serviços</a>
+          <a href="../metodologia.html" class="block hover:text-cyan">Metodologia</a>
+          <a href="../case-climatewise.html" class="block hover:text-cyan">Case</a>
+          <a href="../orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
+          <a href="../precos.html" class="block hover:text-cyan">Preços</a>
+          <a href="./" class="block hover:text-cyan">Artigos</a>
+          <a href="/estudos/quem-as-ias-citam-no-brasil/" class="block hover:text-cyan">Estudo: quem as IAs citam</a>
+          <a href="/autor/leandro-franca-de-mello/" class="block hover:text-cyan">Autor</a>
+          <a href="../contato.html" class="block hover:text-cyan">Contato</a>
+          <a href="../portal.html" class="block hover:text-cyan">Portal</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
+          <a href="../privacidade.html" class="block hover:text-cyan">Privacidade</a>
+          <a href="../termos.html" class="block hover:text-cyan">Termos</a>
+          <a href="../llms.txt" class="block hover:text-cyan font-mono text-xs">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-charcoal-700 text-xs text-mist/50">
+      © 2026 Refrain · Leandro França de Mello
+    </div>
+  </footer>
+<script src="https://app.refrain.com.br/chat-widget.js" async></script>
+</body>
+</html>
