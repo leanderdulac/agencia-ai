@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cliques e CTR do Modo IA no Search Console: o que mudou e como usar | Blog Refrain</title>
+  <meta name="description" content="Desde 1º/12/2026, o Search Console mostra cliques e CTR vindos das Visões gerais e do Modo IA, além de grupos de consultas e participação de impressões. Veja o que cada métrica significa, os limites e um roteiro prático para PMEs." />
+  <link rel="canonical" href="https://www.refrain.com.br/blog/search-console-cliques-ctr-modo-ia-visoes-gerais-grupos-de-consultas-participacao.html" />
+  <meta property="og:title" content="Search Console agora mostra cliques do Modo IA e das Visões gerais: o que mudou em 1º de dezembro e como usar no seu site" />
+  <meta property="og:description" content="Desde 1º/12/2026, o Search Console mostra cliques e CTR vindos das Visões gerais e do Modo IA, além de grupos de consultas e participação de impressões. Veja o que cada métrica significa, os limites e um roteiro prático para PMEs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.refrain.com.br/blog/search-console-cliques-ctr-modo-ia-visoes-gerais-grupos-de-consultas-participacao.html" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Refrain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.refrain.com.br/blog/search-console-cliques-ctr-modo-ia-visoes-gerais-grupos-de-consultas-participacao.html#article",
+   "headline": "Search Console agora mostra cliques do Modo IA e das Visões gerais: o que mudou em 1º de dezembro e como usar no seu site",
+   "description": "Desde 1º/12/2026, o Search Console mostra cliques e CTR vindos das Visões gerais e do Modo IA, além de grupos de consultas e participação de impressões. Veja o que cada métrica significa, os limites e um roteiro prático para PMEs.",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-02",
+   "dateModified": "2026-12-02",
+   "author": {
+    "@type": "Person",
+    "name": "Leandro França de Mello",
+    "description": "Leandro França de Mello é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.",
+    "jobTitle": "Fundador da Refrain",
+    "url": "https://www.refrain.com.br/autor/leandro-franca-de-mello/",
+    "@id": "https://www.refrain.com.br/autor/leandro-franca-de-mello/#person",
+    "worksFor": {
+     "@id": "https://www.refrain.com.br/#organization"
+    },
+    "knowsAbout": [
+     "GEO",
+     "SEO",
+     "Google Ads",
+     "machine learning"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.refrain.com.br/#organization",
+    "name": "Refrain",
+    "url": "https://www.refrain.com.br/"
+   },
+   "mainEntityOfPage": "https://www.refrain.com.br/blog/search-console-cliques-ctr-modo-ia-visoes-gerais-grupos-de-consultas-participacao.html",
+   "citation": [
+    "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+    "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/",
+    "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+    "https://support.google.com/webmasters/answer/16984139?hl=en",
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://developers.google.com/search/docs/appearance/favorites"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.refrain.com.br/blog/search-console-cliques-ctr-modo-ia-visoes-gerais-grupos-de-consultas-participacao.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "O Search Console já mostra cliques vindos do Modo IA e das Visões gerais?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sim. Desde 1º de dezembro de 2026, o relatório de performance da IA generativa do Search Console mostra cliques e CTR médio, além das impressões, para as Visões gerais (AI Overviews) e o Modo IA. O Google diz que a novidade vale para sites no mundo todo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O que é participação de impressões (impression share) no Search Console?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "É a porcentagem das respostas de IA do Google para um grupo de consultas que incluíram pelo menos um link para o seu site. Ela aparece em faixas de 20 pontos (0–20%, 20–40%, 40–60%, 60–80%, 80–100%) e só para grupos com mais de 100 impressões."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Por que o Search Console mostra grupos de consultas e não as perguntas exatas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Porque as buscas feitas na IA tendem a ser longas, conversacionais e únicas. Segundo o Google, mostrar cada pergunta individual violaria seus padrões de privacidade, então consultas parecidas são agrupadas por tema, com grupos principais, em alta e em queda."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O relatório inclui o app Gemini ou o ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. O relatório cobre as Visões gerais e o Modo IA da Busca do Google. Ele não inclui o app Gemini, outros produtos do Google fora da Busca nem experimentos do Search Labs. ChatGPT, Perplexity e Gemini app precisam ser medidos por outras vias, como o GA4 e testes de perguntas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Por que o relatório de IA generativa não aparece para o meu site?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Normalmente porque o site ainda não recebeu impressões suficientes nos recursos de IA da Busca. Outra causa é o site ter sido excluído dos recursos de IA generativa da Busca na configuração do Search Console; nesse caso, ele não aparece nesses recursos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O que são os Favoritos do Google?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "É o novo nome que junta as Fontes preferidas da Busca e o Seguir do Discover. Quando um usuário marca seu site como favorito, seu conteúdo fica mais propenso a aparecer como link de apoio no Modo IA e nas Visões gerais para essa pessoa, com o selo “Favorito”. Escolhas antigas viram Favoritos automaticamente."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://www.refrain.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.refrain.com.br/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Search Console agora mostra cliques do Modo IA e das Visões gerais: o que mudou em 1º de dezembro e como usar no seu site",
+     "item": "https://www.refrain.com.br/blog/search-console-cliques-ctr-modo-ia-visoes-gerais-grupos-de-consultas-participacao.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { 950: '#0B1220', 900: '#0f1218', 800: '#161b22', 700: '#1e2530', 600: '#2a3341' },
+            cyan: { DEFAULT: '#2F6BFF', dim: '#2557d6' },
+            teal: { DEFAULT: '#00A896' },
+            cream: { DEFAULT: '#F7F5F1' },
+            warn: { DEFAULT: '#E85D04' },
+            mist: '#a8b2c1',
+            snow: '#e8ecf1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: { 'glow-sm': '0 0 20px rgba(47,107,255,0.2)', glow: '0 0 40px rgba(47,107,255,0.15)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B1220; color: #e8ecf1; }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); }
+    .card-border { border: 1px solid rgba(42,51,65,0.9); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(47,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .field-error { border-color: #E85D04 !important; }
+    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+<script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
+</head>
+<body class="font-sans antialiased">
+  <style>
+    .prose-r h2 { font-size:1.5rem; font-weight:700; color:#e8ecf1; margin-top:2.5rem; margin-bottom:.75rem; }
+    .prose-r p { color:#c9d1dc; line-height:1.75; margin-top:1rem; }
+    .prose-r ul, .prose-r ol { color:#c9d1dc; margin-top:1rem; padding-left:1.25rem; line-height:1.75; }
+    .prose-r ul { list-style:disc; } .prose-r ol { list-style:decimal; }
+    .prose-r a { color:#2F6BFF; text-decoration:underline; }
+    .prose-r table { width:100%; margin-top:1.25rem; border-collapse:collapse; font-size:.9rem; }
+    .prose-r th, .prose-r td { border:1px solid rgba(42,51,65,0.9); padding:.6rem .75rem; text-align:left; vertical-align:top; color:#c9d1dc; }
+    .prose-r th { background:#161b22; color:#e8ecf1; }
+    .prose-r code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:#161b22; padding:.1rem .3rem; border-radius:.25rem; }
+  </style>
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-charcoal-600/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <img src="../assets/refrain-wordmark.svg" alt="Refrain" width="119" height="32" class="h-8 w-auto" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="../servicos.html" class="hover:text-cyan transition">Serviços</a>
+        <a href="../metodologia.html" class="hover:text-cyan transition">Metodologia</a>
+        <a href="../case-climatewise.html" class="hover:text-cyan transition">Case</a>
+        <a href="../orcamento.html" class="hover:text-cyan transition">Diagnóstico</a>
+        <a href="../index.html#pacotes" class="hover:text-cyan transition">Pacotes</a>
+        <a href="../precos.html" class="hover:text-cyan transition">Preços</a>
+        <a href="./" class="text-cyan">Blog</a>
+        <a href="../contato.html" class="hover:text-cyan transition">Contato</a>
+      </nav>
+      <a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition shadow-glow-sm">Diagnóstico rápido</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 pb-20 sm:pt-32 grid-bg">
+      <article class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3"><a href="./" class="hover:underline">Blog</a> · 2 de dezembro de 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-snow tracking-tight">Search Console agora mostra cliques do Modo IA e das Visões gerais: o que mudou em 1º de dezembro e como usar no seu site</h1>
+        <div class="prose-r">
+        <p><strong>Resposta direta:</strong> desde 1º de dezembro de 2026, o Google Search Console mostra quantos <strong>cliques</strong> o seu site recebe das Visões gerais (AI Overviews) e do Modo IA, e o <strong>CTR</strong> desses recursos, ao lado das impressões que já apareciam (<a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" rel="noopener">Google Search Central</a>). O Google também começou a liberar, aos poucos, <strong>grupos de consultas</strong> e <strong>participação de impressões</strong> nas respostas de IA. Na prática, pela primeira vez dá para ver no próprio Google se aparecer na IA está gerando visitas, e em quais temas você ainda não aparece.</p>
+
+        <h2>O que mudou no Search Console em 1º de dezembro?</h2>
+        <p>O Google anunciou quatro novidades no mesmo dia (<a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" rel="noopener">Google Search Central</a>; <a href="https://blog.google/products-and-platforms/products/search/discovery-updates-insights/" rel="noopener">blog do Google</a>):</p>
+        <div class="overflow-x-auto"><table>
+          <thead><tr><th>Novidade</th><th>O que mostra</th><th>Disponibilidade</th></tr></thead>
+          <tbody>
+            <tr><td>Cliques e CTR da IA</td><td>Cliques, impressões e CTR médio vindos das Visões gerais e do Modo IA (e do Discover, no relatório próprio)</td><td>A partir de 1º/12, para sites no mundo todo</td></tr>
+            <tr><td>Grupos de consultas e participação de impressões</td><td>Temas das buscas em que seu site apareceu numa resposta de IA e a fatia dessas respostas que linkou para você</td><td>Liberação gradual, primeiro para parte dos sites</td></tr>
+            <tr><td>IA nas propriedades de plataforma</td><td>Desempenho do seu conteúdo no YouTube, Instagram, TikTok e X dentro dos recursos de IA</td><td>Para propriedades de plataforma verificadas</td></tr>
+            <tr><td>Grupos de propriedades</td><td>Visão única de site + redes sociais, com totais da Busca e da IA</td><td>Liberação gradual, criada automaticamente</td></tr>
+          </tbody>
+        </table></div>
+        <p>No relatório que já falamos em <a href="relatorio-ia-generativa-search-console-impressoes-modo-ia-visoes-gerais.html">como medir as impressões do seu site no Modo IA e nas Visões gerais</a>, faltava justamente o clique. Agora ele está lá.</p>
+
+        <h2>Onde ver os cliques e o CTR das Visões gerais e do Modo IA?</h2>
+        <p>No <strong>relatório de performance da IA generativa</strong> (Search). Assim como no relatório de Desempenho comum, você liga e desliga “Total de cliques”, “Total de impressões” e “CTR médio” acima do gráfico e recorta os dados por página, país, data e dispositivo (<a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener">Ajuda do Search Console</a>).</p>
+        <p>As definições oficiais:</p>
+        <ul>
+          <li><strong>Cliques:</strong> quantas vezes alguém clicou para o seu site a partir de um recurso de IA generativa da Busca.</li>
+          <li><strong>Impressões:</strong> quantas vezes links para o seu site foram mostrados nesses recursos.</li>
+          <li><strong>CTR:</strong> cliques divididos por impressões.</li>
+        </ul>
+        <p>Três detalhes que confundem na leitura (<a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener">Ajuda do Search Console</a>):</p>
+        <ul>
+          <li>No gráfico, os dados são somados por propriedade: dois links do mesmo site na mesma resposta contam como <em>uma</em> impressão. Na tabela por página, a soma é por página, então os totais podem diferir.</li>
+          <li>As datas estão no fuso do Pacífico (PT), não no horário de Brasília.</li>
+          <li>Os dados mais recentes podem ser preliminares (linha pontilhada) e mudar em algumas horas.</li>
+        </ul>
+
+        <h2>O que são grupos de consultas e participação de impressões?</h2>
+        <p>As buscas feitas na IA são longas, conversacionais e muitas vezes únicas. Por isso, o Google diz que não pode mostrar cada pergunta sem ferir seus padrões de privacidade. A solução foi agrupar consultas parecidas em temas, num novo cartão “Recursos de IA generativa” dentro do relatório <strong>Insights</strong> do Search Console, com grupos principais, em alta e em queda (<a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" rel="noopener">Google Search Central</a>).</p>
+        <p>Cada grupo traz duas métricas:</p>
+        <ul>
+          <li><strong>Impressões:</strong> total de impressões do seu site nas respostas de IA para as consultas do grupo.</li>
+          <li><strong>Participação de impressões:</strong> porcentagem das respostas de IA do grupo que incluíram pelo menos um link para o seu site. Aparece em cinco faixas (0–20%, 20–40%, 40–60%, 60–80%, 80–100%) e só para grupos com mais de 100 impressões.</li>
+        </ul>
+        <p>É a primeira métrica oficial de “fatia da conversa” do Google. Ela conversa com o que defendemos em <a href="citacoes-ia-subiram-mudanca-de-modelo-ilusao-visibilidade-como-medir-participacao.html">por que medir participação, e não contagem de citações</a>: uma fatia é comparável ao longo do tempo; uma contagem bruta, nem sempre.</p>
+
+        <h2>O que o relatório não mostra?</h2>
+        <ul>
+          <li><strong>App Gemini, ChatGPT e Perplexity:</strong> o relatório cobre só Visões gerais e Modo IA. Não inclui o app Gemini, outros produtos do Google fora da Busca nem experimentos do Search Labs (<a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener">Ajuda do Search Console</a>).</li>
+          <li><strong>Perguntas exatas:</strong> você vê grupos de consultas, não a frase que cada pessoa digitou.</li>
+          <li><strong>Sites com pouca exposição:</strong> se o relatório não aparece, normalmente é porque o site ainda não teve impressões suficientes na IA, ou porque foi excluído dos recursos de IA generativa da Busca na configuração do Search Console (<a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener">Ajuda do Search Console</a>).</li>
+          <li><strong>Participação para grupos pequenos:</strong> abaixo de 100 impressões, a participação não é exibida.</li>
+        </ul>
+        <p>Para os outros motores, continue usando o caminho de <a href="como-medir-marca-chatgpt-gemini-perplexity.html">como medir se sua marca aparece no ChatGPT, Gemini e Perplexity</a>.</p>
+
+        <h2>Como usar os novos dados na prática, em 5 passos?</h2>
+        <p>Um roteiro para uma PME, baseado nas dicas que o Google acrescentou ao seu guia de otimização para IA generativa (<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Google Search Central</a>):</p>
+        <ol>
+          <li><strong>Ache as páginas com CTR alto.</strong> No relatório de IA generativa, ordene a aba Páginas por CTR. Entenda o que essas páginas fazem de diferente (por exemplo, se respondem às perguntas relacionadas ao tema) e leve o aprendizado para as demais.</li>
+          <li><strong>Separe o que é constante do que foi pico.</strong> Use o modo Comparar entre um período recente e o anterior e veja quais páginas mantêm impressões e cliques e quais sobem e somem (notícias, sazonais).</li>
+          <li><strong>Use os grupos “em alta” como pauta.</strong> Os grupos de consultas em alta no Insights indicam interesses crescentes do seu público. É uma lista de próximos conteúdos vinda do próprio Google.</li>
+          <li><strong>Cheque a participação nos temas centrais do negócio.</strong> Se a participação é baixa num tema que é o coração do que você vende, revise se o conteúdo está atualizado ou crie páginas novas que respondam à necessidade do cliente. Formatos que ajudam: <a href="paginas-de-resposta-uma-pergunta-por-pagina-chatgpt-perplexity-linkar.html">páginas de resposta, uma pergunta por página</a>.</li>
+          <li><strong>Conecte as redes sociais.</strong> Se você publica no YouTube, Instagram, TikTok ou X, verifique essas contas como propriedades de plataforma no Search Console para ver como elas aparecem nas respostas de IA.</li>
+        </ol>
+        <p>Uma dica extra: anote no relatório as datas de mudanças do Google, como o <a href="core-update-dezembro-2026-google-perguntas-longas-modo-ia-como-se-preparar.html">core update de dezembro de 2026</a>, antes de atribuir uma alta ou queda ao seu conteúdo.</p>
+
+        <h2>O que o Google recomenda para aparecer mais nessas respostas?</h2>
+        <p>No mesmo dia, Danny Sullivan, do time de Search Ecosystem do Google, publicou recomendações para “ser ouvido” na conversa da busca com IA (<a href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation" rel="noopener">Google Search Central</a>). Em resumo:</p>
+        <ul>
+          <li><strong>Conteúdo com experiência própria e não genérico.</strong> O exemplo do Google: em vez de um post comum de “10 coisas para considerar ao comprar tênis de corrida”, uma loja mostrar seus próprios testes de tênis em superfícies diferentes.</li>
+          <li><strong>Imagens e vídeos junto do texto.</strong> Segundo o Google, uma em cada cinco buscas no Modo IA no mundo usa voz, imagens ou documentos.</li>
+          <li><strong>Presença em plataformas e conversas.</strong> Participar de redes, vídeos, fóruns e avaliações de forma autêntica. O Google avisa que contratar pessoas sem divulgação para elogiar a marca não é autêntico; falamos disso em <a href="geo-sem-atalho-semear-fontes-ia-politica-anthropic-spam-google.html">GEO sem atalho</a>.</li>
+          <li><strong>Favoritos e perfil na Busca.</strong> Ver a próxima pergunta.</li>
+        </ul>
+        <p>O Google também diz que não há um termo consensual para essa prática: AEO, GEO, SEO e AI SEO são usados (<a href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation" rel="noopener">Google Search Central</a>).</p>
+
+        <h2>O que são os Favoritos e por que importam no Modo IA?</h2>
+        <p>O Google juntou as Fontes preferidas da Busca e o Seguir do Discover num recurso só, chamado <strong>Favoritos</strong>. Quem já tinha escolhido fontes preferidas ou seguido sites no Discover tem essas escolhas convertidas automaticamente (<a href="https://blog.google/products-and-platforms/products/search/discovery-updates-insights/" rel="noopener">blog do Google</a>). Segundo o Google, o uso das Fontes preferidas cresceu mais de 7 vezes em 2026, e as pessoas têm 2 vezes mais chance de clicar nesses sites.</p>
+        <p>Quando alguém marca seu site como favorito, seu conteúdo fica mais propenso a aparecer como link de apoio no Modo IA e nas Visões gerais para essa pessoa, com o selo “Favorito” (<a href="https://developers.google.com/search/docs/appearance/favorites" rel="noopener">documentação do Google</a>). Pontos práticos da documentação:</p>
+        <ul>
+          <li>Para ser elegível nos recursos de IA, o site precisa estar incluído nos recursos de IA generativa da Busca no Search Console.</li>
+          <li>Só domínios e subdomínios são elegíveis (exemplo.com.br ou blog.exemplo.com.br); um subdiretório como exemplo.com.br/blog, não.</li>
+          <li>Você pode pôr no site um botão “Adicionar aos favoritos” com duas linhas de HTML, ou usar um link direto no formato <code>https://www.google.com/preferences/favorites?q=seusite.com.br</code> em e-mails e redes.</li>
+          <li>Se você já usava o botão ou um link com a marca “Fontes preferidas”, o Google pede para trocar o texto para “Adicionar aos favoritos”.</li>
+        </ul>
+        <p>Se você implementou o que sugerimos em <a href="fontes-preferidas-google-modo-ia-visoes-gerais-como-ser-escolhido.html">fontes preferidas do Google</a>, revise o texto do botão.</p>
+
+        <h2>O que isso muda para quem investe em GEO?</h2>
+        <p>Muda a conversa com o financeiro. Até novembro, o dono de uma clínica ou de um e-commerce via impressões na IA do Google, mas não sabia se elas viravam visitas. Agora há cliques e CTR por página e, aos poucos, a fatia que você tem em cada tema. Em vez de “estamos aparecendo na IA”, o relatório pode dizer “nesse tema aparecemos em 20–40% das respostas e essas páginas trouxeram tantos cliques”. Vale exigir esse nível de detalhe de quem cuida do seu GEO, seja <a href="geo-equipe-interna-ou-agencia-o-que-fazer-sozinho-empresa-medio-porte.html">equipe interna ou agência</a>.</p>
+        </div>
+        <div class="space-y-3 mt-4"><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O Search Console já mostra cliques vindos do Modo IA e das Visões gerais?</summary><p class="mt-2 text-mist text-sm">Sim. Desde 1º de dezembro de 2026, o relatório de performance da IA generativa do Search Console mostra cliques e CTR médio, além das impressões, para as Visões gerais (AI Overviews) e o Modo IA. O Google diz que a novidade vale para sites no mundo todo.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O que é participação de impressões (impression share) no Search Console?</summary><p class="mt-2 text-mist text-sm">É a porcentagem das respostas de IA do Google para um grupo de consultas que incluíram pelo menos um link para o seu site. Ela aparece em faixas de 20 pontos (0–20%, 20–40%, 40–60%, 60–80%, 80–100%) e só para grupos com mais de 100 impressões.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Por que o Search Console mostra grupos de consultas e não as perguntas exatas?</summary><p class="mt-2 text-mist text-sm">Porque as buscas feitas na IA tendem a ser longas, conversacionais e únicas. Segundo o Google, mostrar cada pergunta individual violaria seus padrões de privacidade, então consultas parecidas são agrupadas por tema, com grupos principais, em alta e em queda.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O relatório inclui o app Gemini ou o ChatGPT?</summary><p class="mt-2 text-mist text-sm">Não. O relatório cobre as Visões gerais e o Modo IA da Busca do Google. Ele não inclui o app Gemini, outros produtos do Google fora da Busca nem experimentos do Search Labs. ChatGPT, Perplexity e Gemini app precisam ser medidos por outras vias, como o GA4 e testes de perguntas.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Por que o relatório de IA generativa não aparece para o meu site?</summary><p class="mt-2 text-mist text-sm">Normalmente porque o site ainda não recebeu impressões suficientes nos recursos de IA da Busca. Outra causa é o site ter sido excluído dos recursos de IA generativa da Busca na configuração do Search Console; nesse caso, ele não aparece nesses recursos.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O que são os Favoritos do Google?</summary><p class="mt-2 text-mist text-sm">É o novo nome que junta as Fontes preferidas da Busca e o Seguir do Discover. Quando um usuário marca seu site como favorito, seu conteúdo fica mais propenso a aparecer como link de apoio no Modo IA e nas Visões gerais para essa pessoa, com o selo “Favorito”. Escolhas antigas viram Favoritos automaticamente.</p></details></div>
+        <div class="prose-r"><h2>Fontes</h2><ul>
+<li><a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" rel="noopener">https://developers.google.com/search/blog/2026/12/search-generative-ai-insights</a> — Google Search Central Blog, “Deeper insights into your Search generative AI and property group performance in Search Console”, 01/12/2026 (consultada em 02/12/2026)</li>
+<li><a href="https://blog.google/products-and-platforms/products/search/discovery-updates-insights/" rel="noopener">https://blog.google/products-and-platforms/products/search/discovery-updates-insights/</a> — Blog do Google, “Build your audience and measure performance with new Search updates”, 01/12/2026 (consultada em 02/12/2026)</li>
+<li><a href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation" rel="noopener">https://developers.google.com/search/blog/2026/12/the-ai-search-conversation</a> — Google Search Central Blog, Danny Sullivan, “How to be heard within the AI search conversation”, 01/12/2026 (consultada em 02/12/2026)</li>
+<li><a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener">https://support.google.com/webmasters/answer/16984139?hl=en</a> — Ajuda do Search Console, “Generative AI performance report (Search)” (consultada em 02/12/2026)</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">https://developers.google.com/search/docs/fundamentals/ai-optimization-guide</a> — Google Search Central, guia “Optimizing for generative AI search” (consultada em 02/12/2026)</li>
+<li><a href="https://developers.google.com/search/docs/appearance/favorites" rel="noopener">https://developers.google.com/search/docs/appearance/favorites</a> — Google Search Central, guia de Favoritos (“Help your readers find your site through favorites in Google Search”), atualizado em 01/12/2026 (consultada em 02/12/2026)</li>
+</ul></div>
+        <div class="mt-12 rounded-2xl card-border bg-charcoal-800 p-6">
+          <p class="text-snow font-semibold text-lg">Quer saber em quais perguntas do seu mercado sua marca aparece, e onde o concorrente aparece no seu lugar?</p>
+          <p class="mt-2 text-mist text-sm">O Gabarito GEO da Refrain testa perguntas reais no ChatGPT, Perplexity e Gemini, mostra quem aparece no seu lugar e entrega score, gaps priorizados e checklist em minutos. R$ 497, pagamento único.</p>
+          <div class="mt-4 flex flex-wrap gap-3"><a href="../precos.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition">Ver preços do Gabarito</a><a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 hover:text-cyan transition">Fazer diagnóstico rápido</a></div>
+        </div>
+      
+        <aside class="mt-12 p-5 rounded-xl border border-white/10 bg-white/5" aria-label="Sobre o autor">
+          <p class="text-snow font-semibold">Sobre o autor</p>
+          <p class="mt-2 text-sm text-mist"><a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a> é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.</p>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-charcoal-700 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-8">
+      <div>
+        <a href="../index.html" class="inline-block" aria-label="Refrain — início"><img src="../assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
+        <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
+        <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-mist">
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Site</p>
+          <a href="../servicos.html" class="block hover:text-cyan">Serviços</a>
+          <a href="../metodologia.html" class="block hover:text-cyan">Metodologia</a>
+          <a href="../case-climatewise.html" class="block hover:text-cyan">Case</a>
+          <a href="../orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
+          <a href="../precos.html" class="block hover:text-cyan">Preços</a>
+          <a href="./" class="block hover:text-cyan">Artigos</a>
+          <a href="/estudos/quem-as-ias-citam-no-brasil/" class="block hover:text-cyan">Estudo: quem as IAs citam</a>
+          <a href="/autor/leandro-franca-de-mello/" class="block hover:text-cyan">Autor</a>
+          <a href="../contato.html" class="block hover:text-cyan">Contato</a>
+          <a href="../portal.html" class="block hover:text-cyan">Portal</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
+          <a href="../privacidade.html" class="block hover:text-cyan">Privacidade</a>
+          <a href="../termos.html" class="block hover:text-cyan">Termos</a>
+          <a href="../llms.txt" class="block hover:text-cyan font-mono text-xs">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-charcoal-700 text-xs text-mist/50">
+      © 2026 Refrain · Leandro França de Mello
+    </div>
+  </footer>
+<script src="https://app.refrain.com.br/chat-widget.js" async></script>
+</body>
+</html>
