@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tráfego do ChatGPT e de IAs: dados de nov/2026 e como medir no GA4 | Blog Refrain</title>
+  <meta name="description" content="Em novembro de 2026, assistentes de IA somaram 0,60% das visitas de 126 mil sites medidos pela Ahrefs, e o ChatGPT cresceu 22,5% no mês. Veja o que os números dizem e como criar no GA4 um canal “Assistentes de IA” sem contar errado." />
+  <link rel="canonical" href="https://www.refrain.com.br/blog/quanto-trafego-chatgpt-ia-manda-para-sites-novembro-2026-como-medir-ga4.html" />
+  <meta property="og:title" content="Quanto tráfego o ChatGPT e outras IAs mandam para sites? Os dados de novembro de 2026 e como medir o seu no GA4" />
+  <meta property="og:description" content="Em novembro de 2026, assistentes de IA somaram 0,60% das visitas de 126 mil sites medidos pela Ahrefs, e o ChatGPT cresceu 22,5% no mês. Veja o que os números dizem e como criar no GA4 um canal “Assistentes de IA” sem contar errado." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.refrain.com.br/blog/quanto-trafego-chatgpt-ia-manda-para-sites-novembro-2026-como-medir-ga4.html" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Refrain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.refrain.com.br/blog/quanto-trafego-chatgpt-ia-manda-para-sites-novembro-2026-como-medir-ga4.html#article",
+   "headline": "Quanto tráfego o ChatGPT e outras IAs mandam para sites? Os dados de novembro de 2026 e como medir o seu no GA4",
+   "description": "Em novembro de 2026, assistentes de IA somaram 0,60% das visitas de 126 mil sites medidos pela Ahrefs, e o ChatGPT cresceu 22,5% no mês. Veja o que os números dizem e como criar no GA4 um canal “Assistentes de IA” sem contar errado.",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-03",
+   "dateModified": "2026-12-03",
+   "author": {
+    "@type": "Person",
+    "name": "Leandro França de Mello",
+    "description": "Leandro França de Mello é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.",
+    "jobTitle": "Fundador da Refrain",
+    "url": "https://www.refrain.com.br/autor/leandro-franca-de-mello/",
+    "@id": "https://www.refrain.com.br/autor/leandro-franca-de-mello/#person",
+    "worksFor": {
+     "@id": "https://www.refrain.com.br/#organization"
+    },
+    "knowsAbout": [
+     "GEO",
+     "SEO",
+     "Google Ads",
+     "machine learning"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.refrain.com.br/#organization",
+    "name": "Refrain",
+    "url": "https://www.refrain.com.br/"
+   },
+   "mainEntityOfPage": "https://www.refrain.com.br/blog/quanto-trafego-chatgpt-ia-manda-para-sites-novembro-2026-como-medir-ga4.html",
+   "citation": [
+    "https://ahrefs.com/benchmarks/ai-vs-search",
+    "https://support.google.com/analytics/answer/13051316?hl=pt-BR",
+    "https://web.archive.org/web/20261004224023/https://help.openai.com/en/articles/12627856-publishers-and-developers-faq",
+    "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+    "https://digiday.com/media/google-expands-ai-search-click-data-to-publishers-globally/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.refrain.com.br/blog/quanto-trafego-chatgpt-ia-manda-para-sites-novembro-2026-como-medir-ga4.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quanto tráfego o ChatGPT manda para os sites?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No painel da Ahrefs com 126.535 sites, atualizado em 02/12/2026, o ChatGPT respondeu por 0,47% das visitas de novembro de 2026, a maior fatia entre os assistentes de IA. Somados, os assistentes de IA ficaram em 0,60%, contra 26,57% dos buscadores. Os números são de uma amostra global, não do Brasil, então o seu site pode ter uma proporção bem diferente."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O tráfego vindo de IA está crescendo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No mesmo painel, a fatia dos assistentes de IA passou de 0,46% em outubro para 0,60% em novembro de 2026, e as visitas vindas do ChatGPT cresceram 22,5% no mês. No mesmo período, as visitas vindas do Google caíram 6,4% e as do Perplexity, 16,9%. É um mês só; vale olhar a tendência de vários meses antes de concluir algo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Como ver no GA4 as visitas que vêm do ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Em Relatórios > Aquisição > Aquisição de tráfego, troque a dimensão para Origem/mídia da sessão e busque por chatgpt. Segundo o FAQ para publishers da OpenAI, o ChatGPT adiciona utm_source=chatgpt.com aos links, então essas visitas costumam aparecer com origem chatgpt.com. Sem ajuste, o GA4 as mistura no canal Referência."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Como criar um canal de Assistentes de IA no GA4?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Em Administrador > Exibição de dados > Grupos de canais, crie um grupo personalizado, adicione um canal chamado Assistentes de IA com uma condição de origem que corresponde a uma regex com os domínios das IAs e coloque esse canal acima de Referência. A Ajuda do Google Analytics traz esse exemplo passo a passo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O GA4 mostra os cliques vindos das Visões gerais e do Modo IA do Google?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não de forma separada: esses cliques chegam como busca do Google. Para vê-los, use o relatório de performance da IA generativa do Search Console, que desde 1º de dezembro de 2026 mostra cliques e CTR das Visões gerais e do Modo IA."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Se o tráfego de IA é tão pequeno, vale investir em GEO?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "O tráfego mede só quem clicou. Muita gente lê a resposta da IA e decide sem clicar, e essa influência não aparece no GA4. Por isso, a medição completa junta visitas (GA4), presença nas respostas (testes de perguntas) e, no Google, impressões e participação no Search Console."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://www.refrain.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.refrain.com.br/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Quanto tráfego o ChatGPT e outras IAs mandam para sites? Os dados de novembro de 2026 e como medir o seu no GA4",
+     "item": "https://www.refrain.com.br/blog/quanto-trafego-chatgpt-ia-manda-para-sites-novembro-2026-como-medir-ga4.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { 950: '#0B1220', 900: '#0f1218', 800: '#161b22', 700: '#1e2530', 600: '#2a3341' },
+            cyan: { DEFAULT: '#2F6BFF', dim: '#2557d6' },
+            teal: { DEFAULT: '#00A896' },
+            cream: { DEFAULT: '#F7F5F1' },
+            warn: { DEFAULT: '#E85D04' },
+            mist: '#a8b2c1',
+            snow: '#e8ecf1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: { 'glow-sm': '0 0 20px rgba(47,107,255,0.2)', glow: '0 0 40px rgba(47,107,255,0.15)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B1220; color: #e8ecf1; }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); }
+    .card-border { border: 1px solid rgba(42,51,65,0.9); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(47,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .field-error { border-color: #E85D04 !important; }
+    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+<script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
+</head>
+<body class="font-sans antialiased">
+  <style>
+    .prose-r h2 { font-size:1.5rem; font-weight:700; color:#e8ecf1; margin-top:2.5rem; margin-bottom:.75rem; }
+    .prose-r p { color:#c9d1dc; line-height:1.75; margin-top:1rem; }
+    .prose-r ul, .prose-r ol { color:#c9d1dc; margin-top:1rem; padding-left:1.25rem; line-height:1.75; }
+    .prose-r ul { list-style:disc; } .prose-r ol { list-style:decimal; }
+    .prose-r a { color:#2F6BFF; text-decoration:underline; }
+    .prose-r table { width:100%; margin-top:1.25rem; border-collapse:collapse; font-size:.9rem; }
+    .prose-r th, .prose-r td { border:1px solid rgba(42,51,65,0.9); padding:.6rem .75rem; text-align:left; vertical-align:top; color:#c9d1dc; }
+    .prose-r th { background:#161b22; color:#e8ecf1; }
+    .prose-r code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:#161b22; padding:.1rem .3rem; border-radius:.25rem; }
+  </style>
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-charcoal-600/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <img src="../assets/refrain-wordmark.svg" alt="Refrain" width="119" height="32" class="h-8 w-auto" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="../servicos.html" class="hover:text-cyan transition">Serviços</a>
+        <a href="../metodologia.html" class="hover:text-cyan transition">Metodologia</a>
+        <a href="../case-climatewise.html" class="hover:text-cyan transition">Case</a>
+        <a href="../orcamento.html" class="hover:text-cyan transition">Diagnóstico</a>
+        <a href="../index.html#pacotes" class="hover:text-cyan transition">Pacotes</a>
+        <a href="../precos.html" class="hover:text-cyan transition">Preços</a>
+        <a href="./" class="text-cyan">Blog</a>
+        <a href="../contato.html" class="hover:text-cyan transition">Contato</a>
+      </nav>
+      <a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition shadow-glow-sm">Diagnóstico rápido</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 pb-20 sm:pt-32 grid-bg">
+      <article class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3"><a href="./" class="hover:underline">Blog</a> · 3 de dezembro de 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-snow tracking-tight">Quanto tráfego o ChatGPT e outras IAs mandam para sites? Os dados de novembro de 2026 e como medir o seu no GA4</h1>
+        <div class="prose-r">
+        <p><strong>Resposta direta:</strong> ainda pouco, mas crescendo. No painel da Ahrefs com <strong>126.535 sites</strong>, atualizado em 2 de dezembro de 2026, os assistentes de IA (ChatGPT, Perplexity, Gemini, Claude, Meta AI e outros) mandaram <strong>0,60%</strong> das visitas de novembro, contra 26,57% dos buscadores. O ChatGPT sozinho ficou com 0,47% e cresceu <strong>22,5%</strong> no mês, enquanto as visitas vindas do Google caíram 6,4% (<a href="https://ahrefs.com/benchmarks/ai-vs-search" rel="noopener">Ahrefs</a>). Para saber o número do <em>seu</em> site, dá para criar no GA4 um canal “Assistentes de IA” em poucos minutos, seguindo um exemplo da própria Ajuda do Google Analytics (<a href="https://support.google.com/analytics/answer/13051316?hl=pt-BR" rel="noopener">Ajuda do Google Analytics</a>).</p>
+
+        <h2>O que os dados de novembro de 2026 mostram?</h2>
+        <p>A Ahrefs acompanha sempre o mesmo grupo de sites que usam a sua ferramenta gratuita de analytics, o que permite comparar mês a mês. Os principais números de novembro de 2026 (<a href="https://ahrefs.com/benchmarks/ai-vs-search" rel="noopener">Ahrefs</a>):</p>
+        <div class="overflow-x-auto"><table>
+          <thead><tr><th>Origem</th><th>Fatia das visitas (nov/2026)</th><th>Variação de visitas (out → nov)</th></tr></thead>
+          <tbody>
+            <tr><td>Buscadores (todos)</td><td>26,57% (−0,98 p.p.)</td><td>—</td></tr>
+            <tr><td>Google</td><td>23,87% (−0,87 p.p.)</td><td>−6,4%</td></tr>
+            <tr><td>Assistentes de IA (todos)</td><td>0,60% (+0,14 p.p.)</td><td>—</td></tr>
+            <tr><td>ChatGPT</td><td>0,47%</td><td>+22,5%</td></tr>
+            <tr><td>Claude</td><td>0,02%</td><td>+7,8%</td></tr>
+            <tr><td>Gemini</td><td>—</td><td>−8,2%</td></tr>
+            <tr><td>Perplexity</td><td>—</td><td>−16,9%</td></tr>
+            <tr><td>Meta AI</td><td>—</td><td>+23,9%</td></tr>
+          </tbody>
+        </table></div>
+        <p>Dois pontos para ler a tabela sem exagero. Primeiro, é uma amostra global de sites que usam a Ahrefs, não um retrato do Brasil nem do seu setor. Segundo, um mês sobe e desce: em outubro, por exemplo, o ChatGPT tinha crescido só 0,4% e o Gemini tinha caído 30,8% (<a href="https://ahrefs.com/benchmarks/ai-vs-search" rel="noopener">Ahrefs</a>). Tendência se lê em vários meses.</p>
+        <p>Outro dado do mesmo painel ajuda a entender o limite da medição: <strong>22,59%</strong> das visitas de novembro caíram como origem “desconhecida” (<a href="https://ahrefs.com/benchmarks/ai-vs-search" rel="noopener">Ahrefs</a>). Visitas que chegam sem identificação não aparecem em nenhum canal, nem no de IA.</p>
+
+        <h2>Por que 0,60% não quer dizer que a IA não importa?</h2>
+        <p>Porque o tráfego mede só quem clicou. Uma pessoa pode perguntar ao ChatGPT “qual clínica de fisioterapia atende meu bairro” ou “qual ERP serve para uma loja pequena”, ler a resposta e ir direto ao WhatsApp ou ao Google buscar o nome da empresa. Essa decisão aparece no seu analytics como visita direta ou busca de marca, não como IA.</p>
+        <p>É por isso que, além das visitas, vale medir <a href="como-medir-marca-chatgpt-gemini-perplexity.html">se a sua marca aparece nas respostas do ChatGPT, Gemini e Perplexity</a> e, no Google, a <a href="search-console-cliques-ctr-modo-ia-visoes-gerais-grupos-de-consultas-participacao.html">participação de impressões nas Visões gerais e no Modo IA</a>.</p>
+
+        <h2>Como ver no GA4 quantas visitas vêm do ChatGPT?</h2>
+        <p>O caminho rápido, sem configurar nada:</p>
+        <ol>
+          <li>Abra <strong>Relatórios &gt; Aquisição &gt; Aquisição de tráfego</strong>.</li>
+          <li>Troque a dimensão da tabela para <strong>Origem/mídia da sessão</strong>.</li>
+          <li>Digite <code>chatgpt</code> na busca da tabela. Depois repita com <code>perplexity</code>, <code>gemini</code>, <code>copilot</code> e <code>claude</code>.</li>
+        </ol>
+        <p>O ChatGPT ajuda nessa leitura: segundo o FAQ para publishers da OpenAI, ele inclui automaticamente o parâmetro <code>utm_source=chatgpt.com</code> nos links que leva para os sites, justamente para permitir esse acompanhamento no Google Analytics (<a href="https://web.archive.org/web/20261004224023/https://help.openai.com/en/articles/12627856-publishers-and-developers-faq" rel="noopener">OpenAI, FAQ para publishers, cópia arquivada</a>). A página original da OpenAI hoje redireciona para outro artigo, por isso citamos a cópia do Internet Archive.</p>
+        <p>O problema: sem ajuste, o GA4 coloca essas visitas no canal genérico <strong>Referência</strong>, junto com qualquer outro site que linka para você. No relatório padrão por canal, a IA some.</p>
+
+        <h2>Como criar um canal “Assistentes de IA” no GA4?</h2>
+        <p>A Ajuda do Google Analytics tem um exemplo exatamente para isso, com grupos de canais personalizados (<a href="https://support.google.com/analytics/answer/13051316?hl=pt-BR" rel="noopener">Ajuda do Google Analytics</a>). O passo a passo:</p>
+        <ol>
+          <li>Vá em <strong>Administrador &gt; Exibição de dados &gt; Grupos de canais</strong> e crie um grupo personalizado (ou copie o padrão).</li>
+          <li>Adicione um canal chamado <strong>Assistentes de IA</strong>.</li>
+          <li>Crie uma condição de origem com <strong>“corresponde à regex”</strong> e cole a expressão com os domínios das IAs.</li>
+          <li>Salve e <strong>arraste o canal para cima de “Referência”</strong>. O GA4 aplica as regras de cima para baixo; se Referência vier antes, ela captura as visitas primeiro.</li>
+          <li>Nos relatórios de Aquisição, escolha o novo grupo de canais como dimensão.</li>
+        </ol>
+
+        <h2>Qual regex usar e qual cuidado ter?</h2>
+        <p>A regex de exemplo do Google começa com <code>^.*ai|</code>. Na prática, isso aceita qualquer origem que contenha as letras “ai” em qualquer ponto, como um webmail com “mail” no endereço. Para uma PME, que costuma ter poucas origens, esse excesso pode inflar o canal de IA.</p>
+        <p>Uma alternativa mais restrita, que sugerimos como ponto de partida:</p>
+        <p><code>(chatgpt\.com|openai|perplexity|gemini\.google|copilot\.microsoft|claude\.ai|meta\.ai)</code></p>
+        <p>Antes de salvar, confira no relatório de Origem/mídia quais textos aparecem de fato na sua propriedade (por exemplo, <code>chatgpt.com</code> ou <code>perplexity.ai</code>) e ajuste a lista. A própria Ajuda do Google lembra de atualizar a expressão quando surgirem novos assistentes (<a href="https://support.google.com/analytics/answer/13051316?hl=pt-BR" rel="noopener">Ajuda do Google Analytics</a>).</p>
+
+        <h2>E os cliques das Visões gerais e do Modo IA do Google?</h2>
+        <p>Esses não aparecem como IA no GA4: o clique sai da página de resultados do Google e chega como busca do Google. Para separá-los, use o Search Console. Desde 1º de dezembro de 2026, o relatório de performance da IA generativa mostra cliques e CTR das Visões gerais e do Modo IA, para sites no mundo todo (<a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" rel="noopener">Google Search Central</a>).</p>
+        <p>O lançamento global veio antes do prazo de 3 de dezembro que a autoridade de concorrência do Reino Unido (CMA) deu ao Google para entregar esses dados aos publishers britânicos (<a href="https://digiday.com/media/google-expands-ai-search-click-data-to-publishers-globally/" rel="noopener">Digiday</a>).</p>
+
+        <h2>Qual painel montar para acompanhar todo mês?</h2>
+        <div class="overflow-x-auto"><table>
+          <thead><tr><th>Pergunta</th><th>Onde medir</th><th>O que olhar</th></tr></thead>
+          <tbody>
+            <tr><td>Quantas visitas vêm de ChatGPT, Perplexity, Gemini, Claude?</td><td>GA4, canal “Assistentes de IA”</td><td>Sessões, taxa de engajamento e eventos-chave (lead, compra, agendamento)</td></tr>
+            <tr><td>Quantos cliques vêm da IA do Google?</td><td>Search Console, relatório de IA generativa</td><td>Cliques, impressões e CTR por página</td></tr>
+            <tr><td>Em quais temas apareço nas respostas do Google?</td><td>Search Console Insights, grupos de consultas</td><td>Participação de impressões por grupo (quando disponível)</td></tr>
+            <tr><td>Minha marca é citada quando o cliente pergunta?</td><td>Testes de perguntas no ChatGPT, Perplexity e Gemini</td><td>Menção, link e concorrente citado no lugar</td></tr>
+          </tbody>
+        </table></div>
+        <p>Para uma clínica, um SaaS ou um e-commerce, a linha mais valiosa costuma ser a de eventos-chave: saber se a visita que veio do ChatGPT vira contato ou venda na mesma proporção que a da busca. Isso diz se vale priorizar as páginas que a IA já cita.</p>
+        <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="space-y-3 mt-4"><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Quanto tráfego o ChatGPT manda para os sites?</summary><p class="mt-2 text-mist text-sm">No painel da Ahrefs com 126.535 sites, atualizado em 02/12/2026, o ChatGPT respondeu por 0,47% das visitas de novembro de 2026, a maior fatia entre os assistentes de IA. Somados, os assistentes de IA ficaram em 0,60%, contra 26,57% dos buscadores. Os números são de uma amostra global, não do Brasil, então o seu site pode ter uma proporção bem diferente.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O tráfego vindo de IA está crescendo?</summary><p class="mt-2 text-mist text-sm">No mesmo painel, a fatia dos assistentes de IA passou de 0,46% em outubro para 0,60% em novembro de 2026, e as visitas vindas do ChatGPT cresceram 22,5% no mês. No mesmo período, as visitas vindas do Google caíram 6,4% e as do Perplexity, 16,9%. É um mês só; vale olhar a tendência de vários meses antes de concluir algo.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Como ver no GA4 as visitas que vêm do ChatGPT?</summary><p class="mt-2 text-mist text-sm">Em Relatórios > Aquisição > Aquisição de tráfego, troque a dimensão para Origem/mídia da sessão e busque por chatgpt. Segundo o FAQ para publishers da OpenAI, o ChatGPT adiciona utm_source=chatgpt.com aos links, então essas visitas costumam aparecer com origem chatgpt.com. Sem ajuste, o GA4 as mistura no canal Referência.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Como criar um canal de Assistentes de IA no GA4?</summary><p class="mt-2 text-mist text-sm">Em Administrador > Exibição de dados > Grupos de canais, crie um grupo personalizado, adicione um canal chamado Assistentes de IA com uma condição de origem que corresponde a uma regex com os domínios das IAs e coloque esse canal acima de Referência. A Ajuda do Google Analytics traz esse exemplo passo a passo.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O GA4 mostra os cliques vindos das Visões gerais e do Modo IA do Google?</summary><p class="mt-2 text-mist text-sm">Não de forma separada: esses cliques chegam como busca do Google. Para vê-los, use o relatório de performance da IA generativa do Search Console, que desde 1º de dezembro de 2026 mostra cliques e CTR das Visões gerais e do Modo IA.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Se o tráfego de IA é tão pequeno, vale investir em GEO?</summary><p class="mt-2 text-mist text-sm">O tráfego mede só quem clicou. Muita gente lê a resposta da IA e decide sem clicar, e essa influência não aparece no GA4. Por isso, a medição completa junta visitas (GA4), presença nas respostas (testes de perguntas) e, no Google, impressões e participação no Search Console.</p></details></div>
+        <div class="prose-r"><h2>Fontes</h2><ul>
+<li><a href="https://ahrefs.com/benchmarks/ai-vs-search" rel="noopener">https://ahrefs.com/benchmarks/ai-vs-search</a> — Ahrefs, “AI vs Search Traffic Analysis” (126.535 sites, jun/2025–nov/2026), atualizado em 02/12/2026 (consultada em 03/12/2026)</li>
+<li><a href="https://support.google.com/analytics/answer/13051316?hl=pt-BR" rel="noopener">https://support.google.com/analytics/answer/13051316?hl=pt-BR</a> — Ajuda do Google Analytics, “Grupos de canais personalizados” (exemplo: assistentes de IA) (consultada em 03/12/2026)</li>
+<li><a href="https://web.archive.org/web/20261004224023/https://help.openai.com/en/articles/12627856-publishers-and-developers-faq" rel="noopener">https://web.archive.org/web/20261004224023/https://help.openai.com/en/articles/12627856-publishers-and-developers-faq</a> — OpenAI Help Center, “Publishers and Developers - FAQ”, cópia do Internet Archive de 04/10/2026 (consultada em 03/12/2026)</li>
+<li><a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" rel="noopener">https://developers.google.com/search/blog/2026/12/search-generative-ai-insights</a> — Google Search Central Blog, “Deeper insights into your Search generative AI and property group performance in Search Console”, 01/12/2026 (consultada em 03/12/2026)</li>
+<li><a href="https://digiday.com/media/google-expands-ai-search-click-data-to-publishers-globally/" rel="noopener">https://digiday.com/media/google-expands-ai-search-click-data-to-publishers-globally/</a> — Digiday, “Google expands AI search click data to publishers globally” (consultada em 03/12/2026)</li>
+</ul></div>
+        <div class="mt-12 rounded-2xl card-border bg-charcoal-800 p-6">
+          <p class="text-snow font-semibold text-lg">Quer saber se o ChatGPT, o Perplexity e o Gemini citam sua empresa, e quem aparece no seu lugar?</p>
+          <p class="mt-2 text-mist text-sm">O Gabarito GEO da Refrain testa perguntas reais no ChatGPT, Perplexity e Gemini, mostra quem aparece no seu lugar e entrega score, gaps priorizados e checklist em minutos. R$ 497, pagamento único.</p>
+          <div class="mt-4 flex flex-wrap gap-3"><a href="../precos.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition">Ver preços do Gabarito</a><a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 hover:text-cyan transition">Fazer diagnóstico rápido</a></div>
+        </div>
+      
+        <aside class="mt-12 p-5 rounded-xl border border-white/10 bg-white/5" aria-label="Sobre o autor">
+          <p class="text-snow font-semibold">Sobre o autor</p>
+          <p class="mt-2 text-sm text-mist"><a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a> é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.</p>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-charcoal-700 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-8">
+      <div>
+        <a href="../index.html" class="inline-block" aria-label="Refrain — início"><img src="../assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
+        <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
+        <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-mist">
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Site</p>
+          <a href="../servicos.html" class="block hover:text-cyan">Serviços</a>
+          <a href="../metodologia.html" class="block hover:text-cyan">Metodologia</a>
+          <a href="../case-climatewise.html" class="block hover:text-cyan">Case</a>
+          <a href="../orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
+          <a href="../precos.html" class="block hover:text-cyan">Preços</a>
+          <a href="./" class="block hover:text-cyan">Artigos</a>
+          <a href="/estudos/quem-as-ias-citam-no-brasil/" class="block hover:text-cyan">Estudo: quem as IAs citam</a>
+          <a href="/autor/leandro-franca-de-mello/" class="block hover:text-cyan">Autor</a>
+          <a href="../contato.html" class="block hover:text-cyan">Contato</a>
+          <a href="../portal.html" class="block hover:text-cyan">Portal</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
+          <a href="../privacidade.html" class="block hover:text-cyan">Privacidade</a>
+          <a href="../termos.html" class="block hover:text-cyan">Termos</a>
+          <a href="../llms.txt" class="block hover:text-cyan font-mono text-xs">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-charcoal-700 text-xs text-mist/50">
+      © 2026 Refrain · Leandro França de Mello
+    </div>
+  </footer>
+<script src="https://app.refrain.com.br/chat-widget.js" async></script>
+</body>
+</html>
