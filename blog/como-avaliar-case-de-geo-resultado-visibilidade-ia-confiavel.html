@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como avaliar um case de GEO: o que um resultado de visibilidade em IA precisa mostrar para ser confiável | Blog Refrain</title>
+  <meta name="description" content="Um case de GEO é confiável quando outra pessoa consegue refazer a medição: cliente identificado, perguntas exatas, motores, número de respostas, datas, linha de base, menção separada de link e as URLs publicadas. Veja o checklist e os sinais de alerta." />
+  <link rel="canonical" href="https://www.refrain.com.br/blog/como-avaliar-case-de-geo-resultado-visibilidade-ia-confiavel.html" />
+  <meta property="og:title" content="Como avaliar um case de GEO: o que um resultado de visibilidade em IA precisa mostrar para ser confiável" />
+  <meta property="og:description" content="Um case de GEO é confiável quando outra pessoa consegue refazer a medição: cliente identificado, perguntas exatas, motores, número de respostas, datas, linha de base, menção separada de link e as URLs publicadas. Veja o checklist e os sinais de alerta." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.refrain.com.br/blog/como-avaliar-case-de-geo-resultado-visibilidade-ia-confiavel.html" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Refrain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.refrain.com.br/blog/como-avaliar-case-de-geo-resultado-visibilidade-ia-confiavel.html#article",
+   "headline": "Como avaliar um case de GEO: o que um resultado de visibilidade em IA precisa mostrar para ser confiável",
+   "description": "Um case de GEO é confiável quando outra pessoa consegue refazer a medição: cliente identificado, perguntas exatas, motores, número de respostas, datas, linha de base, menção separada de link e as URLs publicadas. Veja o checklist e os sinais de alerta.",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "author": {
+    "@type": "Person",
+    "name": "Leandro França de Mello",
+    "description": "Leandro França de Mello é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.",
+    "jobTitle": "Fundador da Refrain",
+    "url": "https://www.refrain.com.br/autor/leandro-franca-de-mello/",
+    "@id": "https://www.refrain.com.br/autor/leandro-franca-de-mello/#person",
+    "worksFor": {
+     "@id": "https://www.refrain.com.br/#organization"
+    },
+    "knowsAbout": [
+     "GEO",
+     "SEO",
+     "Google Ads",
+     "machine learning"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.refrain.com.br/#organization",
+    "name": "Refrain",
+    "url": "https://www.refrain.com.br/"
+   },
+   "mainEntityOfPage": "https://www.refrain.com.br/blog/como-avaliar-case-de-geo-resultado-visibilidade-ia-confiavel.html",
+   "citation": [
+    "https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/",
+    "https://searchengineland.com/ai-recommendation-lists-rarely-repeat-study-468076"
+   ],
+   "about": [
+    "GEO",
+    "case de GEO",
+    "medição de visibilidade em IA",
+    "share of voice em IA"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.refrain.com.br/blog/como-avaliar-case-de-geo-resultado-visibilidade-ia-confiavel.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Um print do ChatGPT citando a marca prova que o GEO funcionou?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. Prova que a marca apareceu naquela resposta. As respostas mudam a cada execução: no estudo da SparkToro, a chance de ChatGPT ou da IA do Google repetirem a mesma lista de marcas em duas respostas ficou abaixo de 1 em 100. Um resultado precisa ser uma taxa sobre várias respostas, com data."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O que é linha de base em um case de GEO?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "É a medição feita antes do trabalho, com as mesmas perguntas e os mesmos motores que serão usados depois. Sem ela, não há como saber se a marca já aparecia antes ou se o número subiu por outro motivo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Qual a diferença entre menção e link em um case?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Menção é a IA citar o nome da marca no texto da resposta. Link é a IA usar uma página da marca como fonte. Uma marca pode ser mencionada sem ser linkada e vice-versa, então um case deve informar as duas taxas separadas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Um case sem o nome do cliente vale alguma coisa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vale pouco, porque ninguém consegue conferir. Muitos clientes não autorizam a divulgação; nesse caso, peça à agência a medição completa em reunião, com as respostas registradas, ou um piloto medido na sua própria marca."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Posso refazer a medição de um case sozinho?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Se o case informa as perguntas e os motores, sim. Faça as mesmas perguntas em dias diferentes, registre se a marca foi mencionada e linkada e compare com a taxa divulgada. Diferenças pequenas são esperadas, porque as respostas variam."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://www.refrain.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.refrain.com.br/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Como avaliar um case de GEO: o que um resultado de visibilidade em IA precisa mostrar para ser confiável",
+     "item": "https://www.refrain.com.br/blog/como-avaliar-case-de-geo-resultado-visibilidade-ia-confiavel.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { 950: '#0B1220', 900: '#0f1218', 800: '#161b22', 700: '#1e2530', 600: '#2a3341' },
+            cyan: { DEFAULT: '#2F6BFF', dim: '#2557d6' },
+            teal: { DEFAULT: '#00A896' },
+            cream: { DEFAULT: '#F7F5F1' },
+            warn: { DEFAULT: '#E85D04' },
+            mist: '#a8b2c1',
+            snow: '#e8ecf1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: { 'glow-sm': '0 0 20px rgba(47,107,255,0.2)', glow: '0 0 40px rgba(47,107,255,0.15)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B1220; color: #e8ecf1; }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); }
+    .card-border { border: 1px solid rgba(42,51,65,0.9); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(47,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .field-error { border-color: #E85D04 !important; }
+    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+<script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
+</head>
+<body class="font-sans antialiased">
+  <style>
+    .prose-r h2 { font-size:1.5rem; font-weight:700; color:#e8ecf1; margin-top:2.5rem; margin-bottom:.75rem; }
+    .prose-r p { color:#c9d1dc; line-height:1.75; margin-top:1rem; }
+    .prose-r ul, .prose-r ol { color:#c9d1dc; margin-top:1rem; padding-left:1.25rem; line-height:1.75; }
+    .prose-r ul { list-style:disc; } .prose-r ol { list-style:decimal; }
+    .prose-r a { color:#2F6BFF; text-decoration:underline; }
+    .prose-r table { width:100%; margin-top:1.25rem; border-collapse:collapse; font-size:.9rem; }
+    .prose-r th, .prose-r td { border:1px solid rgba(42,51,65,0.9); padding:.6rem .75rem; text-align:left; vertical-align:top; color:#c9d1dc; }
+    .prose-r th { background:#161b22; color:#e8ecf1; }
+    .prose-r code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:#161b22; padding:.1rem .3rem; border-radius:.25rem; }
+  </style>
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-charcoal-600/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <img src="../assets/refrain-wordmark.svg" alt="Refrain" width="119" height="32" class="h-8 w-auto" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="../servicos.html" class="hover:text-cyan transition">Serviços</a>
+        <a href="../metodologia.html" class="hover:text-cyan transition">Metodologia</a>
+        <a href="../case-climatewise.html" class="hover:text-cyan transition">Case</a>
+        <a href="../orcamento.html" class="hover:text-cyan transition">Diagnóstico</a>
+        <a href="../index.html#pacotes" class="hover:text-cyan transition">Pacotes</a>
+        <a href="../precos.html" class="hover:text-cyan transition">Preços</a>
+        <a href="./" class="text-cyan">Blog</a>
+        <a href="../contato.html" class="hover:text-cyan transition">Contato</a>
+      </nav>
+      <a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition shadow-glow-sm">Diagnóstico rápido</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 pb-20 sm:pt-32 grid-bg">
+      <article class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3"><a href="./" class="hover:underline">Blog</a> · 4 de dezembro de 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-snow tracking-tight">Como avaliar um case de GEO: o que um resultado de visibilidade em IA precisa mostrar para ser confiável</h1>
+        <p class="mt-3 text-sm text-mist">Por <a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a></p>
+        <div class="prose-r">
+        <p id="resposta"><strong>Um case de GEO é confiável quando outra pessoa consegue refazer a medição.</strong> Para isso ele precisa dizer quem é o cliente (com autorização), quais perguntas foram feitas, em quais motores de IA, quantas respostas foram coletadas, em que datas, como a marca estava antes do trabalho e o que foi publicado, com as URLs. Também precisa separar menção de link e mostrar uma taxa, por exemplo “a marca apareceu em tantas respostas de um total de tantas”, e não um print isolado. Um print prova só que a marca apareceu uma vez, porque as respostas das IAs mudam a cada execução.</p>
+        <p>Este guia serve para avaliar cases de qualquer agência de GEO, inclusive os da Refrain. Ele complementa o texto sobre <a href="como-escolher-agencia-de-geo-perguntas-antes-de-contratar.html">perguntas a fazer antes de contratar uma agência de GEO</a>, focando em uma parte específica: a prova de resultado.</p>
+
+        <h2>Por que um print de resposta não prova resultado?</h2>
+        <p>Porque a mesma pergunta gera respostas diferentes. Em janeiro de 2026, a SparkToro pediu a 600 voluntários que rodassem 12 prompts de recomendação de marcas no ChatGPT, no Claude e na IA da busca do Google, somando 2.961 execuções. O resultado: a chance de ChatGPT ou da IA do Google darem a mesma lista de marcas em duas respostas ficou abaixo de 1 em 100, e a chance de a mesma ordem se repetir ficou perto de 1 em 1.000.</p>
+        <p>O mesmo estudo mostrou que medir a <em>frequência</em> com que uma marca aparece em muitas respostas faz sentido estatístico. Daí a regra prática: um resultado de GEO é uma taxa calculada sobre várias respostas, com data, e não a posição da marca em uma resposta escolhida.</p>
+
+        <h2>O que um case de GEO precisa mostrar?</h2>
+        <table>
+          <thead><tr><th>Item</th><th>O que perguntar</th><th>Sinal de alerta</th></tr></thead>
+          <tbody>
+            <tr><td>Cliente identificado</td><td>Qual é a marca e o site?</td><td>“Uma empresa do setor X”, sem nome nem link.</td></tr>
+            <tr><td>Perguntas exatas</td><td>Quais perguntas foram feitas, escritas como o cliente escreve?</td><td>“Aumentamos a visibilidade em IA”, sem dizer em quais perguntas.</td></tr>
+            <tr><td>Motores</td><td>ChatGPT com busca, Perplexity, Gemini, Modo IA do Google?</td><td>“Nas IAs”, sem separar por motor.</td></tr>
+            <tr><td>Linha de base</td><td>Como a marca aparecia antes, nas mesmas perguntas?</td><td>Só o número do “depois”.</td></tr>
+            <tr><td>Volume e período</td><td>Quantas respostas foram coletadas, entre quais datas?</td><td>Uma resposta, um dia, um print.</td></tr>
+            <tr><td>Menção e link</td><td>A marca foi citada pelo nome, usada como fonte, ou os dois?</td><td>Um único número que mistura as duas coisas.</td></tr>
+            <tr><td>O que foi publicado</td><td>Quais páginas, em quais URLs, em que datas?</td><td>“Otimizações proprietárias” sem endereço.</td></tr>
+            <tr><td>Causas externas</td><td>Houve troca de modelo ou mudança no motor no período?</td><td>Todo o ganho atribuído ao trabalho da agência.</td></tr>
+          </tbody>
+        </table>
+        <p>Nem todo case consegue ter todos os itens; o nome do cliente, por exemplo, depende de autorização. Mas quanto mais itens faltam, menos dá para conferir.</p>
+
+        <h2>Menção e link são resultados diferentes</h2>
+        <p>Quando a IA menciona a marca, o nome aparece no texto da resposta. Quando ela linka, uma página da marca entra como fonte, e é por esse link que pode vir visita. As duas coisas andam separadas: uma marca pode ser mencionada a partir de listas publicadas por terceiros sem que o próprio site seja citado, e um artigo da marca pode ser usado como fonte sem que ela seja recomendada.</p>
+        <p>Por isso o radar da Refrain registra as duas taxas por motor e por pergunta, e guarda as URLs que cada motor citou quando não citou a marca. O texto sobre <a href="como-medir-marca-chatgpt-gemini-perplexity.html">como medir sua marca no ChatGPT, no Gemini e no Perplexity</a> detalha esse método, e a página de <a href="../metodologia.html">metodologia</a> descreve o processo completo.</p>
+
+        <h2>Como separar o efeito do trabalho de mudanças no próprio motor?</h2>
+        <p>Os motores mudam por conta própria. Uma troca de modelo pode aumentar ou reduzir o número de fontes citadas para todo mundo ao mesmo tempo, como explicamos em <a href="citacoes-ia-subiram-mudanca-de-modelo-ilusao-visibilidade-como-medir-participacao.html">citações de IA subiram? Pode ser mudança de modelo</a>. Um case honesto mostra pelo menos uma destas comparações:</p>
+        <ul>
+          <li><strong>Participação, não só contagem</strong>: em quantas das respostas a marca aparece, comparada às outras marcas que aparecem nas mesmas respostas.</li>
+          <li><strong>Concorrentes no mesmo período</strong>: se todas as marcas do setor subiram juntas, a causa provável é o motor.</li>
+          <li><strong>Perguntas em que nada foi publicado</strong>: se elas subiram tanto quanto as perguntas trabalhadas, o ganho não vem das páginas novas.</li>
+        </ul>
+        <p>Outro ponto que costuma ficar escondido são as falhas de coleta. Se uma consulta à API do motor falha, ela não pode virar “não citou”. No radar da Refrain, uma execução com erro fica registrada como erro e sai do denominador da taxa. Pergunte à agência como ela trata isso.</p>
+
+        <h2>Quanto tempo um case precisa cobrir?</h2>
+        <p>O suficiente para ter várias rodadas antes e várias depois da publicação, com as mesmas perguntas. Uma única medição de cada lado não separa o efeito do trabalho da variação normal das respostas. O texto sobre <a href="quanto-tempo-leva-geo-dar-resultado-chatgpt-perplexity.html">quanto tempo o GEO leva para dar resultado</a> mostra o que o radar registrou depois de publicar páginas de resposta e por que os motores reagem em ritmos diferentes.</p>
+
+        <h2>O que pedir a uma agência antes de acreditar no case</h2>
+        <ol>
+          <li>A lista das perguntas usadas e os motores consultados.</li>
+          <li>O registro de cada resposta: data, motor, se a marca foi mencionada, se foi linkada e quais URLs foram citadas.</li>
+          <li>A medição de antes do trabalho, com as mesmas perguntas.</li>
+          <li>As URLs do que foi publicado e as datas de publicação.</li>
+          <li>Permissão para você refazer algumas dessas perguntas e comparar.</li>
+        </ol>
+        <p>O case piloto da Refrain, com a <a href="../case-climatewise.html">ClimateWise</a>, segue essa lógica: os artefatos publicados (llms.txt, pacote de conteúdo e schema) estão em links públicos no GitHub, e a página informa a data de início da linha de base. Ainda é um piloto em andamento, e é assim que ele está descrito.</p>
+
+        <h2>Dá para refazer a medição sozinho?</h2>
+        <p>Dá, em pequena escala. Escolha poucas perguntas que um cliente faria, rode cada uma no ChatGPT com busca, no Perplexity, no Gemini e no Modo IA do Google em dias diferentes e anote se a marca aparece pelo nome e se o site entra como fonte. Isso não substitui uma medição com muitas execuções, mas basta para conferir se um case faz sentido. Para quem prefere um diagnóstico pronto, o Gabarito GEO roda perguntas reais e mostra quais fontes cada motor usou.</p>
+        <p>As respostas das IAs mudam com frequência. Este texto reflete os estudos e as práticas de medição como estavam em 04/12/2026.</p>
+        </div>
+        <div class="prose-r"><h2>Perguntas frequentes</h2></div>
+        <div class="space-y-3 mt-4"><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Um print do ChatGPT citando a marca prova que o GEO funcionou?</summary><p class="mt-2 text-mist text-sm">Não. Prova que a marca apareceu naquela resposta. As respostas mudam a cada execução: no estudo da SparkToro, a chance de ChatGPT ou da IA do Google repetirem a mesma lista de marcas em duas respostas ficou abaixo de 1 em 100. Um resultado precisa ser uma taxa sobre várias respostas, com data.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O que é linha de base em um case de GEO?</summary><p class="mt-2 text-mist text-sm">É a medição feita antes do trabalho, com as mesmas perguntas e os mesmos motores que serão usados depois. Sem ela, não há como saber se a marca já aparecia antes ou se o número subiu por outro motivo.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Qual a diferença entre menção e link em um case?</summary><p class="mt-2 text-mist text-sm">Menção é a IA citar o nome da marca no texto da resposta. Link é a IA usar uma página da marca como fonte. Uma marca pode ser mencionada sem ser linkada e vice-versa, então um case deve informar as duas taxas separadas.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Um case sem o nome do cliente vale alguma coisa?</summary><p class="mt-2 text-mist text-sm">Vale pouco, porque ninguém consegue conferir. Muitos clientes não autorizam a divulgação; nesse caso, peça à agência a medição completa em reunião, com as respostas registradas, ou um piloto medido na sua própria marca.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Posso refazer a medição de um case sozinho?</summary><p class="mt-2 text-mist text-sm">Se o case informa as perguntas e os motores, sim. Faça as mesmas perguntas em dias diferentes, registre se a marca foi mencionada e linkada e compare com a taxa divulgada. Diferenças pequenas são esperadas, porque as respostas variam.</p></details></div>
+        <div class="prose-r"><h2>Fontes</h2><ul>
+<li><a href="https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/" rel="noopener">https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/</a> — SparkToro, “AIs are highly inconsistent when recommending brands or products; marketers should take care when tracking AI visibility”, janeiro de 2026 (consultada em 04/12/2026)</li>
+<li><a href="https://searchengineland.com/ai-recommendation-lists-rarely-repeat-study-468076" rel="noopener">https://searchengineland.com/ai-recommendation-lists-rarely-repeat-study-468076</a> — Search Engine Land, “AI recommendation lists repeat less than 1% of the time: Study” (consultada em 04/12/2026)</li>
+</ul></div>
+        <div class="mt-12 rounded-2xl card-border bg-charcoal-800 p-6">
+          <p class="text-snow font-semibold text-lg">Quer medir a sua marca do jeito que um case sério mede?</p>
+          <p class="mt-2 text-mist text-sm">O Gabarito GEO da Refrain testa perguntas reais no ChatGPT, Perplexity e Gemini, mostra quais fontes cada motor usou e entrega score, gaps priorizados e checklist em minutos. R$ 497, pagamento único.</p>
+          <div class="mt-4 flex flex-wrap gap-3"><a href="../precos.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition">Ver preços do Gabarito</a><a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 hover:text-cyan transition">Fazer diagnóstico rápido</a></div>
+        </div>
+      
+        <aside class="mt-12 p-5 rounded-xl border border-white/10 bg-white/5" aria-label="Sobre o autor">
+          <p class="text-snow font-semibold">Sobre o autor</p>
+          <p class="mt-2 text-sm text-mist"><a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a> é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.</p>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-charcoal-700 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-8">
+      <div>
+        <a href="../index.html" class="inline-block" aria-label="Refrain — início"><img src="../assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
+        <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
+        <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-mist">
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Site</p>
+          <a href="../servicos.html" class="block hover:text-cyan">Serviços</a>
+          <a href="../metodologia.html" class="block hover:text-cyan">Metodologia</a>
+          <a href="../case-climatewise.html" class="block hover:text-cyan">Case</a>
+          <a href="../orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
+          <a href="../precos.html" class="block hover:text-cyan">Preços</a>
+          <a href="./" class="block hover:text-cyan">Artigos</a>
+          <a href="/estudos/quem-as-ias-citam-no-brasil/" class="block hover:text-cyan">Estudo: quem as IAs citam</a>
+          <a href="/autor/leandro-franca-de-mello/" class="block hover:text-cyan">Autor</a>
+          <a href="../contato.html" class="block hover:text-cyan">Contato</a>
+          <a href="../portal.html" class="block hover:text-cyan">Portal</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
+          <a href="../privacidade.html" class="block hover:text-cyan">Privacidade</a>
+          <a href="../termos.html" class="block hover:text-cyan">Termos</a>
+          <a href="../llms.txt" class="block hover:text-cyan font-mono text-xs">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-charcoal-700 text-xs text-mist/50">
+      © 2026 Refrain · Leandro França de Mello
+    </div>
+  </footer>
+<script src="https://app.refrain.com.br/chat-widget.js" async></script>
+</body>
+</html>
