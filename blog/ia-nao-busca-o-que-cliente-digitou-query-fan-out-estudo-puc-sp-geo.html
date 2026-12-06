@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A IA não pesquisa o que o cliente digitou: estudo da PUC-SP sobre query fan-out | Blog Refrain</title>
+  <meta name="description" content="Auditoria da PUC-SP publicada em 2/12/2026 mostra que só 9% das buscas feitas por GPT, Claude, Gemini e DeepSeek repetem a pergunta do usuário, e nenhuma no sistema da OpenAI. Veja o que o estudo mediu, seus limites e o que muda no conteúdo de quem quer ser citado." />
+  <link rel="canonical" href="https://www.refrain.com.br/blog/ia-nao-busca-o-que-cliente-digitou-query-fan-out-estudo-puc-sp-geo.html" />
+  <meta property="og:title" content="A IA não pesquisa o que o seu cliente digitou: o que o estudo da PUC-SP sobre query fan-out muda no seu conteúdo" />
+  <meta property="og:description" content="Auditoria da PUC-SP publicada em 2/12/2026 mostra que só 9% das buscas feitas por GPT, Claude, Gemini e DeepSeek repetem a pergunta do usuário, e nenhuma no sistema da OpenAI. Veja o que o estudo mediu, seus limites e o que muda no conteúdo de quem quer ser citado." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.refrain.com.br/blog/ia-nao-busca-o-que-cliente-digitou-query-fan-out-estudo-puc-sp-geo.html" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Refrain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.refrain.com.br/blog/ia-nao-busca-o-que-cliente-digitou-query-fan-out-estudo-puc-sp-geo.html#article",
+   "headline": "A IA não pesquisa o que o seu cliente digitou: o que o estudo da PUC-SP sobre query fan-out muda no seu conteúdo",
+   "description": "Auditoria da PUC-SP publicada em 2/12/2026 mostra que só 9% das buscas feitas por GPT, Claude, Gemini e DeepSeek repetem a pergunta do usuário, e nenhuma no sistema da OpenAI. Veja o que o estudo mediu, seus limites e o que muda no conteúdo de quem quer ser citado.",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-06",
+   "dateModified": "2026-12-06",
+   "author": {
+    "@type": "Person",
+    "name": "Leandro França de Mello",
+    "description": "Leandro França de Mello é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.",
+    "jobTitle": "Fundador da Refrain",
+    "url": "https://www.refrain.com.br/autor/leandro-franca-de-mello/",
+    "@id": "https://www.refrain.com.br/autor/leandro-franca-de-mello/#person",
+    "worksFor": {
+     "@id": "https://www.refrain.com.br/#organization"
+    },
+    "knowsAbout": [
+     "GEO",
+     "SEO",
+     "Google Ads",
+     "machine learning"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.refrain.com.br/#organization",
+    "name": "Refrain",
+    "url": "https://www.refrain.com.br/"
+   },
+   "mainEntityOfPage": "https://www.refrain.com.br/blog/ia-nao-busca-o-que-cliente-digitou-query-fan-out-estudo-puc-sp-geo.html",
+   "citation": [
+    "https://arxiv.org/abs/2612.03698",
+    "https://help.openai.com/en/articles/9237897-chatgpt-search",
+    "https://developers.google.com/search/docs/appearance/ai-features",
+    "https://developers.google.com/search/docs/essentials/spam-policies?hl=pt-br#scaled-content"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.refrain.com.br/blog/ia-nao-busca-o-que-cliente-digitou-query-fan-out-estudo-puc-sp-geo.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "O que é query fan-out?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "É o processo em que a IA com busca na web não pesquisa a frase do usuário: ela decide se vai pesquisar, escreve as próprias consultas (as consultas derivadas) e monta a resposta com as fontes que escolhe. O Google descreve o fan-out como um conjunto de consultas relacionadas, feitas ao mesmo tempo, geradas pelo modelo para buscar mais resultados."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O ChatGPT pesquisa exatamente o que eu digito?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Normalmente não. A própria OpenAI diz que a busca do ChatGPT costuma reescrever a pergunta em uma ou mais consultas específicas, e pode usar a localização aproximada do IP e memórias salvas. Na auditoria da PUC-SP, nenhuma das consultas feitas pelo sistema da OpenAI (via API) repetiu a pergunta literal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O estudo da PUC-SP vale para o ChatGPT que meus clientes usam?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Com ressalvas. Os autores testaram as APIs, não as interfaces de chat, em 12 temas e em uma coleta de 12 de outubro de 2026. Eles mesmos lembram que, no ChatGPT, as fontes da API recuperam só cerca de um quarto das URLs citadas pela interface web, segundo outro estudo. Use os números como sinal de comportamento, não como medida exata do app."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Devo criar uma página para cada variação de pergunta?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. O Google diz que criar conteúdo separado para cada variação ou consulta de fan-out, principalmente para manipular as respostas de IA, viola a política contra abuso de conteúdo em escala, e que muitas páginas não deixam um site mais relevante. Melhor ter páginas completas, com os termos que a IA costuma acrescentar, como preço, ano e local."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Escrever em português ajuda a ser citado pela IA no Brasil?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Segundo o estudo, a língua da pergunta pesa mais do que o país do usuário. Com perguntas em português, a fatia de fontes .br recuperadas subiu de 14 a 43 pontos percentuais, conforme o sistema, e os sites .com.br passaram de 10% para 45% das fontes citadas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Testar uma pergunta uma vez no ChatGPT basta para medir minha visibilidade?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. Na auditoria, só 13% das consultas de uma execução reapareceram iguais em outra execução idêntica, e a decisão de pesquisar ou não mudou em 18 de 192 combinações. Repita cada pergunta várias vezes e olhe a frequência com que você aparece."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://www.refrain.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.refrain.com.br/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "A IA não pesquisa o que o seu cliente digitou: o que o estudo da PUC-SP sobre query fan-out muda no seu conteúdo",
+     "item": "https://www.refrain.com.br/blog/ia-nao-busca-o-que-cliente-digitou-query-fan-out-estudo-puc-sp-geo.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { 950: '#0B1220', 900: '#0f1218', 800: '#161b22', 700: '#1e2530', 600: '#2a3341' },
+            cyan: { DEFAULT: '#2F6BFF', dim: '#2557d6' },
+            teal: { DEFAULT: '#00A896' },
+            cream: { DEFAULT: '#F7F5F1' },
+            warn: { DEFAULT: '#E85D04' },
+            mist: '#a8b2c1',
+            snow: '#e8ecf1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: { 'glow-sm': '0 0 20px rgba(47,107,255,0.2)', glow: '0 0 40px rgba(47,107,255,0.15)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B1220; color: #e8ecf1; }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); }
+    .card-border { border: 1px solid rgba(42,51,65,0.9); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(47,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .field-error { border-color: #E85D04 !important; }
+    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+<script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
+</head>
+<body class="font-sans antialiased">
+  <style>
+    .prose-r h2 { font-size:1.5rem; font-weight:700; color:#e8ecf1; margin-top:2.5rem; margin-bottom:.75rem; }
+    .prose-r p { color:#c9d1dc; line-height:1.75; margin-top:1rem; }
+    .prose-r ul, .prose-r ol { color:#c9d1dc; margin-top:1rem; padding-left:1.25rem; line-height:1.75; }
+    .prose-r ul { list-style:disc; } .prose-r ol { list-style:decimal; }
+    .prose-r a { color:#2F6BFF; text-decoration:underline; }
+    .prose-r table { width:100%; margin-top:1.25rem; border-collapse:collapse; font-size:.9rem; }
+    .prose-r th, .prose-r td { border:1px solid rgba(42,51,65,0.9); padding:.6rem .75rem; text-align:left; vertical-align:top; color:#c9d1dc; }
+    .prose-r th { background:#161b22; color:#e8ecf1; }
+    .prose-r code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:#161b22; padding:.1rem .3rem; border-radius:.25rem; }
+  </style>
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-charcoal-600/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <img src="../assets/refrain-wordmark.svg" alt="Refrain" width="119" height="32" class="h-8 w-auto" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="../servicos.html" class="hover:text-cyan transition">Serviços</a>
+        <a href="../metodologia.html" class="hover:text-cyan transition">Metodologia</a>
+        <a href="../case-climatewise.html" class="hover:text-cyan transition">Case</a>
+        <a href="../orcamento.html" class="hover:text-cyan transition">Diagnóstico</a>
+        <a href="../index.html#pacotes" class="hover:text-cyan transition">Pacotes</a>
+        <a href="../precos.html" class="hover:text-cyan transition">Preços</a>
+        <a href="./" class="text-cyan">Blog</a>
+        <a href="../contato.html" class="hover:text-cyan transition">Contato</a>
+      </nav>
+      <a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition shadow-glow-sm">Diagnóstico rápido</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 pb-20 sm:pt-32 grid-bg">
+      <article class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3"><a href="./" class="hover:underline">Blog</a> · 6 de dezembro de 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-snow tracking-tight">A IA não pesquisa o que o seu cliente digitou: o que o estudo da PUC-SP sobre query fan-out muda no seu conteúdo</h1>
+        <div class="prose-r">
+        <p><strong>Resposta direta:</strong> quando o ChatGPT, o Claude ou o Gemini pesquisam na web, eles quase nunca buscam a frase que o cliente digitou. Uma auditoria da PUC-SP publicada em 2 de dezembro de 2026 mediu que só 9% de 2.015 consultas geradas por quatro IAs repetiam a pergunta literal, e nenhuma no sistema da OpenAI (<a href="https://arxiv.org/abs/2612.03698" rel="noopener">Terra e Cortiz, arXiv</a>). Para ser citado, sua página precisa responder às perguntas que a IA reescreve, que trazem preço, ano, local e outras fontes, e não só à palavra-chave exata.</p>
+
+        <h2>O que o estudo da PUC-SP mediu?</h2>
+        <p>Kizzy Terra e Diogo Cortiz, do programa de doutorado TIDD da PUC-SP, auditaram o <em>query fan-out</em>: o caminho entre a pergunta do usuário, as consultas que a IA escreve por conta própria e as fontes que ela escolhe (<a href="https://arxiv.org/abs/2612.03698" rel="noopener">arXiv 2612.03698</a>).</p>
+        <ul>
+          <li><strong>Sistemas:</strong> GPT-5.6 Luna (OpenAI), Claude Sonnet 5.5 (Anthropic), Gemini 3.6 Flash (Google) e DeepSeek V4 Flash, todos pelas APIs públicas com busca na web.</li>
+          <li><strong>Perguntas:</strong> 12 temas do Year in Search 2025 do Google para o Brasil, em português e em inglês, com usuário simulado no Brasil e nos Estados Unidos.</li>
+          <li><strong>Repetição:</strong> cinco execuções idênticas por combinação, 960 chamadas no total, coletadas em 12 de outubro de 2026.</li>
+        </ul>
+        <p>O custo total foi de US$ 22,61, sem nenhum acordo com as empresas. É um relatório técnico de pesquisa de doutorado em andamento, publicado no arXiv, ou seja, ainda sem revisão por pares.</p>
+
+        <h2>Quanto a IA muda a pergunta do usuário?</h2>
+        <p>Muito. Das 815 coletas em que houve busca, saíram 2.015 consultas derivadas. Termos que não estavam na pergunta aparecem em 77% a 95% delas, conforme o sistema. Recorte de tempo (um ano, por exemplo) vai de 17% das consultas no Google a 69% na OpenAI. Só a OpenAI direcionou buscas para sites específicos com o operador <code>site:</code>, em 48% das suas consultas (<a href="https://arxiv.org/abs/2612.03698" rel="noopener">Terra e Cortiz</a>).</p>
+        <p>Entre os termos mais acrescentados estão “preço”, “oficial” e “sanções”. Para quem vende, o recado é claro: a IA tende a buscar dados concretos que a pergunta nem pediu.</p>
+        <p>A OpenAI confirma o comportamento na própria documentação: a busca do ChatGPT “normalmente reescreve” a pergunta em uma ou mais consultas específicas, pode mandar consultas adicionais depois de ver os primeiros resultados e pode usar a localização aproximada do IP e memórias salvas (<a href="https://help.openai.com/en/articles/9237897-chatgpt-search" rel="noopener">Central de Ajuda da OpenAI</a>). O Google descreve o fan-out como consultas relacionadas, feitas ao mesmo tempo pelo modelo, para buscar mais resultados (<a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">Google Search Central</a>).</p>
+
+        <h2>Como cada IA se comportou?</h2>
+        <div class="overflow-x-auto"><table>
+          <thead><tr><th>Sistema</th><th>Consultas iguais à pergunta</th><th>Consultas por pergunta (PT)</th><th>Consultas que se repetem em execução idêntica</th><th>Fonte que se destaca</th></tr></thead>
+          <tbody>
+            <tr><td>OpenAI (GPT-5.6 Luna)</td><td>0%</td><td>4,2</td><td>7%</td><td>reddit.com, acima de 10% das fontes recuperadas</td></tr>
+            <tr><td>Google (Gemini 3.6 Flash)</td><td>19%</td><td>1,9</td><td>10%</td><td>youtube.com, 11% das fontes</td></tr>
+            <tr><td>Anthropic (Claude Sonnet 5.5)</td><td>7%</td><td>1,1</td><td>48%</td><td>Wikipédia em inglês e CNN Brasil</td></tr>
+            <tr><td>DeepSeek V4 Flash</td><td>15%</td><td>2,3</td><td>15%</td><td>Agência Brasil</td></tr>
+          </tbody>
+        </table></div>
+        <p>Fonte da tabela: <a href="https://arxiv.org/abs/2612.03698" rel="noopener">Terra e Cortiz, arXiv 2612.03698</a> (figuras 1 e 2, tabelas 3 e 4 e seção 5.2). Cada sistema tem seu próprio repertório: 74% dos domínios recuperados pela OpenAI e 54% dos do Google não foram recuperados por nenhum outro sistema auditado.</p>
+
+        <h2>De onde vêm as fontes citadas?</h2>
+        <p>Depende da IA e do tipo de pergunta. Em perguntas de preço, o Reddit foi 21% das fontes da OpenAI e o Instagram, 9% das do Google. No Google, pelo menos um vídeo do YouTube apareceu em 51% das coletas. Em definições, a Wikipédia em inglês foi 29% das fontes do Claude (<a href="https://arxiv.org/abs/2612.03698" rel="noopener">Terra e Cortiz</a>).</p>
+        <p>Nas perguntas sobre o preço do Mounjaro, farmácias, comparadores de preço, serviços de telessaúde e o fabricante somaram 57% das citações do Google e 75% das da OpenAI. Outro detalhe: a OpenAI citou só 7% das fontes que recuperou. Aparecer na busca da IA não garante entrar na resposta.</p>
+
+        <h2>A língua da pergunta muda as fontes?</h2>
+        <p>Sim, e mais do que o país do usuário. Com perguntas em português, a fatia de fontes com domínio .br recuperadas subiu de 14 a 43 pontos percentuais, conforme o sistema. Entre as fontes citadas, o .com.br passou de 10% com perguntas em inglês para 45% com perguntas em português (<a href="https://arxiv.org/abs/2612.03698" rel="noopener">Terra e Cortiz</a>). Os autores sugerem que a própria língua funciona como sinal de país. O efeito da origem do usuário ficou inconclusivo.</p>
+        <p>Para empresas brasileiras, isso reforça ter conteúdo bom em português, e não só traduções. Tratamos do caso inverso em <a href="/blog/ia-cita-paginas-em-ingles-pergunta-em-portugues-hreflang-perplexity.html">quando a IA cita páginas em inglês para perguntas em português</a>.</p>
+
+        <h2>Quando a IA nem pesquisa?</h2>
+        <p>Em 145 das 960 coletas, as IAs responderam sem buscar. Todas eram perguntas conceituais, do tipo “o que é” e “por que”. Nenhuma pergunta sobre fatos recentes, política ou preço ficou sem busca (<a href="https://arxiv.org/abs/2612.03698" rel="noopener">Terra e Cortiz</a>).</p>
+        <p>Na prática, perguntas de compra e comparação são as que abrem espaço para citar sites. É ali que PMEs, clínicas, SaaS, e-commerces e escolas têm mais chance de entrar na resposta.</p>
+
+        <h2>O que muda no conteúdo de quem quer ser citado?</h2>
+        <p>Estas recomendações são leitura nossa do estudo, não conclusões dos autores:</p>
+        <ul>
+          <li><strong>Cubra os termos que a IA acrescenta.</strong> Preço ou faixa de preço, ano, cidade, nome oficial do produto e fonte primária. Se a IA busca “preço 2026 São Paulo”, uma página sem esses dados perde para quem os mostra.</li>
+          <li><strong>Seja a fonte primária do seu dado.</strong> Na política, a OpenAI foi buscar o site oficial do governo americano. Tabela de preços, condições e especificações publicadas por você, em texto, dão à IA um motivo para citar a sua página.</li>
+          <li><strong>Escreva em português do Brasil.</strong> A língua da pergunta puxa fontes .br.</li>
+          <li><strong>Esteja onde cada IA busca.</strong> YouTube e Instagram pesaram no Google; Reddit pesou na OpenAI. Teste as perguntas do seu mercado e veja que domínios aparecem.</li>
+          <li><strong>Não crie uma página para cada variação.</strong> O Google avisa que fazer conteúdo separado para cada consulta de fan-out, principalmente para manipular respostas de IA, viola a política de abuso de conteúdo em escala (<a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">Google Search Central</a>; <a href="https://developers.google.com/search/docs/essentials/spam-policies?hl=pt-br#scaled-content" rel="noopener">políticas de spam</a>). Prefira páginas completas, com <a href="/blog/paginas-de-resposta-uma-pergunta-por-pagina-chatgpt-perplexity-linkar.html">uma pergunta real bem respondida por página</a>.</li>
+        </ul>
+        <p>O Google também usa fan-out no Modo IA; explicamos em <a href="/blog/gemini-4-hydrogen-modo-ia-google-query-fan-out-o-que-muda.html">Gemini 4 Hydrogen e o query fan-out no Modo IA</a>.</p>
+
+        <h2>Como medir sua visibilidade se as consultas mudam a cada vez?</h2>
+        <p>Com repetição. Só 13% das consultas de uma execução reapareceram iguais em outra execução idêntica (de 7% na OpenAI a 48% no Claude), e a decisão de pesquisar mudou em 18 de 192 combinações (<a href="https://arxiv.org/abs/2612.03698" rel="noopener">Terra e Cortiz</a>). Um teste único no ChatGPT diz pouco.</p>
+        <ul>
+          <li>Rode cada pergunta de decisão várias vezes, em dias diferentes, e conte em quantas respostas a marca aparece.</li>
+          <li>Teste em português, que é como o seu cliente pergunta.</li>
+          <li>Separe perguntas conceituais (a IA pode nem pesquisar) de perguntas de preço e comparação (a IA quase sempre pesquisa).</li>
+        </ul>
+        <p>Mais detalhes em <a href="/blog/como-medir-marca-chatgpt-gemini-perplexity.html">como medir sua marca no ChatGPT, Gemini e Perplexity</a>.</p>
+
+        <h2>Quais são os limites do estudo?</h2>
+        <p>Os próprios autores listam: foram 12 temas, duas línguas, duas origens e uma data, sempre pela API, e não pelo chat. Eles lembram que, no ChatGPT, as fontes da API recuperam só cerca de um quarto das URLs citadas pela interface web, segundo outro trabalho (<a href="https://arxiv.org/abs/2612.03698" rel="noopener">Terra e Cortiz, seção 6.5</a>). Boa parte dos temas era de notícias e política, e só parte deles envolvia preço ou compra. Por isso, trate os percentuais como sinal de comportamento, não como medida exata do que o seu cliente vê.</p>
+        <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="space-y-3 mt-4"><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O que é query fan-out?</summary><p class="mt-2 text-mist text-sm">É o processo em que a IA com busca na web não pesquisa a frase do usuário: ela decide se vai pesquisar, escreve as próprias consultas (as consultas derivadas) e monta a resposta com as fontes que escolhe. O Google descreve o fan-out como um conjunto de consultas relacionadas, feitas ao mesmo tempo, geradas pelo modelo para buscar mais resultados.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O ChatGPT pesquisa exatamente o que eu digito?</summary><p class="mt-2 text-mist text-sm">Normalmente não. A própria OpenAI diz que a busca do ChatGPT costuma reescrever a pergunta em uma ou mais consultas específicas, e pode usar a localização aproximada do IP e memórias salvas. Na auditoria da PUC-SP, nenhuma das consultas feitas pelo sistema da OpenAI (via API) repetiu a pergunta literal.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O estudo da PUC-SP vale para o ChatGPT que meus clientes usam?</summary><p class="mt-2 text-mist text-sm">Com ressalvas. Os autores testaram as APIs, não as interfaces de chat, em 12 temas e em uma coleta de 12 de outubro de 2026. Eles mesmos lembram que, no ChatGPT, as fontes da API recuperam só cerca de um quarto das URLs citadas pela interface web, segundo outro estudo. Use os números como sinal de comportamento, não como medida exata do app.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Devo criar uma página para cada variação de pergunta?</summary><p class="mt-2 text-mist text-sm">Não. O Google diz que criar conteúdo separado para cada variação ou consulta de fan-out, principalmente para manipular as respostas de IA, viola a política contra abuso de conteúdo em escala, e que muitas páginas não deixam um site mais relevante. Melhor ter páginas completas, com os termos que a IA costuma acrescentar, como preço, ano e local.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Escrever em português ajuda a ser citado pela IA no Brasil?</summary><p class="mt-2 text-mist text-sm">Segundo o estudo, a língua da pergunta pesa mais do que o país do usuário. Com perguntas em português, a fatia de fontes .br recuperadas subiu de 14 a 43 pontos percentuais, conforme o sistema, e os sites .com.br passaram de 10% para 45% das fontes citadas.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Testar uma pergunta uma vez no ChatGPT basta para medir minha visibilidade?</summary><p class="mt-2 text-mist text-sm">Não. Na auditoria, só 13% das consultas de uma execução reapareceram iguais em outra execução idêntica, e a decisão de pesquisar ou não mudou em 18 de 192 combinações. Repita cada pergunta várias vezes e olhe a frequência com que você aparece.</p></details></div>
+        <div class="prose-r"><h2>Fontes</h2><ul>
+<li><a href="https://arxiv.org/abs/2612.03698" rel="noopener">https://arxiv.org/abs/2612.03698</a> — Kizzy Terra e Diogo Cortiz (PUC-SP), “An Approach to the External Auditing of Query Fan-Out: Derived Queries, Sources, and Observability in Web-Search-Enabled LLM APIs”, arXiv 2612.03698, 02/12/2026 (consultada em 06/12/2026)</li>
+<li><a href="https://help.openai.com/en/articles/9237897-chatgpt-search" rel="noopener">https://help.openai.com/en/articles/9237897-chatgpt-search</a> — Central de Ajuda da OpenAI, “ChatGPT search”, seção sobre informações compartilhadas com provedores de busca (consultada em 06/12/2026)</li>
+<li><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">https://developers.google.com/search/docs/appearance/ai-features</a> — Google Search Central, “Optimizing your website for generative AI features on Google Search” (consultada em 06/12/2026)</li>
+<li><a href="https://developers.google.com/search/docs/essentials/spam-policies?hl=pt-br#scaled-content" rel="noopener">https://developers.google.com/search/docs/essentials/spam-policies?hl=pt-br#scaled-content</a> — Google Search Central, políticas de spam, “Abuso de conteúdo em escala” (consultada em 06/12/2026)</li>
+</ul></div>
+        <div class="mt-12 rounded-2xl card-border bg-charcoal-800 p-6">
+          <p class="text-snow font-semibold text-lg">Quando a IA reescreve a pergunta do seu cliente, ela encontra a sua página?</p>
+          <p class="mt-2 text-mist text-sm">O Gabarito GEO da Refrain testa perguntas reais do seu mercado no ChatGPT, Perplexity e Gemini, mostra quem é citado no seu lugar e entrega score, gaps priorizados e checklist em minutos. R$ 497, pagamento único.</p>
+          <div class="mt-4 flex flex-wrap gap-3"><a href="../precos.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition">Ver preços do Gabarito</a><a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 hover:text-cyan transition">Fazer diagnóstico rápido</a></div>
+        </div>
+      
+        <aside class="mt-12 p-5 rounded-xl border border-white/10 bg-white/5" aria-label="Sobre o autor">
+          <p class="text-snow font-semibold">Sobre o autor</p>
+          <p class="mt-2 text-sm text-mist"><a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a> é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.</p>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-charcoal-700 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-8">
+      <div>
+        <a href="../index.html" class="inline-block" aria-label="Refrain — início"><img src="../assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
+        <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
+        <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-mist">
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Site</p>
+          <a href="../servicos.html" class="block hover:text-cyan">Serviços</a>
+          <a href="../metodologia.html" class="block hover:text-cyan">Metodologia</a>
+          <a href="../case-climatewise.html" class="block hover:text-cyan">Case</a>
+          <a href="../orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
+          <a href="../precos.html" class="block hover:text-cyan">Preços</a>
+          <a href="./" class="block hover:text-cyan">Artigos</a>
+          <a href="/estudos/quem-as-ias-citam-no-brasil/" class="block hover:text-cyan">Estudo: quem as IAs citam</a>
+          <a href="/autor/leandro-franca-de-mello/" class="block hover:text-cyan">Autor</a>
+          <a href="../contato.html" class="block hover:text-cyan">Contato</a>
+          <a href="../portal.html" class="block hover:text-cyan">Portal</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
+          <a href="../privacidade.html" class="block hover:text-cyan">Privacidade</a>
+          <a href="../termos.html" class="block hover:text-cyan">Termos</a>
+          <a href="../llms.txt" class="block hover:text-cyan font-mono text-xs">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-charcoal-700 text-xs text-mist/50">
+      © 2026 Refrain · Leandro França de Mello
+    </div>
+  </footer>
+<script src="https://app.refrain.com.br/chat-widget.js" async></script>
+</body>
+</html>
