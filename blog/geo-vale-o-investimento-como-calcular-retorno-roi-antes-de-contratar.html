@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO vale o investimento? Como calcular o retorno antes de contratar e o que medir depois | Blog Refrain</title>
+  <meta name="description" content="GEO se paga quando os clientes que chegam por respostas de IA cobrem o custo no prazo do contrato. Veja a conta de ponto de equilíbrio, por que o clique sozinho subestima o retorno (Pew, Ahrefs) e as três medições para acompanhar depois." />
+  <link rel="canonical" href="https://www.refrain.com.br/blog/geo-vale-o-investimento-como-calcular-retorno-roi-antes-de-contratar.html" />
+  <meta property="og:title" content="GEO vale o investimento? Como calcular o retorno antes de contratar e o que medir depois" />
+  <meta property="og:description" content="GEO se paga quando os clientes que chegam por respostas de IA cobrem o custo no prazo do contrato. Veja a conta de ponto de equilíbrio, por que o clique sozinho subestima o retorno (Pew, Ahrefs) e as três medições para acompanhar depois." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.refrain.com.br/blog/geo-vale-o-investimento-como-calcular-retorno-roi-antes-de-contratar.html" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Refrain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.refrain.com.br/blog/geo-vale-o-investimento-como-calcular-retorno-roi-antes-de-contratar.html#article",
+   "headline": "GEO vale o investimento? Como calcular o retorno antes de contratar e o que medir depois",
+   "description": "GEO se paga quando os clientes que chegam por respostas de IA cobrem o custo no prazo do contrato. Veja a conta de ponto de equilíbrio, por que o clique sozinho subestima o retorno (Pew, Ahrefs) e as três medições para acompanhar depois.",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
+   "author": {
+    "@type": "Person",
+    "name": "Leandro França de Mello",
+    "description": "Leandro França de Mello é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.",
+    "jobTitle": "Fundador da Refrain",
+    "url": "https://www.refrain.com.br/autor/leandro-franca-de-mello/",
+    "@id": "https://www.refrain.com.br/autor/leandro-franca-de-mello/#person",
+    "worksFor": {
+     "@id": "https://www.refrain.com.br/#organization"
+    },
+    "knowsAbout": [
+     "GEO",
+     "SEO",
+     "Google Ads",
+     "machine learning"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.refrain.com.br/#organization",
+    "name": "Refrain",
+    "url": "https://www.refrain.com.br/"
+   },
+   "mainEntityOfPage": "https://www.refrain.com.br/blog/geo-vale-o-investimento-como-calcular-retorno-roi-antes-de-contratar.html",
+   "citation": [
+    "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+    "https://ahrefs.com/blog/ai-search-traffic-conversions-ahrefs/",
+    "https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/"
+   ],
+   "about": [
+    "GEO",
+    "ROI de GEO",
+    "custo de GEO",
+    "medição de visibilidade em IA"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.refrain.com.br/blog/geo-vale-o-investimento-como-calcular-retorno-roi-antes-de-contratar.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Como calcular o ROI de GEO?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some o custo do período (mensalidade vezes meses de contrato, mais setup) e compare com o lucro bruto dos clientes novos que chegaram por respostas de IA no mesmo período. Antes de contratar, inverta a conta: divida o custo pelo lucro bruto de um cliente para saber quantos clientes o GEO precisa trazer para empatar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Dá para medir o retorno de GEO só pelo Google Analytics?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não por completo. O GA4 mostra visitas com origem em chatgpt.com, perplexity.ai ou gemini.google.com, mas boa parte de quem lê uma resposta de IA não clica e chega depois buscando a marca pelo nome ou digitando o endereço. Por isso vale somar um campo de “como nos conheceu” no formulário e no atendimento."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Em quanto tempo o GEO precisa se pagar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depende do seu ciclo de venda. Uma regra prática é usar o período mínimo do contrato como prazo da conta de empate e acompanhar mês a mês a participação nas respostas, que costuma mudar antes da receita."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quando o GEO provavelmente não compensa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Quando quase ninguém pergunta a uma IA sobre a sua categoria antes de comprar, quando o lucro por cliente é baixo e sem recompra, ou quando o site não consegue transformar visita em contato. Testar as perguntas do seu cliente nos motores antes de contratar ajuda a ver isso."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Visitas vindas de IA convertem mais?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Há relatos nesse sentido, mas de sites específicos. A Ahrefs informou que a busca por IA trouxe 0,5% das visitas e 12,1% dos cadastros do próprio site em 30 dias. É o dado de uma empresa de software, não uma média de mercado; meça a sua taxa."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://www.refrain.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.refrain.com.br/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "GEO vale o investimento? Como calcular o retorno antes de contratar e o que medir depois",
+     "item": "https://www.refrain.com.br/blog/geo-vale-o-investimento-como-calcular-retorno-roi-antes-de-contratar.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { 950: '#0B1220', 900: '#0f1218', 800: '#161b22', 700: '#1e2530', 600: '#2a3341' },
+            cyan: { DEFAULT: '#2F6BFF', dim: '#2557d6' },
+            teal: { DEFAULT: '#00A896' },
+            cream: { DEFAULT: '#F7F5F1' },
+            warn: { DEFAULT: '#E85D04' },
+            mist: '#a8b2c1',
+            snow: '#e8ecf1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: { 'glow-sm': '0 0 20px rgba(47,107,255,0.2)', glow: '0 0 40px rgba(47,107,255,0.15)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B1220; color: #e8ecf1; }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); }
+    .card-border { border: 1px solid rgba(42,51,65,0.9); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(47,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .field-error { border-color: #E85D04 !important; }
+    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+<script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
+</head>
+<body class="font-sans antialiased">
+  <style>
+    .prose-r h2 { font-size:1.5rem; font-weight:700; color:#e8ecf1; margin-top:2.5rem; margin-bottom:.75rem; }
+    .prose-r p { color:#c9d1dc; line-height:1.75; margin-top:1rem; }
+    .prose-r ul, .prose-r ol { color:#c9d1dc; margin-top:1rem; padding-left:1.25rem; line-height:1.75; }
+    .prose-r ul { list-style:disc; } .prose-r ol { list-style:decimal; }
+    .prose-r a { color:#2F6BFF; text-decoration:underline; }
+    .prose-r table { width:100%; margin-top:1.25rem; border-collapse:collapse; font-size:.9rem; }
+    .prose-r th, .prose-r td { border:1px solid rgba(42,51,65,0.9); padding:.6rem .75rem; text-align:left; vertical-align:top; color:#c9d1dc; }
+    .prose-r th { background:#161b22; color:#e8ecf1; }
+    .prose-r code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:#161b22; padding:.1rem .3rem; border-radius:.25rem; }
+  </style>
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-charcoal-600/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <img src="../assets/refrain-wordmark.svg" alt="Refrain" width="119" height="32" class="h-8 w-auto" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="../servicos.html" class="hover:text-cyan transition">Serviços</a>
+        <a href="../metodologia.html" class="hover:text-cyan transition">Metodologia</a>
+        <a href="../case-climatewise.html" class="hover:text-cyan transition">Case</a>
+        <a href="../orcamento.html" class="hover:text-cyan transition">Diagnóstico</a>
+        <a href="../index.html#pacotes" class="hover:text-cyan transition">Pacotes</a>
+        <a href="../precos.html" class="hover:text-cyan transition">Preços</a>
+        <a href="./" class="text-cyan">Blog</a>
+        <a href="../contato.html" class="hover:text-cyan transition">Contato</a>
+      </nav>
+      <a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition shadow-glow-sm">Diagnóstico rápido</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 pb-20 sm:pt-32 grid-bg">
+      <article class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3"><a href="./" class="hover:underline">Blog</a> · 7 de dezembro de 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-snow tracking-tight">GEO vale o investimento? Como calcular o retorno antes de contratar e o que medir depois</h1>
+        <p class="mt-3 text-sm text-mist">Por <a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a></p>
+        <div class="prose-r">
+        <p id="resposta"><strong>GEO vale o investimento quando o lucro dos clientes que chegam por respostas de IA paga o custo dentro do prazo do contrato.</strong> Antes de contratar, faça a conta ao contrário: divida o custo total do período (mensalidade vezes meses, mais setup) pelo lucro bruto de um cliente novo. O resultado é quantos clientes o GEO precisa trazer para empatar. Depois de contratar, acompanhe três medições separadas: a participação da marca nas respostas (menção e link), as visitas vindas de IA no Google Analytics e os clientes que dizem ter conhecido a empresa por uma IA. Olhar só os cliques subestima o retorno, porque muita gente lê a resposta e não clica.</p>
+        <p>Este texto complementa o guia de <a href="quanto-custa-geo-no-brasil-2026.html">quanto custa GEO no Brasil</a>, que reúne os preços públicos de 11 empresas. Aqui a pergunta é outra: se o preço cabe no orçamento, como saber se ele volta.</p>
+
+        <h2>Por que o clique sozinho não mede o retorno de GEO?</h2>
+        <p>Porque a resposta da IA já entrega parte da informação, e o clique fica raro. Em uma análise de navegação de 900 adultos nos Estados Unidos em março de 2025, o Pew Research Center viu que quem encontrou um resumo de IA no Google clicou em um resultado tradicional em 8% das visitas, contra 15% de quem não viu resumo. Links dentro do próprio resumo foram clicados em 1% das visitas.</p>
+        <p>O Google apresenta outro lado: em agosto de 2025, Liz Reid, responsável pela Busca, escreveu que o volume total de cliques orgânicos para sites ficou relativamente estável em um ano e que a qualidade média dos cliques subiu. O texto não publicou números.</p>
+        <p>Na prática, as duas coisas apontam para o mesmo cuidado: quem vê sua marca recomendada pode não clicar na hora, mas voltar depois buscando o nome da empresa, digitando o endereço ou chamando no WhatsApp. Essas visitas aparecem no Analytics como busca pela marca ou acesso direto, não como “IA”.</p>
+
+        <h2>Visitas vindas de IA convertem mais?</h2>
+        <p>Há relatos de que sim, mas de sites específicos. A Ahrefs publicou que, em 30 dias, a busca por IA (ChatGPT, Perplexity, Gemini e outros) respondeu por 0,5% das visitas do site e por 12,1% dos cadastros. O próprio autor ressalva que é o dado de uma empresa e que os usuários de IA clicam bem menos em links do que na busca tradicional.</p>
+        <p>Não use esse número para projetar o seu resultado. Ele mostra só que uma visita vinda de IA pode valer mais do que uma visita comum, e que vale medir a sua taxa de conversão por origem em vez de assumir uma.</p>
+
+        <h2>Como fazer a conta antes de contratar</h2>
+        <p>A conta de ponto de equilíbrio precisa de dois números que você já tem: o custo do período e o lucro bruto de um cliente novo (o que sobra da venda depois do custo direto de entregar). Se o cliente compra de novo, use o lucro do tempo médio de relacionamento.</p>
+        <table>
+          <thead><tr><th>Passo</th><th>Conta</th><th>Exemplo ilustrativo</th></tr></thead>
+          <tbody>
+            <tr><td>1. Custo do período mínimo</td><td>mensalidade × meses de contrato + setup</td><td>Refrain Starter: 3 × R$ 4.900 + R$ 4.900 = R$ 19.600</td></tr>
+            <tr><td>2. Lucro bruto por cliente</td><td>receita do cliente − custo direto de entregar</td><td>R$ 3.000 (número inventado para o exemplo)</td></tr>
+            <tr><td>3. Clientes para empatar no período</td><td>custo ÷ lucro por cliente</td><td>R$ 19.600 ÷ R$ 3.000 ≈ 6,5, ou seja, 7 clientes em 3 meses</td></tr>
+            <tr><td>4. Clientes por mês depois do setup</td><td>mensalidade ÷ lucro por cliente</td><td>R$ 4.900 ÷ R$ 3.000 ≈ 1,6, ou seja, 2 clientes por mês</td></tr>
+          </tbody>
+        </table>
+        <p>Os preços da linha 1 são os da <a href="../precos.html">tabela oficial da Refrain</a> (também resumidos em <a href="/respostas/quanto-custa-geo-por-mes/">quanto custa GEO por mês</a>); o lucro por cliente é só um exemplo. Troque pelos seus números e pelo preço de qualquer fornecedor. A pergunta que sobra é se esse número de clientes é plausível vindo de respostas de IA no seu setor. Para responder, veja quantas pessoas perguntam a uma IA sobre a sua categoria, o que leva à próxima seção.</p>
+
+        <h2>Como testar se o seu cliente pergunta à IA</h2>
+        <p>Escreva de cinco a dez perguntas como o seu cliente escreveria na hora de escolher um fornecedor, por exemplo “qual a melhor empresa de X em Y para Z”. Rode cada uma no ChatGPT com busca, no Perplexity, no Gemini e no Modo IA do Google, em dias diferentes, e anote três coisas:</p>
+        <ul>
+          <li>Se a resposta recomenda empresas ou só explica o assunto.</li>
+          <li>Se a sua marca aparece pelo nome e se o seu site entra como fonte.</li>
+          <li>Quais sites levam o link quando a sua marca não aparece.</li>
+        </ul>
+        <p>Se as respostas recomendam concorrentes com link para páginas deles ou para listas de terceiros, há espaço a disputar. Se a IA nunca recomenda empresas para essas perguntas, o retorno tende a ser menor. O método completo está em <a href="como-medir-marca-chatgpt-gemini-perplexity.html">como medir sua marca no ChatGPT, no Gemini e no Perplexity</a>.</p>
+
+        <h2>O que medir depois de contratar</h2>
+        <ol>
+          <li><strong>Participação nas respostas.</strong> Em quantas respostas, de um total fixo de perguntas e motores, a marca foi mencionada e em quantas foi linkada, comparado à linha de base de antes do trabalho. É o indicador que costuma mudar primeiro.</li>
+          <li><strong>Visitas vindas de IA.</strong> No GA4, crie um canal ou filtro para origens como chatgpt.com, perplexity.ai, gemini.google.com e copilot.microsoft.com, e acompanhe as conversões dessa origem. O passo a passo está em <a href="quanto-trafego-chatgpt-ia-manda-para-sites-novembro-2026-como-medir-ga4.html">quanto tráfego o ChatGPT manda para sites e como medir no GA4</a>.</li>
+          <li><strong>Clientes que citam a IA.</strong> Inclua “ChatGPT ou outra IA” como opção no campo “como nos conheceu” do formulário, do CRM e do atendimento. É a única medição que capta quem leu a resposta, não clicou e voltou depois.</li>
+        </ol>
+        <p>Some os clientes da medição 3 com os convertidos da medição 2 (sem contar a mesma pessoa duas vezes) e compare com a conta de empate. Se a participação sobe e os clientes não aparecem, o problema pode estar nas perguntas escolhidas ou na página que recebe a visita, e não na IA.</p>
+
+        <h2>Quando o GEO provavelmente não se paga</h2>
+        <ul>
+          <li>O cliente compra por impulso ou por preço, sem pesquisar antes.</li>
+          <li>O lucro por cliente é baixo e não há recompra, então a conta de empate pede um volume que respostas de IA dificilmente trazem.</li>
+          <li>O site não tem página clara de serviço, preço ou contato, e a visita não vira conversa.</li>
+          <li>Ninguém mede a origem dos clientes, então o retorno nunca vai ser visto, mesmo que exista.</li>
+        </ul>
+
+        <h2>Como reduzir o risco antes de assinar</h2>
+        <p>Comece pelo menor compromisso que responde à dúvida. Um diagnóstico de pagamento único, como o Gabarito GEO (R$ 497), mostra como a marca aparece hoje e quais fontes os motores usam, e já serve de linha de base. Se for contratar uma agência, peça a medição de antes, o período mínimo de contrato e o que será entregue mês a mês, como sugerimos em <a href="como-escolher-agencia-de-geo-perguntas-antes-de-contratar.html">perguntas a fazer antes de contratar uma agência de GEO</a> e em <a href="como-avaliar-case-de-geo-resultado-visibilidade-ia-confiavel.html">como avaliar um case de GEO</a>. Se o time tem tempo para executar, compare com <a href="geo-equipe-interna-ou-agencia-o-que-fazer-sozinho-empresa-medio-porte.html">fazer GEO com equipe interna</a>.</p>
+        <p>Os estudos citados são de 2025 e o comportamento dos usuários muda junto com os motores. Este texto reflete as fontes como estavam em 07/12/2026.</p>
+        </div>
+        <div class="prose-r"><h2>Perguntas frequentes</h2></div>
+        <div class="space-y-3 mt-4"><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Como calcular o ROI de GEO?</summary><p class="mt-2 text-mist text-sm">Some o custo do período (mensalidade vezes meses de contrato, mais setup) e compare com o lucro bruto dos clientes novos que chegaram por respostas de IA no mesmo período. Antes de contratar, inverta a conta: divida o custo pelo lucro bruto de um cliente para saber quantos clientes o GEO precisa trazer para empatar.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Dá para medir o retorno de GEO só pelo Google Analytics?</summary><p class="mt-2 text-mist text-sm">Não por completo. O GA4 mostra visitas com origem em chatgpt.com, perplexity.ai ou gemini.google.com, mas boa parte de quem lê uma resposta de IA não clica e chega depois buscando a marca pelo nome ou digitando o endereço. Por isso vale somar um campo de “como nos conheceu” no formulário e no atendimento.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Em quanto tempo o GEO precisa se pagar?</summary><p class="mt-2 text-mist text-sm">Depende do seu ciclo de venda. Uma regra prática é usar o período mínimo do contrato como prazo da conta de empate e acompanhar mês a mês a participação nas respostas, que costuma mudar antes da receita.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Quando o GEO provavelmente não compensa?</summary><p class="mt-2 text-mist text-sm">Quando quase ninguém pergunta a uma IA sobre a sua categoria antes de comprar, quando o lucro por cliente é baixo e sem recompra, ou quando o site não consegue transformar visita em contato. Testar as perguntas do seu cliente nos motores antes de contratar ajuda a ver isso.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Visitas vindas de IA convertem mais?</summary><p class="mt-2 text-mist text-sm">Há relatos nesse sentido, mas de sites específicos. A Ahrefs informou que a busca por IA trouxe 0,5% das visitas e 12,1% dos cadastros do próprio site em 30 dias. É o dado de uma empresa de software, não uma média de mercado; meça a sua taxa.</p></details></div>
+        <div class="prose-r"><h2>Fontes</h2><ul>
+<li><a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" rel="noopener">https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/</a> — Pew Research Center, “Google users are less likely to click on links when an AI summary appears in the results”, 22/07/2025 (consultada em 07/12/2026)</li>
+<li><a href="https://ahrefs.com/blog/ai-search-traffic-conversions-ahrefs/" rel="noopener">https://ahrefs.com/blog/ai-search-traffic-conversions-ahrefs/</a> — Ahrefs (Patrick Stox), “Does AI Search Traffic Convert Better Than Traditional Search? For Ahrefs, Yes: 0.5% of Visitors Drove 12.1% of Signups”, 2025 (consultada em 07/12/2026)</li>
+<li><a href="https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/" rel="noopener">https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/</a> — Google, Liz Reid, “AI in Search is driving more queries and higher quality clicks”, 06/08/2025 (consultada em 07/12/2026)</li>
+</ul></div>
+        <div class="mt-12 rounded-2xl card-border bg-charcoal-800 p-6">
+          <p class="text-snow font-semibold text-lg">Quer a linha de base antes de decidir quanto investir?</p>
+          <p class="mt-2 text-mist text-sm">O Gabarito GEO da Refrain testa perguntas reais no ChatGPT, Perplexity e Gemini, mostra quais fontes cada motor usou e entrega score, gaps priorizados e checklist. R$ 497, pagamento único.</p>
+          <div class="mt-4 flex flex-wrap gap-3"><a href="../precos.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition">Ver preços do Gabarito</a><a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 hover:text-cyan transition">Fazer diagnóstico rápido</a></div>
+        </div>
+      
+        <aside class="mt-12 p-5 rounded-xl border border-white/10 bg-white/5" aria-label="Sobre o autor">
+          <p class="text-snow font-semibold">Sobre o autor</p>
+          <p class="mt-2 text-sm text-mist"><a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a> é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.</p>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-charcoal-700 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-8">
+      <div>
+        <a href="../index.html" class="inline-block" aria-label="Refrain — início"><img src="../assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
+        <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
+        <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-mist">
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Site</p>
+          <a href="../servicos.html" class="block hover:text-cyan">Serviços</a>
+          <a href="../metodologia.html" class="block hover:text-cyan">Metodologia</a>
+          <a href="../case-climatewise.html" class="block hover:text-cyan">Case</a>
+          <a href="../orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
+          <a href="../precos.html" class="block hover:text-cyan">Preços</a>
+          <a href="./" class="block hover:text-cyan">Artigos</a>
+          <a href="/estudos/quem-as-ias-citam-no-brasil/" class="block hover:text-cyan">Estudo: quem as IAs citam</a>
+          <a href="/autor/leandro-franca-de-mello/" class="block hover:text-cyan">Autor</a>
+          <a href="../contato.html" class="block hover:text-cyan">Contato</a>
+          <a href="../portal.html" class="block hover:text-cyan">Portal</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
+          <a href="../privacidade.html" class="block hover:text-cyan">Privacidade</a>
+          <a href="../termos.html" class="block hover:text-cyan">Termos</a>
+          <a href="../llms.txt" class="block hover:text-cyan font-mono text-xs">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-charcoal-700 text-xs text-mist/50">
+      © 2026 Refrain · Leandro França de Mello
+    </div>
+  </footer>
+<script src="https://app.refrain.com.br/chat-widget.js" async></script>
+</body>
+</html>
