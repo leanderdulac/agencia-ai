@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como entrar no índice do ChatGPT e ser citado: Cloudflare e estudo da Ahrefs (dez/2026) | Blog Refrain</title>
+  <meta name="description" content="O ChatGPT só cita páginas que encontrou, e boa parte vem do índice próprio da OpenAI. A Cloudflare vai ajudar sites de todos os planos a serem descobertos a partir de 15/1/2027, e a Ahrefs (8/12/2026) mostrou o que separa páginas citadas das ignoradas. Veja o passo a passo." />
+  <link rel="canonical" href="https://www.refrain.com.br/blog/como-entrar-no-indice-do-chatgpt-ser-citado-cloudflare-ahrefs-dezembro-2026.html" />
+  <meta property="og:title" content="Como entrar no índice do ChatGPT e ser citado? O que a Cloudflare muda em 15 de janeiro e o que o estudo da Ahrefs de dezembro de 2026 mostra" />
+  <meta property="og:description" content="O ChatGPT só cita páginas que encontrou, e boa parte vem do índice próprio da OpenAI. A Cloudflare vai ajudar sites de todos os planos a serem descobertos a partir de 15/1/2027, e a Ahrefs (8/12/2026) mostrou o que separa páginas citadas das ignoradas. Veja o passo a passo." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.refrain.com.br/blog/como-entrar-no-indice-do-chatgpt-ser-citado-cloudflare-ahrefs-dezembro-2026.html" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Refrain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.refrain.com.br/blog/como-entrar-no-indice-do-chatgpt-ser-citado-cloudflare-ahrefs-dezembro-2026.html#article",
+   "headline": "Como entrar no índice do ChatGPT e ser citado? O que a Cloudflare muda em 15 de janeiro e o que o estudo da Ahrefs de dezembro de 2026 mostra",
+   "description": "O ChatGPT só cita páginas que encontrou, e boa parte vem do índice próprio da OpenAI. A Cloudflare vai ajudar sites de todos os planos a serem descobertos a partir de 15/1/2027, e a Ahrefs (8/12/2026) mostrou o que separa páginas citadas das ignoradas. Veja o passo a passo.",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-09",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Leandro França de Mello",
+    "description": "Leandro França de Mello é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.",
+    "jobTitle": "Fundador da Refrain",
+    "url": "https://www.refrain.com.br/autor/leandro-franca-de-mello/",
+    "@id": "https://www.refrain.com.br/autor/leandro-franca-de-mello/#person",
+    "worksFor": {
+     "@id": "https://www.refrain.com.br/#organization"
+    },
+    "knowsAbout": [
+     "GEO",
+     "SEO",
+     "Google Ads",
+     "machine learning"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.refrain.com.br/#organization",
+    "name": "Refrain",
+    "url": "https://www.refrain.com.br/"
+   },
+   "mainEntityOfPage": "https://www.refrain.com.br/blog/como-entrar-no-indice-do-chatgpt-ser-citado-cloudflare-ahrefs-dezembro-2026.html",
+   "citation": [
+    "https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/",
+    "https://blog.cloudflare.com/ai-discovery/",
+    "https://blog.cloudflare.com/cloudflare-openai-discovery-agentic-web/",
+    "https://developers.openai.com/api/docs/bots",
+    "https://think.resoneo.com/chatgpt-retrieval/",
+    "https://ahrefs.com/blog/llmstxt-study/",
+    "https://ahrefs.com/blog/schema-ai-citations/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.refrain.com.br/blog/como-entrar-no-indice-do-chatgpt-ser-citado-cloudflare-ahrefs-dezembro-2026.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "O ChatGPT tem um índice próprio de páginas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sim. Em outubro de 2026, a Cloudflare e a OpenAI publicaram que um piloto conjunto, com cerca de 1% da rede da Cloudflare, permitiu à OpenAI descobrir e indexar centenas de milhões de páginas novas. Segundo a Ahrefs, citando pesquisa da Resoneo, a maior parte das páginas que o ChatGPT encontra nas contas gratuitas vem desse índice próprio."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O que a Cloudflare muda em 15 de janeiro de 2027?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A configuração “Share site and page insights” passa a valer para todos os sites na Cloudflare, em todos os planos. Ela compartilha com serviços de busca e IA que a página existe, se carrega, se mudou e quanto interesse recebe, sem enviar o conteúdo. Sites novos já entram desde 8 de dezembro de 2026, e dá para desligar em Agent Readiness → Overview."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Bloquear o OAI-SearchBot tira meu site do ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Das respostas com busca, sim. A OpenAI diz que sites que bloqueiam o OAI-SearchBot não aparecem nas respostas de busca do ChatGPT, embora ainda possam aparecer como links de navegação, e que leva cerca de 24 horas para o sistema refletir uma mudança no robots.txt. Bloquear o GPTBot (treino) é uma escolha separada."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quanto tempo uma página nova leva para ser citada pelo ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No acompanhamento da Ahrefs de cerca de 220 mil páginas em inglês publicadas no início de 2026, só 0,87% foram citadas pelo ChatGPT em 220 dias, e as citadas levaram mediana de 76 dias. No Google, 6,26% chegaram ao top 100, com mediana de 28 dias."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ter llms.txt e dados estruturados ajuda a ser citado pelo ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Ahrefs não encontrou efeito de curto prazo: 97% dos arquivos llms.txt de 137.210 sites não receberam nenhuma requisição em um mês, e 1.885 páginas que adicionaram schema tiveram alta de 2,2% nas citações, sem significância estatística. São itens baratos e de longo prazo, não atalhos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Como sei se minha página está no índice do ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Procure OAI-SearchBot e a URL da página nos logs do servidor. Outra checagem, sugerida por Jérôme Salomon e descrita pela Ahrefs: numa janela anônima, peça ao ChatGPT para buscar o título exato da página com site:seudominio.com.br e listar os resultados sem abrir nenhuma página. Não é infalível; repita algumas vezes."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://www.refrain.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.refrain.com.br/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Como entrar no índice do ChatGPT e ser citado? O que a Cloudflare muda em 15 de janeiro e o que o estudo da Ahrefs de dezembro de 2026 mostra",
+     "item": "https://www.refrain.com.br/blog/como-entrar-no-indice-do-chatgpt-ser-citado-cloudflare-ahrefs-dezembro-2026.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { 950: '#0B1220', 900: '#0f1218', 800: '#161b22', 700: '#1e2530', 600: '#2a3341' },
+            cyan: { DEFAULT: '#2F6BFF', dim: '#2557d6' },
+            teal: { DEFAULT: '#00A896' },
+            cream: { DEFAULT: '#F7F5F1' },
+            warn: { DEFAULT: '#E85D04' },
+            mist: '#a8b2c1',
+            snow: '#e8ecf1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: { 'glow-sm': '0 0 20px rgba(47,107,255,0.2)', glow: '0 0 40px rgba(47,107,255,0.15)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B1220; color: #e8ecf1; }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); }
+    .card-border { border: 1px solid rgba(42,51,65,0.9); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(47,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .field-error { border-color: #E85D04 !important; }
+    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+<script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
+</head>
+<body class="font-sans antialiased">
+  <style>
+    .prose-r h2 { font-size:1.5rem; font-weight:700; color:#e8ecf1; margin-top:2.5rem; margin-bottom:.75rem; }
+    .prose-r p { color:#c9d1dc; line-height:1.75; margin-top:1rem; }
+    .prose-r ul, .prose-r ol { color:#c9d1dc; margin-top:1rem; padding-left:1.25rem; line-height:1.75; }
+    .prose-r ul { list-style:disc; } .prose-r ol { list-style:decimal; }
+    .prose-r a { color:#2F6BFF; text-decoration:underline; }
+    .prose-r table { width:100%; margin-top:1.25rem; border-collapse:collapse; font-size:.9rem; }
+    .prose-r th, .prose-r td { border:1px solid rgba(42,51,65,0.9); padding:.6rem .75rem; text-align:left; vertical-align:top; color:#c9d1dc; }
+    .prose-r th { background:#161b22; color:#e8ecf1; }
+    .prose-r code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:#161b22; padding:.1rem .3rem; border-radius:.25rem; }
+  </style>
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-charcoal-600/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <img src="../assets/refrain-wordmark.svg" alt="Refrain" width="119" height="32" class="h-8 w-auto" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="../servicos.html" class="hover:text-cyan transition">Serviços</a>
+        <a href="../metodologia.html" class="hover:text-cyan transition">Metodologia</a>
+        <a href="../case-climatewise.html" class="hover:text-cyan transition">Case</a>
+        <a href="../orcamento.html" class="hover:text-cyan transition">Diagnóstico</a>
+        <a href="../index.html#pacotes" class="hover:text-cyan transition">Pacotes</a>
+        <a href="../precos.html" class="hover:text-cyan transition">Preços</a>
+        <a href="./" class="text-cyan">Blog</a>
+        <a href="../contato.html" class="hover:text-cyan transition">Contato</a>
+      </nav>
+      <a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition shadow-glow-sm">Diagnóstico rápido</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 pb-20 sm:pt-32 grid-bg">
+      <article class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3"><a href="./" class="hover:underline">Blog</a> · 9 de dezembro de 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-snow tracking-tight">Como entrar no índice do ChatGPT e ser citado? O que a Cloudflare muda em 15 de janeiro e o que o estudo da Ahrefs de dezembro de 2026 mostra</h1>
+        <div class="prose-r">
+        <p><strong>Resposta direta:</strong> para ser citado pelo ChatGPT, sua página precisa primeiro ser encontrada, e cada vez mais isso passa pelo índice próprio da OpenAI. Libere o OAI-SearchBot no robots.txt e no firewall, sirva a resposta em HTML (não só via JavaScript), dê à página um título igual à pergunta e responda a pergunta de forma explícita. Num estudo publicado em 8 de dezembro de 2026, 54% das páginas citadas pelo ChatGPT tinham um trecho que respondia a pergunta, contra 22% das encontradas e ignoradas (<a href="https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/" rel="noopener">Ahrefs</a>). Se o seu site usa Cloudflare, a partir de 15 de janeiro de 2027 ele passa a enviar sinais que ajudam serviços de busca e IA a descobrir suas páginas (<a href="https://blog.cloudflare.com/ai-discovery/" rel="noopener">Cloudflare</a>).</p>
+
+        <h2>Por que o índice do ChatGPT importa agora?</h2>
+        <p>O ChatGPT só cita páginas que consultou antes de responder. Quando busca, ele reescreve a pergunta em outras buscas, o chamado query fan-out (veja <a href="ia-nao-busca-o-que-cliente-digitou-query-fan-out-estudo-puc-sp-geo.html">nosso artigo sobre o tema</a>), e escolhe entre as páginas que encontrou. Segundo a Ahrefs, que cita pesquisa da consultoria Resoneo, nas contas gratuitas a maior parte dessas páginas vem do índice próprio da OpenAI (<a href="https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/" rel="noopener">Ahrefs</a>; <a href="https://think.resoneo.com/chatgpt-retrieval/" rel="noopener">Resoneo</a>).</p>
+        <p>Esse índice é bem menor que o do Google. Em cerca de 770 sites, entre abril e outubro de 2026, o Googlebot fez cerca de 10 vezes mais requisições que o OAI-SearchBot (862 milhões contra 83 milhões). A própria Ahrefs avisa que isso mede rastreamento, não o tamanho do índice. Mesmo assim, a conclusão prática é clara: não dá para presumir que, por estar no Google, sua página está no ChatGPT.</p>
+
+        <h2>O que a Cloudflare anunciou em 8 de dezembro?</h2>
+        <p>Em outubro, a Cloudflare e a OpenAI contaram que um piloto iniciado em julho de 2026, com cerca de 1% da rede da Cloudflare, permitiu à OpenAI descobrir e indexar centenas de milhões de páginas novas; a OpenAI avalia e ranqueia essas páginas de forma independente (<a href="https://blog.cloudflare.com/cloudflare-openai-discovery-agentic-web/" rel="noopener">Cloudflare e OpenAI</a>). Em 8 de dezembro, a Cloudflare anunciou que vai estender isso a todos os sites da rede (<a href="https://blog.cloudflare.com/ai-discovery/" rel="noopener">Cloudflare</a>):</p>
+        <table>
+          <thead><tr><th>Ponto</th><th>O que a Cloudflare diz</th></tr></thead>
+          <tbody>
+            <tr><td>Nome da configuração</td><td>Share site and page insights</td></tr>
+            <tr><td>Quem entra</td><td>Todos os sites, em todos os planos; sites novos desde 8/12/2026 e existentes a partir de 15/1/2027</td></tr>
+            <tr><td>O que é compartilhado</td><td>Que a página existe, se carrega, se mudou e quanto interesse recebe (agregado, por país)</td></tr>
+            <tr><td>O que não é compartilhado</td><td>O conteúdo das páginas e dados de visitantes individuais (IP, cookies, contas)</td></tr>
+            <tr><td>Bloqueios que você já tem</td><td>Continuam valendo: regras de WAF, gerenciamento de bots e AI Crawl Control</td></tr>
+            <tr><td>Como desligar</td><td>No painel, em Agent Readiness → Overview; desligar não bloqueia robôs que você permite</td></tr>
+          </tbody>
+        </table>
+        <p>Para a maioria das PMEs que querem aparecer em respostas de IA, faz sentido deixar ligado. Quem tem páginas que não devem ser descobertas precisa protegê-las com login ou regras de bloqueio, não contar com a falta de links.</p>
+
+        <h2>Como garantir que o ChatGPT consiga encontrar suas páginas?</h2>
+        <ul>
+          <li><strong>Libere o OAI-SearchBot.</strong> A OpenAI diz que sites que o bloqueiam não aparecem nas respostas de busca do ChatGPT e que uma mudança no robots.txt leva cerca de 24 horas para valer (<a href="https://developers.openai.com/api/docs/bots" rel="noopener">OpenAI</a>). A Ahrefs encontrou bloqueio ao OAI-SearchBot em 5,54% de cerca de 140 milhões de robots.txt. Veja <a href="como-aparecer-na-busca-do-chatgpt-oai-searchbot.html">como aparecer na busca do ChatGPT</a>.</li>
+          <li><strong>Confira o firewall e a CDN.</strong> A Cloudflare pode barrar o robô antes do robots.txt; a Ahrefs indica revisar as políticas de acesso de crawlers de IA. Temos um <a href="firewall-cdn-bloqueando-chatgpt-google-perplexity-como-verificar.html">passo a passo para firewall e CDN</a>.</li>
+          <li><strong>Veja nos logs se o robô visitou.</strong> Procure OAI-SearchBot e a URL nas visitas do servidor. Sem visita, a página dificilmente está no índice.</li>
+          <li><strong>Teste a presença no índice.</strong> Numa janela anônima, peça ao ChatGPT para buscar o título exato com site:seudominio.com.br e listar os resultados sem abrir as páginas. É uma checagem aproximada, sugerida por Jérôme Salomon (<a href="https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/" rel="noopener">Ahrefs</a>).</li>
+          <li><strong>Sirva a resposta em HTML.</strong> Segundo a Ahrefs, a maioria dos robôs de IA não executa JavaScript; se a resposta só aparece depois do JavaScript, o índice pode guardar pouco ou nada dela.</li>
+        </ul>
+
+        <h2>O que separa as páginas citadas das ignoradas?</h2>
+        <p>A Ahrefs comparou páginas citadas e páginas encontradas mas não citadas em cerca de 760 respostas do ChatGPT coletadas em outubro e novembro de 2026 (<a href="https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/" rel="noopener">Ahrefs</a>). Os achados mais úteis:</p>
+        <table>
+          <thead><tr><th>Fator</th><th>O que a Ahrefs encontrou</th></tr></thead>
+          <tbody>
+            <tr><td>Resposta explícita à pergunta</td><td>54% das citadas tinham um trecho que respondia a pergunta, contra 22% das ignoradas</td></tr>
+            <tr><td>Título próximo da pergunta</td><td>Em estudo anterior com 1,4 milhão de prompts, títulos das citadas eram mais próximos em significado da pergunta</td></tr>
+            <tr><td>Resposta no início (BLUF)</td><td>Responder logo no começo não aumentou as citações nessa amostra</td></tr>
+            <tr><td>Perguntas sobre a marca</td><td>Em 4.000 prompts (out/2026), 83% das respostas citaram o site da própria marca, 70% como primeira fonte</td></tr>
+            <tr><td>Busca literal</td><td>Só 0,2% das buscas do ChatGPT copiaram a pergunta palavra por palavra (7,5 mil respostas, ago/2026)</td></tr>
+            <tr><td>Data recente</td><td>64% das citadas com data tinham sido publicadas ou atualizadas em 12 meses, contra 50% das ignoradas</td></tr>
+          </tbody>
+        </table>
+        <p>Na prática: um título vago pode fazer o ChatGPT nunca abrir a página, porque ele decide com base em título, trecho curto e URL. E quem não publica preços, planos, políticas e integrações no próprio site deixa a resposta para um comparador ou concorrente. Sobre datas, veja <a href="atualizar-conteudo-ajuda-ser-citado-chatgpt-perplexity-data-de-atualizacao-estudo.html">o que mostrou o estudo de ontem sobre conteúdo atualizado</a>.</p>
+
+        <h2>llms.txt e dados estruturados ajudam a ser citado?</h2>
+        <p>Não como atalho. No estudo da Ahrefs com 137.210 sites, 97% dos arquivos llms.txt não receberam nenhuma requisição em um mês (<a href="https://ahrefs.com/blog/llmstxt-study/" rel="noopener">Ahrefs</a>). Em 1.885 páginas que adicionaram schema, as citações no ChatGPT subiram 2,2%, sem significância estatística no período (<a href="https://ahrefs.com/blog/schema-ai-citations/" rel="noopener">Ahrefs</a>). A Ahrefs ainda recomenda schema como investimento de longo prazo em entidades, desde que bata com o que está visível na página.</p>
+        <p>Nossa leitura: o <a href="llms-txt-o-que-e-como-criar-chatgpt-perplexity-gemini.html">llms.txt</a> e os <a href="dados-estruturados-schema-org-ajudam-aparecer-chatgpt-google-ia.html">dados estruturados</a> são baratos e não atrapalham, mas vêm depois de índice, título e resposta clara.</p>
+
+        <h2>Quanto tempo leva e como medir?</h2>
+        <p>Paciência é parte do plano. Das cerca de 220 mil páginas novas em inglês acompanhadas pela Ahrefs por 220 dias, só 0,87% foram citadas pelo ChatGPT, com mediana de 76 dias até a primeira citação (<a href="https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/" rel="noopener">Ahrefs</a>). E as citações oscilam: 59% sumiram no dia seguinte, embora cerca de metade tenha voltado em três dias.</p>
+        <p>Por isso, meça ao longo de semanas e em muitas perguntas, não num print. O Business Hub da OpenAI mostra até 28 dias de menções ao seu site, mas não por página nem dos concorrentes (veja <a href="como-reivindicar-sua-empresa-no-chatgpt-business-hub.html">como reivindicar sua empresa no Business Hub</a>).</p>
+
+        <h2>O que fazer esta semana?</h2>
+        <ul>
+          <li>Abra seu robots.txt e confirme que o OAI-SearchBot não está bloqueado.</li>
+          <li>Se usa Cloudflare, confira as regras de bots de IA e decida até 15 de janeiro se mantém ligado o Share site and page insights.</li>
+          <li>Escolha suas 5 a 10 páginas de decisão (preços, serviços, comparativos, FAQ) e reescreva o título para a pergunta que o cliente faz.</li>
+          <li>Garanta que cada uma tenha um parágrafo que responda a pergunta sozinho, visível sem JavaScript.</li>
+          <li>Procure o OAI-SearchBot nos logs dessas páginas e repita a checagem em um mês.</li>
+        </ul>
+
+        <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="space-y-3 mt-4"><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O ChatGPT tem um índice próprio de páginas?</summary><p class="mt-2 text-mist text-sm">Sim. Em outubro de 2026, a Cloudflare e a OpenAI publicaram que um piloto conjunto, com cerca de 1% da rede da Cloudflare, permitiu à OpenAI descobrir e indexar centenas de milhões de páginas novas. Segundo a Ahrefs, citando pesquisa da Resoneo, a maior parte das páginas que o ChatGPT encontra nas contas gratuitas vem desse índice próprio.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O que a Cloudflare muda em 15 de janeiro de 2027?</summary><p class="mt-2 text-mist text-sm">A configuração “Share site and page insights” passa a valer para todos os sites na Cloudflare, em todos os planos. Ela compartilha com serviços de busca e IA que a página existe, se carrega, se mudou e quanto interesse recebe, sem enviar o conteúdo. Sites novos já entram desde 8 de dezembro de 2026, e dá para desligar em Agent Readiness → Overview.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Bloquear o OAI-SearchBot tira meu site do ChatGPT?</summary><p class="mt-2 text-mist text-sm">Das respostas com busca, sim. A OpenAI diz que sites que bloqueiam o OAI-SearchBot não aparecem nas respostas de busca do ChatGPT, embora ainda possam aparecer como links de navegação, e que leva cerca de 24 horas para o sistema refletir uma mudança no robots.txt. Bloquear o GPTBot (treino) é uma escolha separada.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Quanto tempo uma página nova leva para ser citada pelo ChatGPT?</summary><p class="mt-2 text-mist text-sm">No acompanhamento da Ahrefs de cerca de 220 mil páginas em inglês publicadas no início de 2026, só 0,87% foram citadas pelo ChatGPT em 220 dias, e as citadas levaram mediana de 76 dias. No Google, 6,26% chegaram ao top 100, com mediana de 28 dias.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Ter llms.txt e dados estruturados ajuda a ser citado pelo ChatGPT?</summary><p class="mt-2 text-mist text-sm">A Ahrefs não encontrou efeito de curto prazo: 97% dos arquivos llms.txt de 137.210 sites não receberam nenhuma requisição em um mês, e 1.885 páginas que adicionaram schema tiveram alta de 2,2% nas citações, sem significância estatística. São itens baratos e de longo prazo, não atalhos.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Como sei se minha página está no índice do ChatGPT?</summary><p class="mt-2 text-mist text-sm">Procure OAI-SearchBot e a URL da página nos logs do servidor. Outra checagem, sugerida por Jérôme Salomon e descrita pela Ahrefs: numa janela anônima, peça ao ChatGPT para buscar o título exato da página com site:seudominio.com.br e listar os resultados sem abrir nenhuma página. Não é infalível; repita algumas vezes.</p></details></div>
+        <div class="prose-r"><h2>Fontes</h2><ul>
+<li><a href="https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/" rel="noopener">https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/</a> — Louise Linehan, Ahrefs, “How to Get Cited by ChatGPT (Based on Our Data)”, 08/12/2026 (consultada em 09/12/2026)</li>
+<li><a href="https://blog.cloudflare.com/ai-discovery/" rel="noopener">https://blog.cloudflare.com/ai-discovery/</a> — Matthew Conroy, Jack Galilee e Lara Cohen, Cloudflare, “Making sites using Cloudflare easier to find”, 08/12/2026 (consultada em 09/12/2026)</li>
+<li><a href="https://blog.cloudflare.com/cloudflare-openai-discovery-agentic-web/" rel="noopener">https://blog.cloudflare.com/cloudflare-openai-discovery-agentic-web/</a> — Cloudflare e OpenAI, “Cloudflare and OpenAI: making AI discovery better for everyone”, 15/10/2026 (consultada em 09/12/2026)</li>
+<li><a href="https://developers.openai.com/api/docs/bots" rel="noopener">https://developers.openai.com/api/docs/bots</a> — OpenAI, “Overview of OpenAI Crawlers” (OAI-SearchBot, GPTBot e ChatGPT-User) (consultada em 09/12/2026)</li>
+<li><a href="https://think.resoneo.com/chatgpt-retrieval/" rel="noopener">https://think.resoneo.com/chatgpt-retrieval/</a> — Resoneo, pesquisa sobre a recuperação de fontes do ChatGPT (citada pela Ahrefs) (consultada em 09/12/2026)</li>
+<li><a href="https://ahrefs.com/blog/llmstxt-study/" rel="noopener">https://ahrefs.com/blog/llmstxt-study/</a> — Ahrefs, estudo sobre llms.txt em 137.210 sites (consultada em 09/12/2026)</li>
+<li><a href="https://ahrefs.com/blog/schema-ai-citations/" rel="noopener">https://ahrefs.com/blog/schema-ai-citations/</a> — Ahrefs, estudo sobre schema e citações por IA (1.885 páginas) (consultada em 09/12/2026)</li>
+</ul></div>
+        <div class="mt-12 rounded-2xl card-border bg-charcoal-800 p-6">
+          <p class="text-snow font-semibold text-lg">O ChatGPT encontra e cita as páginas do seu negócio?</p>
+          <p class="mt-2 text-mist text-sm">O Gabarito GEO da Refrain testa perguntas reais do seu mercado no ChatGPT, Perplexity e Gemini, mostra quem é citado no seu lugar e entrega score, gaps priorizados e checklist em minutos. R$ 497, pagamento único.</p>
+          <div class="mt-4 flex flex-wrap gap-3"><a href="../precos.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition">Ver preços do Gabarito</a><a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 hover:text-cyan transition">Fazer diagnóstico rápido</a></div>
+        </div>
+      
+        <aside class="mt-12 p-5 rounded-xl border border-white/10 bg-white/5" aria-label="Sobre o autor">
+          <p class="text-snow font-semibold">Sobre o autor</p>
+          <p class="mt-2 text-sm text-mist"><a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a> é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.</p>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-charcoal-700 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-8">
+      <div>
+        <a href="../index.html" class="inline-block" aria-label="Refrain — início"><img src="../assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
+        <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
+        <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-mist">
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Site</p>
+          <a href="../servicos.html" class="block hover:text-cyan">Serviços</a>
+          <a href="../metodologia.html" class="block hover:text-cyan">Metodologia</a>
+          <a href="../case-climatewise.html" class="block hover:text-cyan">Case</a>
+          <a href="../orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
+          <a href="../precos.html" class="block hover:text-cyan">Preços</a>
+          <a href="./" class="block hover:text-cyan">Artigos</a>
+          <a href="/estudos/quem-as-ias-citam-no-brasil/" class="block hover:text-cyan">Estudo: quem as IAs citam</a>
+          <a href="/autor/leandro-franca-de-mello/" class="block hover:text-cyan">Autor</a>
+          <a href="../contato.html" class="block hover:text-cyan">Contato</a>
+          <a href="../portal.html" class="block hover:text-cyan">Portal</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
+          <a href="../privacidade.html" class="block hover:text-cyan">Privacidade</a>
+          <a href="../termos.html" class="block hover:text-cyan">Termos</a>
+          <a href="../llms.txt" class="block hover:text-cyan font-mono text-xs">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-charcoal-700 text-xs text-mist/50">
+      © 2026 Refrain · Leandro França de Mello
+    </div>
+  </footer>
+<script src="https://app.refrain.com.br/chat-widget.js" async></script>
+</body>
+</html>
