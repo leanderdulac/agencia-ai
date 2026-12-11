@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API do Search Console com dados do Modo IA e das Visões gerais: relatório semanal | Blog Refrain</title>
+  <meta name="description" content="Desde 9/12/2026, a API do Search Console entrega cliques, impressões e CTR das Visões gerais e do Modo IA com o parâmetro scope=generativeAi, com histórico desde 18/05/2026. Veja o que dá e o que não dá para medir e um modelo de relatório semanal para PMEs." />
+  <link rel="canonical" href="https://www.refrain.com.br/blog/api-search-console-dados-modo-ia-visoes-gerais-relatorio-semanal.html" />
+  <meta property="og:title" content="Dá para acompanhar os cliques do Modo IA e das Visões gerais automaticamente? O que a API do Search Console liberou em 9 de dezembro e como montar um relatório semanal" />
+  <meta property="og:description" content="Desde 9/12/2026, a API do Search Console entrega cliques, impressões e CTR das Visões gerais e do Modo IA com o parâmetro scope=generativeAi, com histórico desde 18/05/2026. Veja o que dá e o que não dá para medir e um modelo de relatório semanal para PMEs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.refrain.com.br/blog/api-search-console-dados-modo-ia-visoes-gerais-relatorio-semanal.html" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Refrain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.refrain.com.br/blog/api-search-console-dados-modo-ia-visoes-gerais-relatorio-semanal.html#article",
+   "headline": "Dá para acompanhar os cliques do Modo IA e das Visões gerais automaticamente? O que a API do Search Console liberou em 9 de dezembro e como montar um relatório semanal",
+   "description": "Desde 9/12/2026, a API do Search Console entrega cliques, impressões e CTR das Visões gerais e do Modo IA com o parâmetro scope=generativeAi, com histórico desde 18/05/2026. Veja o que dá e o que não dá para medir e um modelo de relatório semanal para PMEs.",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-11",
+   "dateModified": "2026-12-11",
+   "author": {
+    "@type": "Person",
+    "name": "Leandro França de Mello",
+    "description": "Leandro França de Mello é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.",
+    "jobTitle": "Fundador da Refrain",
+    "url": "https://www.refrain.com.br/autor/leandro-franca-de-mello/",
+    "@id": "https://www.refrain.com.br/autor/leandro-franca-de-mello/#person",
+    "worksFor": {
+     "@id": "https://www.refrain.com.br/#organization"
+    },
+    "knowsAbout": [
+     "GEO",
+     "SEO",
+     "Google Ads",
+     "machine learning"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.refrain.com.br/#organization",
+    "name": "Refrain",
+    "url": "https://www.refrain.com.br/"
+   },
+   "mainEntityOfPage": "https://www.refrain.com.br/blog/api-search-console-dados-modo-ia-visoes-gerais-relatorio-semanal.html",
+   "citation": [
+    "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",
+    "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+    "https://support.google.com/webmasters/answer/16984139?hl=en",
+    "https://developers.google.com/webmaster-tools/limits",
+    "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+    "https://developers.google.com/webmaster-tools/v1/how-tos/search_analytics"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.refrain.com.br/blog/api-search-console-dados-modo-ia-visoes-gerais-relatorio-semanal.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "O que mudou na API do Search Console em 9 de dezembro de 2026?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "O Google acrescentou o parâmetro opcional scope à consulta searchanalytics.query. Com scope igual a generativeAi, a API devolve cliques, impressões e CTR só dos recursos de IA generativa, como as Visões gerais e o Modo IA. A mesma atualização levou as propriedades de plataforma (YouTube, Instagram, TikTok e X) para a API."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Desde quando existem dados de IA na API?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Desde 18 de maio de 2026. Dá para puxar o histórico a partir dessa data para os tipos de busca web (texto), webMultimodal (Lens, Circle to Search e busca por imagem) e discover."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "A API mostra quais perguntas levaram meu site às respostas de IA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. Assim como no relatório do Search Console, os dados de IA na API não trazem consulta nem posição média. Dá para separar por página, país, dispositivo e data, mas não por pergunta."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Preciso mudar uma integração que já uso com a API?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. Integrações existentes continuam funcionando sem mudança. O padrão do scope é overall, que é o desempenho total, já incluindo os recursos de IA. Basta acrescentar scope igual a generativeAi numa consulta nova para ter só a parte de IA."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "A API do Search Console mede o ChatGPT, o Perplexity ou o app Gemini?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. Ela cobre os recursos de IA da Busca e do Discover do Google. O Search Console não inclui dados do app Gemini nem de experimentos do Search Labs. Para ChatGPT e Perplexity, meça o tráfego de referência no GA4 e testes de perguntas; para o Copilot, o Bing Webmaster Tools."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Por que a API não devolveu nenhuma linha para o meu site?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Se a propriedade não teve impressões em recursos de IA no período pedido, a resposta vem sem linhas. Também confira se o site não foi excluído dos recursos de IA generativa da Busca nas configurações do Search Console."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://www.refrain.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.refrain.com.br/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Dá para acompanhar os cliques do Modo IA e das Visões gerais automaticamente? O que a API do Search Console liberou em 9 de dezembro e como montar um relatório semanal",
+     "item": "https://www.refrain.com.br/blog/api-search-console-dados-modo-ia-visoes-gerais-relatorio-semanal.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { 950: '#0B1220', 900: '#0f1218', 800: '#161b22', 700: '#1e2530', 600: '#2a3341' },
+            cyan: { DEFAULT: '#2F6BFF', dim: '#2557d6' },
+            teal: { DEFAULT: '#00A896' },
+            cream: { DEFAULT: '#F7F5F1' },
+            warn: { DEFAULT: '#E85D04' },
+            mist: '#a8b2c1',
+            snow: '#e8ecf1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: { 'glow-sm': '0 0 20px rgba(47,107,255,0.2)', glow: '0 0 40px rgba(47,107,255,0.15)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B1220; color: #e8ecf1; }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); }
+    .card-border { border: 1px solid rgba(42,51,65,0.9); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(47,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .field-error { border-color: #E85D04 !important; }
+    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+<script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
+</head>
+<body class="font-sans antialiased">
+  <style>
+    .prose-r h2 { font-size:1.5rem; font-weight:700; color:#e8ecf1; margin-top:2.5rem; margin-bottom:.75rem; }
+    .prose-r p { color:#c9d1dc; line-height:1.75; margin-top:1rem; }
+    .prose-r ul, .prose-r ol { color:#c9d1dc; margin-top:1rem; padding-left:1.25rem; line-height:1.75; }
+    .prose-r ul { list-style:disc; } .prose-r ol { list-style:decimal; }
+    .prose-r a { color:#2F6BFF; text-decoration:underline; }
+    .prose-r table { width:100%; margin-top:1.25rem; border-collapse:collapse; font-size:.9rem; }
+    .prose-r th, .prose-r td { border:1px solid rgba(42,51,65,0.9); padding:.6rem .75rem; text-align:left; vertical-align:top; color:#c9d1dc; }
+    .prose-r th { background:#161b22; color:#e8ecf1; }
+    .prose-r code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:#161b22; padding:.1rem .3rem; border-radius:.25rem; }
+  </style>
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-charcoal-600/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <img src="../assets/refrain-wordmark.svg" alt="Refrain" width="119" height="32" class="h-8 w-auto" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="../servicos.html" class="hover:text-cyan transition">Serviços</a>
+        <a href="../metodologia.html" class="hover:text-cyan transition">Metodologia</a>
+        <a href="../case-climatewise.html" class="hover:text-cyan transition">Case</a>
+        <a href="../orcamento.html" class="hover:text-cyan transition">Diagnóstico</a>
+        <a href="../index.html#pacotes" class="hover:text-cyan transition">Pacotes</a>
+        <a href="../precos.html" class="hover:text-cyan transition">Preços</a>
+        <a href="./" class="text-cyan">Blog</a>
+        <a href="../contato.html" class="hover:text-cyan transition">Contato</a>
+      </nav>
+      <a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition shadow-glow-sm">Diagnóstico rápido</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 pb-20 sm:pt-32 grid-bg">
+      <article class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3"><a href="./" class="hover:underline">Blog</a> · 11 de dezembro de 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-snow tracking-tight">Dá para acompanhar os cliques do Modo IA e das Visões gerais automaticamente? O que a API do Search Console liberou em 9 de dezembro e como montar um relatório semanal</h1>
+        <div class="prose-r">
+        <p><strong>Resposta direta:</strong> sim. Desde 9 de dezembro de 2026, a API do Search Console aceita o parâmetro <code>scope</code>. Com o valor <code>generativeAi</code>, ela devolve cliques, impressões e CTR do seu site nas Visões gerais criadas por IA e no Modo IA, com histórico desde 18 de maio de 2026 (<a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener">Google Search Central</a>). Isso permite puxar esses números toda semana para uma planilha ou painel, sem exportar o relatório na mão. O que continua faltando: a consulta (a pergunta) e a posição média.</p>
+        <p>Na semana anterior, o Google já tinha colocado cliques e CTR de IA no próprio Search Console, como explicamos em <a href="search-console-cliques-ctr-modo-ia-visoes-gerais-grupos-de-consultas-participacao.html">cliques do Modo IA no Search Console</a>. A novidade agora é a automação.</p>
+
+        <h2>O que exatamente mudou na API?</h2>
+        <p>A consulta <code>searchanalytics.query</code> ganhou um parâmetro opcional, <code>scope</code>, com dois valores (<a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query" rel="noopener">documentação da API</a>):</p>
+        <ul>
+          <li><strong><code>overall</code></strong> (padrão): desempenho total, já incluindo os resultados dos recursos de IA generativa;</li>
+          <li><strong><code>generativeAi</code></strong>: só o desempenho nos recursos de IA generativa.</li>
+        </ul>
+        <p>O valor <code>generativeAi</code> funciona quando o tipo de busca (<code>type</code>) é <code>web</code>, <code>webMultimodal</code> ou <code>discover</code>. Integrações antigas continuam funcionando sem mudança (<a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener">Google</a>).</p>
+        <p>Um exemplo de consulta, no formato que o próprio Google publicou, para ver as páginas com mais cliques vindos da IA em novembro:</p>
+        <pre><code>{
+  "startDate": "2026-11-01",
+  "endDate": "2026-11-30",
+  "type": "web",
+  "scope": "generativeAi",
+  "dimensions": ["page"],
+  "rowLimit": 10
+}</code></pre>
+
+        <h2>O que dá e o que não dá para medir?</h2>
+        <table>
+          <thead><tr><th>Dá para ver</th><th>Não dá para ver</th></tr></thead>
+          <tbody>
+            <tr><td>Cliques, impressões e CTR nas Visões gerais e no Modo IA</td><td>Qual pergunta (consulta) gerou a impressão</td></tr>
+            <tr><td>Recorte por página, país, dispositivo e data</td><td>Posição média dentro da resposta de IA</td></tr>
+            <tr><td>Busca por texto, busca multimodal (Lens, Circle to Search, imagem) e Discover</td><td>App Gemini e experimentos do Search Labs</td></tr>
+            <tr><td>Histórico desde 18/05/2026</td><td>ChatGPT, Perplexity, Claude ou Copilot</td></tr>
+          </tbody>
+        </table>
+        <p>As dimensões e filtros são os mesmos do relatório de desempenho de IA generativa do Search Console (<a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener">Google</a>). Esse relatório agrupa por páginas, países, datas e dispositivos, e conta uma impressão sempre que um link do seu site é mostrado num recurso de IA da Busca. O Search Console não inclui dados do app Gemini nem de experimentos do Search Labs (<a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener">Central de Ajuda</a>).</p>
+
+        <h2>Por que isso importa para uma PME?</h2>
+        <p>Porque o número que não é acompanhado não vira decisão. Com o relatório só na tela, alguém precisava lembrar de abrir e anotar. Com a API, a mesma coleta roda toda semana e fica guardada ao lado dos cliques normais.</p>
+        <p>Três usos que o Google cita no anúncio (<a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener">Google</a>):</p>
+        <ul>
+          <li>automatizar relatórios e alertas por página, país, dispositivo ou data;</li>
+          <li>comparar o desempenho em IA entre países e seções do site;</li>
+          <li>acompanhar juntos texto, busca visual e Discover.</li>
+        </ul>
+        <p>Para o ICP da Refrain, o recorte por página é o mais útil: ele mostra quais páginas a IA do Google já usa como fonte e quais nunca aparecem.</p>
+
+        <h2>Como montar um relatório semanal simples?</h2>
+        <p>Esta é a nossa sugestão de modelo. Quem já usa a API em alguma ferramenta, painel ou script só precisa acrescentar o <code>scope</code>:</p>
+        <ol>
+          <li><strong>Total da semana:</strong> uma consulta com <code>scope: generativeAi</code> e outra com <code>scope: overall</code>, ambas com <code>dimensions: ["date"]</code>, para os últimos 7 dias fechados.</li>
+          <li><strong>Peso da IA:</strong> divida as impressões de IA pelas impressões totais. É um indicador aproximado, não oficial, mas mostra se a IA está ganhando espaço no seu tráfego do Google.</li>
+          <li><strong>Páginas citadas:</strong> uma consulta de IA com <code>dimensions: ["page"]</code>. Anote as 10 primeiras e as que entraram ou saíram da lista.</li>
+          <li><strong>Impressão sem clique:</strong> marque as páginas com muitas impressões de IA e quase nenhum clique. Elas são candidatas a uma resposta mais completa, um dado próprio ou uma chamada clara para o próximo passo.</li>
+          <li><strong>Brasil e celular:</strong> filtre por país (<code>bra</code>) e por dispositivo, se você também vende fora ou se o público é quase todo mobile.</li>
+        </ol>
+        <p>Guarde também o que você mudou no site em cada semana. Sem esse registro, não dá para saber se a variação veio do seu trabalho ou de uma mudança no Google (veja <a href="citacoes-ia-subiram-mudanca-de-modelo-ilusao-visibilidade-como-medir-participacao.html">quando a alta vem do modelo, não de você</a>).</p>
+
+        <h2>Que cuidados tomar com os números?</h2>
+        <ul>
+          <li><strong>Fuso horário:</strong> as datas da API estão no horário do Pacífico (PT), não no de Brasília (<a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query" rel="noopener">documentação da API</a>).</li>
+          <li><strong>Dados recentes:</strong> os números mais novos podem ser preliminares e mudar nas horas seguintes (<a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener">Central de Ajuda</a>). Para o relatório semanal, use dias já fechados.</li>
+          <li><strong>Sem linhas:</strong> se o site não teve impressões em IA no período, a resposta vem vazia (<a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener">Google</a>). Confira também se o site não foi excluído dos recursos de IA (veja <a href="controle-ia-generativa-search-console-ai-overviews-ai-mode.html">o controle de IA generativa no Search Console</a>).</li>
+          <li><strong>Totais diferentes:</strong> os números agrupados por página podem não bater com o total do site, porque a agregação muda (por página versus por propriedade) (<a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener">Central de Ajuda</a>).</li>
+          <li><strong>Cota:</strong> consultas agrupadas por página e com períodos longos pesam mais na cota. O Google recomenda não repetir a mesma consulta e encurtar o intervalo de datas (<a href="https://developers.google.com/webmaster-tools/limits" rel="noopener">limites de uso</a>). Puxar uma semana por vez resolve isso.</li>
+          <li><strong>Muitas páginas:</strong> cada chamada traz até 25 mil linhas; acima disso, é preciso paginar (<a href="https://developers.google.com/webmaster-tools/v1/how-tos/search_analytics" rel="noopener">Google</a>).</li>
+        </ul>
+
+        <h2>E o YouTube, o Instagram, o TikTok e o X?</h2>
+        <p>A mesma atualização levou as propriedades de plataforma para a API. Se você verificou o canal do YouTube ou os perfis no Instagram, TikTok ou X no Search Console, dá para puxar Busca, Discover, Notícias e também os dados de IA generativa desses perfis. O endereço da propriedade usa o prefixo <code>sc-creator-profile:</code>, e o histórico começa na data da verificação. Essas propriedades também entram na exportação em massa para o BigQuery (<a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener">Google</a>).</p>
+        <p>Para quem testa vídeo (veja <a href="youtube-fonte-mais-citada-visoes-gerais-modo-ia-vale-fazer-video-geo.html">por que o YouTube é a fonte mais citada nas Visões gerais</a>), isso permite ver site e canal no mesmo relatório.</p>
+
+        <h2>E as outras IAs?</h2>
+        <p>A API cobre só o Google. Para fechar o quadro, junte ao relatório semanal:</p>
+        <ul>
+          <li>o tráfego de referência do ChatGPT, Perplexity e outras IAs no GA4 (veja <a href="quanto-trafego-chatgpt-ia-manda-para-sites-novembro-2026-como-medir-ga4.html">como medir no GA4</a>);</li>
+          <li>o relatório de IA do Bing Webmaster Tools, para o Copilot (veja <a href="copilot-cita-meu-site-bing-webmaster-tools-ai-performance.html">Copilot e Bing Webmaster Tools</a>);</li>
+          <li>um teste fixo de perguntas reais nas IAs, já que nenhuma ferramenta oficial mostra a pergunta (veja <a href="como-medir-marca-chatgpt-gemini-perplexity.html">como medir sua marca nas IAs</a>).</li>
+        </ul>
+
+        <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="space-y-3 mt-4"><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">O que mudou na API do Search Console em 9 de dezembro de 2026?</summary><p class="mt-2 text-mist text-sm">O Google acrescentou o parâmetro opcional scope à consulta searchanalytics.query. Com scope igual a generativeAi, a API devolve cliques, impressões e CTR só dos recursos de IA generativa, como as Visões gerais e o Modo IA. A mesma atualização levou as propriedades de plataforma (YouTube, Instagram, TikTok e X) para a API.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Desde quando existem dados de IA na API?</summary><p class="mt-2 text-mist text-sm">Desde 18 de maio de 2026. Dá para puxar o histórico a partir dessa data para os tipos de busca web (texto), webMultimodal (Lens, Circle to Search e busca por imagem) e discover.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">A API mostra quais perguntas levaram meu site às respostas de IA?</summary><p class="mt-2 text-mist text-sm">Não. Assim como no relatório do Search Console, os dados de IA na API não trazem consulta nem posição média. Dá para separar por página, país, dispositivo e data, mas não por pergunta.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Preciso mudar uma integração que já uso com a API?</summary><p class="mt-2 text-mist text-sm">Não. Integrações existentes continuam funcionando sem mudança. O padrão do scope é overall, que é o desempenho total, já incluindo os recursos de IA. Basta acrescentar scope igual a generativeAi numa consulta nova para ter só a parte de IA.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">A API do Search Console mede o ChatGPT, o Perplexity ou o app Gemini?</summary><p class="mt-2 text-mist text-sm">Não. Ela cobre os recursos de IA da Busca e do Discover do Google. O Search Console não inclui dados do app Gemini nem de experimentos do Search Labs. Para ChatGPT e Perplexity, meça o tráfego de referência no GA4 e testes de perguntas; para o Copilot, o Bing Webmaster Tools.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Por que a API não devolveu nenhuma linha para o meu site?</summary><p class="mt-2 text-mist text-sm">Se a propriedade não teve impressões em recursos de IA no período pedido, a resposta vem sem linhas. Também confira se o site não foi excluído dos recursos de IA generativa da Busca nas configurações do Search Console.</p></details></div>
+        <div class="prose-r"><h2>Fontes</h2><ul>
+<li><a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener">https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms</a> — Daniel Waisberg, Google Search Central Blog, “Generative AI performance data and platform properties in the Search Console API”, 09/12/2026 (consultada em 11/12/2026)</li>
+<li><a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query" rel="noopener">https://developers.google.com/webmaster-tools/v1/searchanalytics/query</a> — Google for Developers, referência do método searchanalytics.query da Search Console API (parâmetros type e scope) (consultada em 11/12/2026)</li>
+<li><a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener">https://support.google.com/webmasters/answer/16984139?hl=en</a> — Central de Ajuda do Search Console, “Generative AI performance report (Search)” (consultada em 11/12/2026)</li>
+<li><a href="https://developers.google.com/webmaster-tools/limits" rel="noopener">https://developers.google.com/webmaster-tools/limits</a> — Google for Developers, “Usage Limits”, Search Console API (consultada em 11/12/2026)</li>
+<li><a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" rel="noopener">https://developers.google.com/search/blog/2026/12/search-generative-ai-insights</a> — Google Search Central Blog, “Deeper insights into your Search generative AI and property group performance in Search Console”, 01/12/2026 (consultada em 11/12/2026)</li>
+<li><a href="https://developers.google.com/webmaster-tools/v1/how-tos/search_analytics" rel="noopener">https://developers.google.com/webmaster-tools/v1/how-tos/search_analytics</a> — Google for Developers, “Query your Google Search analytics data”, Search Console API (consultada em 11/12/2026)</li>
+</ul></div>
+        <div class="mt-12 rounded-2xl card-border bg-charcoal-800 p-6">
+          <p class="text-snow font-semibold text-lg">Quer saber em quais perguntas a IA cita você e em quais cita o concorrente?</p>
+          <p class="mt-2 text-mist text-sm">A API mostra cliques e impressões, mas não a pergunta. O Gabarito GEO da Refrain testa perguntas reais do seu mercado no ChatGPT, Perplexity e Gemini, mostra quem é citado no seu lugar e entrega score, gaps priorizados e checklist em minutos. R$ 497, pagamento único.</p>
+          <div class="mt-4 flex flex-wrap gap-3"><a href="../precos.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition">Ver preços do Gabarito</a><a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 hover:text-cyan transition">Fazer diagnóstico rápido</a></div>
+        </div>
+      
+        <aside class="mt-12 p-5 rounded-xl border border-white/10 bg-white/5" aria-label="Sobre o autor">
+          <p class="text-snow font-semibold">Sobre o autor</p>
+          <p class="mt-2 text-sm text-mist"><a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a> é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.</p>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-charcoal-700 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-8">
+      <div>
+        <a href="../index.html" class="inline-block" aria-label="Refrain — início"><img src="../assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
+        <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
+        <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-mist">
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Site</p>
+          <a href="../servicos.html" class="block hover:text-cyan">Serviços</a>
+          <a href="../metodologia.html" class="block hover:text-cyan">Metodologia</a>
+          <a href="../case-climatewise.html" class="block hover:text-cyan">Case</a>
+          <a href="../orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
+          <a href="../precos.html" class="block hover:text-cyan">Preços</a>
+          <a href="./" class="block hover:text-cyan">Artigos</a>
+          <a href="/estudos/quem-as-ias-citam-no-brasil/" class="block hover:text-cyan">Estudo: quem as IAs citam</a>
+          <a href="/autor/leandro-franca-de-mello/" class="block hover:text-cyan">Autor</a>
+          <a href="../contato.html" class="block hover:text-cyan">Contato</a>
+          <a href="../portal.html" class="block hover:text-cyan">Portal</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
+          <a href="../privacidade.html" class="block hover:text-cyan">Privacidade</a>
+          <a href="../termos.html" class="block hover:text-cyan">Termos</a>
+          <a href="../llms.txt" class="block hover:text-cyan font-mono text-xs">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-charcoal-700 text-xs text-mist/50">
+      © 2026 Refrain · Leandro França de Mello
+    </div>
+  </footer>
+<script src="https://app.refrain.com.br/chat-widget.js" async></script>
+</body>
+</html>
