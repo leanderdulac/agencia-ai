@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Por que a IA não cita sua página: as 4 falhas de citação do estudo AgentGEO | Blog Refrain</title>
+  <meta name="description" content="Um estudo da Virginia Tech e da Universidade de Zhejiang comparou 949 pares de páginas citadas e não citadas pela IA. Quase 9 em 10 falhas vieram de páginas que não respondiam à pergunta ou que a máquina não conseguia ler. Veja as 4 causas e como diagnosticar as suas." />
+  <link rel="canonical" href="https://www.refrain.com.br/blog/por-que-ia-nao-cita-sua-pagina-falhas-de-citacao-estudo-agentgeo-dezembro-2026.html" />
+  <meta property="og:title" content="Por que o ChatGPT não cita a sua página? O que um estudo com 949 casos mostra sobre as falhas de citação (e como corrigir sem reescrever tudo)" />
+  <meta property="og:description" content="Um estudo da Virginia Tech e da Universidade de Zhejiang comparou 949 pares de páginas citadas e não citadas pela IA. Quase 9 em 10 falhas vieram de páginas que não respondiam à pergunta ou que a máquina não conseguia ler. Veja as 4 causas e como diagnosticar as suas." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.refrain.com.br/blog/por-que-ia-nao-cita-sua-pagina-falhas-de-citacao-estudo-agentgeo-dezembro-2026.html" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Refrain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.refrain.com.br/blog/por-que-ia-nao-cita-sua-pagina-falhas-de-citacao-estudo-agentgeo-dezembro-2026.html#article",
+   "headline": "Por que o ChatGPT não cita a sua página? O que um estudo com 949 casos mostra sobre as falhas de citação (e como corrigir sem reescrever tudo)",
+   "description": "Um estudo da Virginia Tech e da Universidade de Zhejiang comparou 949 pares de páginas citadas e não citadas pela IA. Quase 9 em 10 falhas vieram de páginas que não respondiam à pergunta ou que a máquina não conseguia ler. Veja as 4 causas e como diagnosticar as suas.",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-14",
+   "dateModified": "2026-12-14",
+   "author": {
+    "@type": "Person",
+    "name": "Leandro França de Mello",
+    "description": "Leandro França de Mello é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.",
+    "jobTitle": "Fundador da Refrain",
+    "url": "https://www.refrain.com.br/autor/leandro-franca-de-mello/",
+    "@id": "https://www.refrain.com.br/autor/leandro-franca-de-mello/#person",
+    "worksFor": {
+     "@id": "https://www.refrain.com.br/#organization"
+    },
+    "knowsAbout": [
+     "GEO",
+     "SEO",
+     "Google Ads",
+     "machine learning"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.refrain.com.br/#organization",
+    "name": "Refrain",
+    "url": "https://www.refrain.com.br/"
+   },
+   "mainEntityOfPage": "https://www.refrain.com.br/blog/por-que-ia-nao-cita-sua-pagina-falhas-de-citacao-estudo-agentgeo-dezembro-2026.html",
+   "citation": [
+    "https://arxiv.org/abs/2603.09296",
+    "https://searchengineland.com/original-geo-tactics-smaller-ai-visibility-gains-new-study-503843",
+    "https://zhihuat.github.io/agentgeo/",
+    "https://arxiv.org/abs/2311.09735",
+    "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.refrain.com.br/blog/por-que-ia-nao-cita-sua-pagina-falhas-de-citacao-estudo-agentgeo-dezembro-2026.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Por que a IA não cita a minha página mesmo quando ela fala do assunto?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No estudo AgentGEO, 43% das páginas relevantes para o tema não foram citadas na condição inicial. A causa mais comum (65,5% das falhas diagnosticadas) foi a página não responder exatamente ao que a pergunta pedia: intenção diferente, falta de informação específica, dado desatualizado ou região errada. Em segundo lugar (23,6%) vieram problemas técnicos que impedem a máquina de ler o conteúdo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Adicionar estatísticas e citações ainda funciona para GEO?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Funciona menos do que se pensava. O estudo de 2023 que criou o termo GEO mediu ganhos de cerca de 28% a 43% com essas táticas. No reteste de 2026, com outro modelo e outra metodologia, adicionar estatísticas deu 6,9% de aumento, adicionar citações de fontes deu 4,5% e adicionar citações de especialistas não mudou nada. Simplificar a linguagem continuou ajudando."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Preciso reescrever o site inteiro para ser citado pela IA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não, e o estudo sugere que isso pode atrapalhar. O método de correções pontuais alterou em média 5% do conteúdo, contra 25% das reescritas genéricas, e teve resultado melhor. As reescritas genéricas reduziram a taxa de citação em 5 de 10 categorias de tema."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "JavaScript atrapalha a citação no ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pode atrapalhar. O estudo lista falha de renderização de JavaScript, bloqueio de acesso, conteúdo difícil de interpretar e excesso de menus e rodapés como falhas técnicas. Páginas com HTML complexo ou poluído subiram de 38,1% para 67,2% de citação depois das correções nos testes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Os resultados valem para o Google, Visões gerais e Modo IA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não foram testados ali. A maior parte dos experimentos usou mecanismos de busca simulados com modelos da OpenAI e da Anthropic, e um teste no ChatGPT Search em que os pesquisadores pediram explicitamente que a página fosse lida. Use os números como indicação de onde procurar problemas, não como promessa de resultado."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Tem caso em que nenhuma correção resolve?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sim. Os autores chamam isso de exclusão sistêmica (5,5% das falhas): a IA prefere uma fonte concorrente ou corta o conteúdo por limite de contexto. No exemplo do artigo, uma página de curso universitário foi detalhada e mesmo assim a IA continuou citando o Coursera, provavelmente pela reputação da plataforma."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://www.refrain.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.refrain.com.br/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Por que o ChatGPT não cita a sua página? O que um estudo com 949 casos mostra sobre as falhas de citação (e como corrigir sem reescrever tudo)",
+     "item": "https://www.refrain.com.br/blog/por-que-ia-nao-cita-sua-pagina-falhas-de-citacao-estudo-agentgeo-dezembro-2026.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { 950: '#0B1220', 900: '#0f1218', 800: '#161b22', 700: '#1e2530', 600: '#2a3341' },
+            cyan: { DEFAULT: '#2F6BFF', dim: '#2557d6' },
+            teal: { DEFAULT: '#00A896' },
+            cream: { DEFAULT: '#F7F5F1' },
+            warn: { DEFAULT: '#E85D04' },
+            mist: '#a8b2c1',
+            snow: '#e8ecf1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: { 'glow-sm': '0 0 20px rgba(47,107,255,0.2)', glow: '0 0 40px rgba(47,107,255,0.15)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B1220; color: #e8ecf1; }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); }
+    .card-border { border: 1px solid rgba(42,51,65,0.9); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(47,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .field-error { border-color: #E85D04 !important; }
+    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+<script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
+</head>
+<body class="font-sans antialiased">
+  <style>
+    .prose-r h2 { font-size:1.5rem; font-weight:700; color:#e8ecf1; margin-top:2.5rem; margin-bottom:.75rem; }
+    .prose-r p { color:#c9d1dc; line-height:1.75; margin-top:1rem; }
+    .prose-r ul, .prose-r ol { color:#c9d1dc; margin-top:1rem; padding-left:1.25rem; line-height:1.75; }
+    .prose-r ul { list-style:disc; } .prose-r ol { list-style:decimal; }
+    .prose-r a { color:#2F6BFF; text-decoration:underline; }
+    .prose-r table { width:100%; margin-top:1.25rem; border-collapse:collapse; font-size:.9rem; }
+    .prose-r th, .prose-r td { border:1px solid rgba(42,51,65,0.9); padding:.6rem .75rem; text-align:left; vertical-align:top; color:#c9d1dc; }
+    .prose-r th { background:#161b22; color:#e8ecf1; }
+    .prose-r code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:#161b22; padding:.1rem .3rem; border-radius:.25rem; }
+  </style>
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-charcoal-600/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <img src="../assets/refrain-wordmark.svg" alt="Refrain" width="119" height="32" class="h-8 w-auto" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="../servicos.html" class="hover:text-cyan transition">Serviços</a>
+        <a href="../metodologia.html" class="hover:text-cyan transition">Metodologia</a>
+        <a href="../case-climatewise.html" class="hover:text-cyan transition">Case</a>
+        <a href="../orcamento.html" class="hover:text-cyan transition">Diagnóstico</a>
+        <a href="../index.html#pacotes" class="hover:text-cyan transition">Pacotes</a>
+        <a href="../precos.html" class="hover:text-cyan transition">Preços</a>
+        <a href="./" class="text-cyan">Blog</a>
+        <a href="../contato.html" class="hover:text-cyan transition">Contato</a>
+      </nav>
+      <a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition shadow-glow-sm">Diagnóstico rápido</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 pb-20 sm:pt-32 grid-bg">
+      <article class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3"><a href="./" class="hover:underline">Blog</a> · 14 de dezembro de 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-snow tracking-tight">Por que o ChatGPT não cita a sua página? O que um estudo com 949 casos mostra sobre as falhas de citação (e como corrigir sem reescrever tudo)</h1>
+        <div class="prose-r">
+        <p><strong>Resposta direta:</strong> na maioria dos casos, a IA deixa de citar uma página porque ela não responde exatamente à pergunta feita ou porque a máquina não consegue ler o conteúdo direito. Um estudo da Virginia Tech e da Universidade de Zhejiang analisou 949 pares de páginas (uma citada e outra não, para a mesma pergunta) e encontrou essas duas causas em quase 9 de cada 10 falhas (<a href="https://arxiv.org/abs/2603.09296" rel="noopener">Tian et al., arXiv 2603.09296</a>). A boa notícia: corrigir o problema específico de cada página, mexendo em cerca de 5% do texto, funcionou melhor do que reescrever tudo.</p>
+        <p>O estudo, revisado em 23 de novembro de 2026, ganhou atenção depois da reportagem da <a href="https://searchengineland.com/original-geo-tactics-smaller-ai-visibility-gains-new-study-503843" rel="noopener">Search Engine Land</a> de 7 de dezembro, porque também retestou as táticas do artigo de 2023 que criou o termo GEO, e muitas renderam bem menos do que o prometido.</p>
+
+        <h2>Quais são as quatro causas de a IA não citar uma página?</h2>
+        <p>Os autores montaram a primeira classificação de falhas de citação, seguindo a ordem do processo: primeiro a IA precisa conseguir ler a página, depois a página precisa ter a resposta, e só então a forma do texto importa (<a href="https://zhihuat.github.io/agentgeo/" rel="noopener">página do projeto AgentGEO</a>).</p>
+        <table>
+          <thead><tr><th>Causa</th><th>Parcela das falhas</th><th>O que é, na prática</th></tr></thead>
+          <tbody>
+            <tr><td>Alinhamento com a pergunta</td><td>65,5%</td><td>A página trata de outra intenção, não tem o dado específico pedido, está desatualizada ou fala de outra região</td></tr>
+            <tr><td>Integridade técnica</td><td>23,6%</td><td>Conteúdo que depende de JavaScript, acesso bloqueado, HTML difícil de interpretar, texto afogado em menus e rodapés</td></tr>
+            <tr><td>Exclusão sistêmica</td><td>5,5%</td><td>A IA prefere uma fonte concorrente ou corta o conteúdo por limite de contexto</td></tr>
+            <tr><td>Qualidade do conteúdo</td><td>5,4%</td><td>Informação escassa, fragmentada, prolixa ou sem estrutura</td></tr>
+          </tbody>
+        </table>
+        <p>Repare no que quase não aparece: “texto mal escrito” responde por só 5,4%. O problema raramente é a qualidade geral. É a página não ter a resposta certa, ou a máquina não enxergá-la.</p>
+
+        <h2>O que acontece com as táticas clássicas de GEO?</h2>
+        <p>O artigo original de GEO, publicado em 2023 (<a href="https://arxiv.org/abs/2311.09735" rel="noopener">Aggarwal et al., arXiv 2311.09735</a>), mediu ganhos de cerca de 28% a 43% ao adicionar estatísticas, citações de especialistas e fontes confiáveis. No reteste com o GPT-4.1-mini, os ganhos foram bem menores, segundo a <a href="https://searchengineland.com/original-geo-tactics-smaller-ai-visibility-gains-new-study-503843" rel="noopener">Search Engine Land</a>:</p>
+        <ul>
+          <li>Adicionar estatísticas: aumento de 6,9%.</li>
+          <li>Adicionar fontes: aumento de 4,5%.</li>
+          <li>Adicionar citações de especialistas: nenhuma mudança.</li>
+          <li>Simplificar a linguagem: a taxa de citação subiu de 56,6% para 71,1%.</li>
+        </ul>
+        <p>Os dois estudos usaram modelos, dados e sistemas de busca diferentes, então a comparação não é exata. O consultor Duane Forrester, ouvido pela reportagem, lembrou que um laboratório não tem filtro de spam, por isso o bom desempenho do excesso de palavras-chave no teste não é recomendação. Já falamos disso quando mostramos que <a href="checklist-geo-garante-citacao-chatgpt-perplexity-estudo-2026.html">seguir um checklist de GEO não garante citação</a>.</p>
+
+        <h2>Corrigir pontualmente funciona melhor do que reescrever?</h2>
+        <p>Nos testes, sim. O sistema AgentGEO compara a página não citada com a concorrente citada, diagnostica a causa, faz uma correção específica e testa de novo. A taxa de citação subiu em vários modelos (<a href="https://searchengineland.com/original-geo-tactics-smaller-ai-visibility-gains-new-study-503843" rel="noopener">Search Engine Land</a>):</p>
+        <table>
+          <thead><tr><th>Modelo ou ambiente</th><th>Antes</th><th>Depois</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-4.1-mini</td><td>56,6%</td><td>79,5%</td></tr>
+            <tr><td>GPT-4.1</td><td>77%</td><td>84,7%</td></tr>
+            <tr><td>Claude Haiku 4.5</td><td>42,4%</td><td>54,8%</td></tr>
+            <tr><td>ChatGPT Search (teste separado)</td><td>39,3%</td><td>48,2%</td></tr>
+          </tbody>
+        </table>
+        <p>O método mudou em média 5% do conteúdo. Uma abordagem concorrente, com regras genéricas de reescrita, mudou cerca de cinco vezes mais e <strong>derrubou</strong> a taxa de citação em 5 de 10 categorias de tema (<a href="https://arxiv.org/abs/2603.09296" rel="noopener">artigo</a>). Os autores observam que regras genéricas prejudicam principalmente conteúdo de nicho, justamente o que muitas PMEs têm.</p>
+
+        <h2>Como diagnosticar as páginas do seu site?</h2>
+        <p>Você não precisa do AgentGEO para aplicar a lógica dele. Escolha as 5 a 10 perguntas que mais trazem clientes e siga esta ordem:</p>
+        <ol>
+          <li><strong>A IA consegue ler a página?</strong> Abra o código-fonte (não a página renderizada) e veja se preço, serviço, cidade e respostas aparecem em texto. Se dependem de JavaScript, siga o <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" rel="noopener">guia de JavaScript do Google</a>. Confira também se seu <a href="firewall-cdn-bloqueando-chatgpt-google-perplexity-como-verificar.html">firewall ou CDN não está bloqueando os robôs de IA</a>.</li>
+          <li><strong>A resposta está no começo, sem enrolação?</strong> Menus enormes, banners e pop-ups antes do conteúdo reduzem o sinal útil. Coloque a resposta no primeiro parágrafo.</li>
+          <li><strong>A página responde à pergunta exata?</strong> Compare com a página que a IA citou no seu lugar. Ela tem o dado específico (prazo, faixa de preço, convênio, cidade) que a sua não tem? Se a pergunta é sobre um caso que sua página não cobre, crie uma <a href="paginas-de-resposta-uma-pergunta-por-pagina-chatgpt-perplexity-linkar.html">página de resposta</a> em vez de inflar a página de serviço.</li>
+          <li><strong>A informação está atual e é da região certa?</strong> Dados vencidos e conteúdo de outra localidade estão entre as falhas de alinhamento. Veja como <a href="atualizar-conteudo-ajuda-ser-citado-chatgpt-perplexity-data-de-atualizacao-estudo.html">atualizar de verdade</a> e por que a IA às vezes <a href="ia-cita-paginas-em-ingles-pergunta-em-portugues-hreflang-perplexity.html">prefere páginas em inglês</a>.</li>
+          <li><strong>Só então, a forma:</strong> frases mais simples, listas e tabelas onde ajudam, sem cortar as informações que já funcionam.</li>
+        </ol>
+        <p>Depois de cada correção, meça de novo com as mesmas perguntas e o mesmo método (veja <a href="como-medir-marca-chatgpt-gemini-perplexity.html">como medir sua marca no ChatGPT, Gemini e Perplexity</a>). Mexer em uma coisa por vez ajuda a saber o que funcionou.</p>
+
+        <h2>Quais são os limites do estudo?</h2>
+        <ul>
+          <li>A maioria dos experimentos usou mecanismos de busca simulados, com as páginas entregues diretamente ao modelo. No teste com o ChatGPT Search, os pesquisadores pediram explicitamente que a página fosse lida (<a href="https://searchengineland.com/original-geo-tactics-smaller-ai-visibility-gains-new-study-503843" rel="noopener">Search Engine Land</a>).</li>
+          <li>Não houve teste nas Visões gerais nem no Modo IA do Google.</li>
+          <li>Algumas páginas não foram citadas mesmo depois de corrigidas. No exemplo do artigo, uma página de curso universitário ganhou descrição, pré-requisitos e objetivos de aprendizagem, e a IA continuou citando o Coursera. Os autores atribuem isso à reputação da plataforma, algo que nenhuma mudança na página resolve sozinha (<a href="https://arxiv.org/abs/2603.09296" rel="noopener">artigo, seção 6</a>).</li>
+        </ul>
+        <p>Por isso, trabalho na página é necessário, mas presença em fontes que a IA já confia também conta. Os dois caminhos andam juntos.</p>
+
+        <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="space-y-3 mt-4"><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Por que a IA não cita a minha página mesmo quando ela fala do assunto?</summary><p class="mt-2 text-mist text-sm">No estudo AgentGEO, 43% das páginas relevantes para o tema não foram citadas na condição inicial. A causa mais comum (65,5% das falhas diagnosticadas) foi a página não responder exatamente ao que a pergunta pedia: intenção diferente, falta de informação específica, dado desatualizado ou região errada. Em segundo lugar (23,6%) vieram problemas técnicos que impedem a máquina de ler o conteúdo.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Adicionar estatísticas e citações ainda funciona para GEO?</summary><p class="mt-2 text-mist text-sm">Funciona menos do que se pensava. O estudo de 2023 que criou o termo GEO mediu ganhos de cerca de 28% a 43% com essas táticas. No reteste de 2026, com outro modelo e outra metodologia, adicionar estatísticas deu 6,9% de aumento, adicionar citações de fontes deu 4,5% e adicionar citações de especialistas não mudou nada. Simplificar a linguagem continuou ajudando.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Preciso reescrever o site inteiro para ser citado pela IA?</summary><p class="mt-2 text-mist text-sm">Não, e o estudo sugere que isso pode atrapalhar. O método de correções pontuais alterou em média 5% do conteúdo, contra 25% das reescritas genéricas, e teve resultado melhor. As reescritas genéricas reduziram a taxa de citação em 5 de 10 categorias de tema.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">JavaScript atrapalha a citação no ChatGPT?</summary><p class="mt-2 text-mist text-sm">Pode atrapalhar. O estudo lista falha de renderização de JavaScript, bloqueio de acesso, conteúdo difícil de interpretar e excesso de menus e rodapés como falhas técnicas. Páginas com HTML complexo ou poluído subiram de 38,1% para 67,2% de citação depois das correções nos testes.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Os resultados valem para o Google, Visões gerais e Modo IA?</summary><p class="mt-2 text-mist text-sm">Não foram testados ali. A maior parte dos experimentos usou mecanismos de busca simulados com modelos da OpenAI e da Anthropic, e um teste no ChatGPT Search em que os pesquisadores pediram explicitamente que a página fosse lida. Use os números como indicação de onde procurar problemas, não como promessa de resultado.</p></details><details class="rounded-xl card-border bg-charcoal-900 p-4"><summary class="font-medium text-snow cursor-pointer">Tem caso em que nenhuma correção resolve?</summary><p class="mt-2 text-mist text-sm">Sim. Os autores chamam isso de exclusão sistêmica (5,5% das falhas): a IA prefere uma fonte concorrente ou corta o conteúdo por limite de contexto. No exemplo do artigo, uma página de curso universitário foi detalhada e mesmo assim a IA continuou citando o Coursera, provavelmente pela reputação da plataforma.</p></details></div>
+        <div class="prose-r"><h2>Fontes</h2><ul>
+<li><a href="https://arxiv.org/abs/2603.09296" rel="noopener">https://arxiv.org/abs/2603.09296</a> — Zhihua Tian, Yuhan Chen, Yao Tang, Jian Liu e Ruoxi Jia, “Diagnosing and Repairing Citation Failures in Generative Engine Optimization”, arXiv 2603.09296, v2 de 23/11/2026 (consultada em 14/12/2026)</li>
+<li><a href="https://searchengineland.com/original-geo-tactics-smaller-ai-visibility-gains-new-study-503843" rel="noopener">https://searchengineland.com/original-geo-tactics-smaller-ai-visibility-gains-new-study-503843</a> — Danny Goodwin, Search Engine Land, “Original GEO tactics deliver smaller AI visibility gains in new study”, 07/12/2026 (consultada em 14/12/2026)</li>
+<li><a href="https://zhihuat.github.io/agentgeo/" rel="noopener">https://zhihuat.github.io/agentgeo/</a> — Página do projeto AgentGEO (Virginia Tech e Universidade de Zhejiang), com a classificação de falhas e o benchmark MIMIQ (consultada em 14/12/2026)</li>
+<li><a href="https://arxiv.org/abs/2311.09735" rel="noopener">https://arxiv.org/abs/2311.09735</a> — Pranjal Aggarwal et al., “GEO: Generative Engine Optimization”, arXiv 2311.09735, 2023 (consultada em 14/12/2026)</li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" rel="noopener">https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics</a> — Google Search Central, “Understand the JavaScript SEO basics” (consultada em 14/12/2026)</li>
+</ul></div>
+        <div class="mt-12 rounded-2xl card-border bg-charcoal-800 p-6">
+          <p class="text-snow font-semibold text-lg">Quer saber por que a IA cita o concorrente e não você?</p>
+          <p class="mt-2 text-mist text-sm">O Gabarito GEO da Refrain testa perguntas reais do seu mercado no ChatGPT, Perplexity e Gemini, mostra quem é citado no seu lugar e entrega score, gaps priorizados e checklist em minutos. R$ 497, pagamento único.</p>
+          <div class="mt-4 flex flex-wrap gap-3"><a href="../precos.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition">Ver preços do Gabarito</a><a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 hover:text-cyan transition">Fazer diagnóstico rápido</a></div>
+        </div>
+      
+        <aside class="mt-12 p-5 rounded-xl border border-white/10 bg-white/5" aria-label="Sobre o autor">
+          <p class="text-snow font-semibold">Sobre o autor</p>
+          <p class="mt-2 text-sm text-mist"><a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a> é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.</p>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-charcoal-700 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-8">
+      <div>
+        <a href="../index.html" class="inline-block" aria-label="Refrain — início"><img src="../assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
+        <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
+        <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-mist">
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Site</p>
+          <a href="../servicos.html" class="block hover:text-cyan">Serviços</a>
+          <a href="../metodologia.html" class="block hover:text-cyan">Metodologia</a>
+          <a href="../case-climatewise.html" class="block hover:text-cyan">Case</a>
+          <a href="../orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
+          <a href="../precos.html" class="block hover:text-cyan">Preços</a>
+          <a href="./" class="block hover:text-cyan">Artigos</a>
+          <a href="/estudos/quem-as-ias-citam-no-brasil/" class="block hover:text-cyan">Estudo: quem as IAs citam</a>
+          <a href="/autor/leandro-franca-de-mello/" class="block hover:text-cyan">Autor</a>
+          <a href="../contato.html" class="block hover:text-cyan">Contato</a>
+          <a href="../portal.html" class="block hover:text-cyan">Portal</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
+          <a href="../privacidade.html" class="block hover:text-cyan">Privacidade</a>
+          <a href="../termos.html" class="block hover:text-cyan">Termos</a>
+          <a href="../llms.txt" class="block hover:text-cyan font-mono text-xs">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-charcoal-700 text-xs text-mist/50">
+      © 2026 Refrain · Leandro França de Mello
+    </div>
+  </footer>
+<script src="https://app.refrain.com.br/chat-widget.js" async></script>
+</body>
+</html>
