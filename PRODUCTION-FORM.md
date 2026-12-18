@@ -1,13 +1,31 @@
-# Formulário de contato — produção
+# Contato comercial da Refrain
 
-O site estático em `/workspace/agencia-ai-pages/` envia leads via **FormSubmit AJAX** para o e-mail em `config.js` (`contato@refrain.com.br`), com fallback `mailto:`.
+O formulário envia uma única solicitação para a API do Gabarito, definida
+em `config.js`. A API grava o pedido antes de responder. A confirmação inclui
+um protocolo que permite à equipe localizar o pedido. O protocolo não dá acesso
+a dados do cliente nem abre o portal de um diagnóstico pago.
 
-## Checklist no host (Cloudflare Pages / Netlify)
+O formulário não envia dados ao FormSubmit. Se o aplicativo ficar indisponível
+ou não confirmar a gravação, o visitante pode repetir o envio na mesma página.
+O formulário preserva o texto. O link de e-mail abre uma mensagem para
+`contato@refrain.com.br` sem copiar os campos preenchidos.
 
-1. Confirme que `config.js` está publicado na raiz do site.
-2. Ative FormSubmit: envie um teste pelo formulário e **confirme o e-mail** no link que FormSubmit manda para `contato@refrain.com.br` (primeira vez).
-3. Alternativa: crie endpoint Formspree e troque a URL no script de `contato.html` / defina `formProvider`.
-4. WhatsApp comercial: quando existir, preencha `window.REFRAIN.whatsapp` em `config.js` (formato internacional, ex. `5511999999999`) — a página de contato exibe o link automaticamente.
-5. Não deixe credenciais de API no repositório público; FormSubmit usa só o e-mail de destino.
+## Ordem de publicação
 
-Não envie e-mails de teste em massa; um submit real basta para ativar.
+1. Disponibilizar primeiro a rota `POST /api/leads` no Gabarito e verificar o fluxo em um ambiente de teste.
+2. Publicar o site com o novo `config.js` e a página de contato na mesma revisão.
+3. Para reverter, voltar primeiro o site à versão anterior. A API adicional pode continuar disponível.
+
+## Teste local
+
+Na pasta do site, execute `python3 -m http.server 8765 --bind 127.0.0.1`.
+Em uma cópia de desenvolvimento do Gabarito, inicie `PORT=3210 python3 dev_server.py`
+sem configuração de produção. Abra `http://127.0.0.1:8765/orcamento.html`.
+
+- Complete o diagnóstico e confira se o formulário distingue o plano sugerido do escolhido.
+- Sem autorização de contato, o formulário deve indicar o campo pendente.
+- Com dados fictícios e autorização, confira o protocolo e a opção de enviar outra mensagem.
+- Pare a API e tente novamente. Confira se o texto digitado e a opção de e-mail continuam visíveis.
+
+O fluxo antigo da porta 8787 continua separado. Os links de acesso dos clientes
+apontam para `https://app.refrain.com.br/#recover`, sem copiar parâmetros do site.
