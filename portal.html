@@ -6,7 +6,14 @@
   <meta name="robots" content="noindex,nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal do cliente — Refrain</title>
-  <meta name="description" content="Status da conta por token: estágio, checklist e aprovações." />
+  <meta name="description" content="Recupere o acesso ao seu Gabarito GEO com o link do portal ou o ID e o token do projeto." />
+  <meta name="referrer" content="no-referrer" />
+  <script>
+    // Links salvos do portal antigo podem conter parâmetros privados.
+    if (!['localhost', '127.0.0.1'].includes(location.hostname) && (location.search || location.hash)) {
+      history.replaceState(null, '', location.pathname);
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -64,14 +71,19 @@
         <a href="precos.html" class="hover:text-cyan transition">Preços</a>
         <a href="contato.html" class="hover:text-cyan transition">Contato</a>
       </nav>
-      <a href="portal.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 transition">Portal</a>
+      <a href="https://app.refrain.com.br/#recover" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 transition">Portal</a>
     </div>
   </header>
 
   <main>
     <section class="pt-28 pb-20 sm:pt-32 grid-bg">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3">Portal self-serve</p>
+        <div id="portal-access">
+          <h1 class="text-3xl font-bold text-snow">Acesse seu Gabarito GEO</h1>
+          <p class="mt-4 text-mist">Abra o aplicativo e cole o link do portal que você recebeu. Você também pode informar o ID do projeto e o token de acesso.</p>
+          <a href="https://app.refrain.com.br/#recover" class="mt-6 inline-flex px-5 py-3 rounded-xl bg-cyan-dim text-white font-semibold">Abrir o portal do cliente</a>
+        </div>
+        <div id="local-portal" hidden>
         <h1 class="text-3xl font-bold text-snow">Status da sua conta</h1>
         <form id="token-form" class="mt-6 flex gap-2">
           <input id="token-input" type="text" placeholder="Cole seu token de acesso" class="flex-1" />
@@ -79,6 +91,7 @@
         </form>
         <div id="empty" class="mt-8 text-sm text-mist">Informe o token recebido no obrigado / intake.</div>
         <div id="board" class="hidden mt-8 space-y-6"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -87,7 +100,6 @@
       <div>
         <a href="index.html" class="inline-block" aria-label="Refrain — início"><img src="assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
         <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete.</p>
-        <!-- contato@refrain.com.br = placeholder até a caixa de e-mail ser configurada -->
         <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
       </div>
       <div class="flex flex-wrap gap-8 text-sm text-mist">
@@ -96,7 +108,7 @@
           <a href="orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
           <a href="precos.html" class="block hover:text-cyan">Preços</a>
           <a href="contato.html" class="block hover:text-cyan">Contato</a>
-          <a href="portal.html" class="block hover:text-cyan">Portal</a>
+          <a href="https://app.refrain.com.br/#recover" class="block hover:text-cyan">Portal</a>
           <a href="onboarding.html" class="block hover:text-cyan">Intake</a>
         </div>
         <div class="space-y-2">
@@ -111,6 +123,9 @@
 
 <script>
 (function(){
+  if (!['localhost', '127.0.0.1'].includes(location.hostname) || location.port !== '8787') return;
+  document.getElementById('portal-access').hidden = true;
+  document.getElementById('local-portal').hidden = false;
   var api = (window.REFRAIN && window.REFRAIN.apiBase) || '';
   var params = new URLSearchParams(location.search);
   var input = document.getElementById('token-input');

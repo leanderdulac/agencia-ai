@@ -24,10 +24,11 @@ Este guia e os caminhos do README fazem parte da `main`.
 
 - `index.html`, `servicos.html`, `metodologia.html`, `precos.html`, `contato.html` — páginas públicas.
 - `blog/`, `respostas/`, `estudos/` — conteúdo editorial.
-- `config.js` — e-mail, WhatsApp e provedor do formulário. `contato@refrain.com.br` está marcado como placeholder enquanto `emailStatus` for `placeholder`. WhatsApp está `null`.
+- `config.js` — e-mail no Zoho Mail, WhatsApp ainda `null` e `contactEndpoint` do Gabarito.
 - `llms.txt`, `robots.txt`, `sitemap.xml` — descoberta por buscadores e por IA.
 - `CNAME` — domínio `www.refrain.com.br`.
-- `portal.html`, `ops.html`, `onboarding.html`, `obrigado.html` — jornada que depende de API local. No Pages essas páginas ficam sem dados e estão em noindex.
+- `portal.html` — acesso à recuperação em `https://app.refrain.com.br/#recover`. O portal antigo funciona apenas na porta 8787 local.
+- `ops.html`, `onboarding.html`, `obrigado.html` — jornada que depende de API local. No Pages essas páginas ficam sem dados e estão em noindex.
 - Não há passo de build. HTML e Tailwind via CDN. `.nojekyll` está no repositório.
 
 O diagnóstico pago e o portal do cliente vivem no Gabarito, em `https://app.refrain.com.br`. O Social vive em `https://social.refrain.com.br`.
@@ -38,7 +39,7 @@ O diagnóstico pago e o portal do cliente vivem no Gabarito, em `https://app.ref
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abra as páginas alteradas e confira links internos, `config.js` e o formulário. O formulário em produção tenta `POST /api/leads` e, sem essa API, cai no FormSubmit. Enquanto a caixa de e-mail não existir e o FormSubmit não for ativado, o lead não chega.
+Abra as páginas alteradas e confira links internos, `config.js` e o formulário. Para testar o formulário, rode também o Gabarito local na porta 3210. O site usa `POST /api/leads` do Gabarito e só exibe sucesso com protocolo. Veja `PRODUCTION-FORM.md`.
 
 ## Regras
 

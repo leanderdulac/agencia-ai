@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="config.js"></script>
+  <script src="config.js?v=contato-1"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -54,8 +54,15 @@
         linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
       background-size: 48px 48px;
     }
+    [hidden] { display: none !important; }
+    #contact-form :focus-visible, #success-card:focus-visible { outline: 2px solid #92b1ff; outline-offset: 4px; }
+    #contact-form input, #contact-form textarea, #contact-form select { scroll-margin-top: 6rem; }
+    #form-card, #success-card { scroll-margin-top: 5rem; }
+    main a.text-cyan { color: #92b1ff; }
+    main a.text-cyan:hover { color: #c6d7ff; }
+    @media (max-width: 640px) { #submit-error { overflow-wrap: anywhere; } }
     .field-error { border-color: #E85D04 !important; }
-    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg { color: #ffab83; font-size: 0.85rem; margin-top: 0.35rem; display: none; }
     .error-msg.visible { display: block; }
   </style>
 <script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
@@ -85,11 +92,10 @@
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div>
             <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3">Contato</p>
-            <h1 class="text-4xl sm:text-5xl font-bold text-snow tracking-tight">Contato e vendas: vamos medir sua citabilidade</h1>
-            <p class="mt-4 text-mist">Prefere começar agora, sem conversa? O <a href="https://app.refrain.com.br/intake.html" class="text-cyan underline">Gabarito GEO (R$ 497)</a> roda sozinho em <a href="https://app.refrain.com.br" class="text-cyan underline">app.refrain.com.br</a>. Veja todos os <a href="precos.html" class="text-cyan underline">preços</a>.</p>
-            <p class="mt-5 text-mist leading-relaxed">
-              Preencha o formulário — o QualifyBot registra o lead, avança o estágio e prepara a auditoria. Ou faça o <a href="orcamento.html" class="text-cyan hover:underline">diagnóstico rápido</a> antes.
-            </p>
+            <h1 class="text-4xl sm:text-5xl font-bold text-snow tracking-tight">Como sua marca aparece nas respostas de IA?</h1>
+            <p class="mt-5 text-mist leading-relaxed">Conte sobre sua empresa e quais buscas importam para você. Vamos avaliar seu caso e indicar um plano.</p>
+            <a id="form-jump" href="#form-card" class="mt-5 inline-flex lg:hidden rounded-xl bg-cyan-dim px-5 py-3 text-white font-semibold">Ir ao formulário</a>
+            <p class="mt-5 text-mist">Prefere começar por conta própria? Faça o <a href="https://app.refrain.com.br/intake.html" class="text-cyan underline">Gabarito GEO por R$ 497</a> ou <a href="precos.html" class="text-cyan underline">compare os planos</a>.</p>
             <div class="mt-8 p-5 rounded-2xl bg-charcoal-900 card-border space-y-3 text-sm">
               <div>
                 <p class="text-xs uppercase tracking-wider text-mist/70">E-mail</p>
@@ -99,14 +105,13 @@
                 <p class="text-xs uppercase tracking-wider text-mist/70">WhatsApp</p>
                 <a id="contact-whatsapp" href="#" class="text-cyan hover:text-cyan-dim font-medium" target="_blank" rel="noopener"></a>
               </div>
-              <p class="text-xs text-mist/60">WhatsApp comercial: a definir.</p>
             </div>
             <div class="mt-10 space-y-5 text-sm">
               <div class="flex gap-3">
                 <span class="w-9 h-9 rounded-lg bg-cyan/10 border border-cyan/25 flex items-center justify-center text-cyan shrink-0 font-mono text-xs">01</span>
                 <div>
                   <p class="font-medium text-snow">Diagnóstico inicial</p>
-                  <p class="text-mist mt-0.5">Entendemos marca, mercado e se já há base de SEO.</p>
+                  <p class="text-mist mt-0.5">Analisamos seu site, seu mercado e o trabalho de SEO já feito.</p>
                 </div>
               </div>
               <div class="flex gap-3">
@@ -119,8 +124,8 @@
               <div class="flex gap-3">
                 <span class="w-9 h-9 rounded-lg bg-cyan/10 border border-cyan/25 flex items-center justify-center text-cyan shrink-0 font-mono text-xs">03</span>
                 <div>
-                  <p class="font-medium text-snow">Kickoff</p>
-                  <p class="text-mist mt-0.5">Baseline de engines e roadmap das primeiras 4 semanas.</p>
+                  <p class="font-medium text-snow">Início do trabalho</p>
+                  <p class="text-mist mt-0.5">Medimos a presença da marca nos buscadores e planejamos as primeiras quatro semanas.</p>
                 </div>
               </div>
             </div>
@@ -129,43 +134,46 @@
             </p>
           </div>
 
-          <div class="relative">
+          <div class="relative min-w-0">
             <div id="form-card" class="p-6 sm:p-8 rounded-2xl bg-charcoal-900 card-border shadow-glow">
-              <form id="contact-form" novalidate class="space-y-5">
+              <noscript><p>Para enviar sem JavaScript, escreva para <a class="underline" href="mailto:contato@refrain.com.br">contato@refrain.com.br</a>.</p></noscript>
+              <form id="contact-form" method="post" novalidate class="space-y-5">
+                <p id="quick-info" hidden class="rounded-lg border border-charcoal-600 p-3 text-sm text-mist">Suas respostas do diagnóstico rápido serão enviadas junto com a mensagem. Você pode escolher outro plano abaixo.</p>
                 <div>
                   <label for="nome" class="block text-sm font-medium text-snow mb-1.5">Nome completo</label>
-                  <input type="text" id="nome" name="nome" autocomplete="name" required
+                  <input type="text" id="nome" name="nome" maxlength="120" autocomplete="name" required
                     class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-600 text-snow placeholder:text-mist/40 focus:outline-none focus:border-cyan/50 transition"
                     placeholder="Seu nome" />
                   <p class="error-msg" id="err-nome" role="alert">Informe seu nome (mín. 2 caracteres).</p>
                 </div>
                 <div>
                   <label for="email" class="block text-sm font-medium text-snow mb-1.5">E-mail corporativo</label>
-                  <input type="email" id="email" name="email" autocomplete="email" required
+                  <input type="email" id="email" name="email" maxlength="200" autocomplete="email" required
                     class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-600 text-snow placeholder:text-mist/40 focus:outline-none focus:border-cyan/50 transition"
                     placeholder="voce@empresa.com.br" />
                   <p class="error-msg" id="err-email" role="alert">Informe um e-mail válido.</p>
                 </div>
                 <div>
                   <label for="empresa" class="block text-sm font-medium text-snow mb-1.5">Empresa</label>
-                  <input type="text" id="empresa" name="empresa" autocomplete="organization" required
+                  <input type="text" id="empresa" name="empresa" maxlength="160" autocomplete="organization" required
                     class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-600 text-snow placeholder:text-mist/40 focus:outline-none focus:border-cyan/50 transition"
                     placeholder="Nome da empresa" />
                   <p class="error-msg" id="err-empresa" role="alert">Informe o nome da empresa.</p>
                 </div>
                 <div>
                   <label for="pacote" class="block text-sm font-medium text-snow mb-1.5">Pacote de interesse</label>
-                  <select id="pacote" name="pacote"
+                  <select id="pacote" name="pacote" aria-describedby="plan-price"
                     class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-600 text-snow focus:outline-none focus:border-cyan/50 transition">
-                    <option value="">Ainda não sei — quero diagnóstico</option>
-                    <option value="starter">Starter (R$ 4.900/mês + setup R$ 4.900)</option>
-                    <option value="growth">Growth (R$ 9.900/mês + setup R$ 8.900)</option>
-                    <option value="authority">Authority (R$ 19.900/mês + setup R$ 14.900)</option>
+                    <option value="">Quero uma recomendação</option>
+                    <option value="starter" data-price="R$ 4.900 por mês + R$ 4.900 de implantação">Starter</option>
+                    <option value="growth" data-price="R$ 9.900 por mês + R$ 8.900 de implantação">Growth</option>
+                    <option value="authority" data-price="R$ 19.900 por mês + R$ 14.900 de implantação">Authority</option>
                   </select>
+                  <p id="plan-price" hidden aria-live="polite" class="mt-2 text-sm text-mist"></p>
                 </div>
                 <div>
                   <label for="mensagem" class="block text-sm font-medium text-snow mb-1.5">Mensagem</label>
-                  <textarea id="mensagem" name="mensagem" rows="4" required
+                  <textarea id="mensagem" name="mensagem" maxlength="3000" rows="4" required
                     class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-600 text-snow placeholder:text-mist/40 focus:outline-none focus:border-cyan/50 transition resize-y min-h-[100px]"
                     placeholder="Conte sobre sua marca, site e se já investe em SEO…"></textarea>
                   <p class="error-msg" id="err-mensagem" role="alert">Escreva ao menos 20 caracteres sobre o contexto.</p>
@@ -178,22 +186,25 @@
                   </label>
                 </div>
                 <p class="error-msg" id="err-lgpd" role="alert">É necessário autorizar o contato para enviar.</p>
-                <p id="submit-error" class="error-msg" role="alert">Não foi possível enviar agora. Tente de novo ou escreva para contato@refrain.com.br.</p>
-                <button type="submit" id="submit-btn"
-                  class="w-full py-3.5 rounded-xl bg-cyan text-charcoal-950 font-semibold hover:bg-cyan-dim transition shadow-glow-sm disabled:opacity-60">
+                <p id="submit-error" hidden role="alert" tabindex="-1" class="rounded-xl border border-warn/60 p-3 text-sm text-snow">
+                  <span id="submit-error-text"></span> <a id="fallback-email" class="underline" href="mailto:contato@refrain.com.br">contato@refrain.com.br</a>.
+                </p>
+                <button type="submit" id="submit-btn" disabled
+                  class="w-full py-3.5 rounded-xl bg-cyan-dim text-white font-semibold hover:bg-cyan transition shadow-glow-sm disabled:opacity-60">
                   Enviar solicitação
                 </button>
-                <p class="text-[11px] text-mist/50 text-center">Enviamos sua mensagem para a Refrain. Responderemos pelo e-mail informado.</p>
+                <p class="text-xs text-mist text-center">Após o envio, guarde o protocolo que aparecerá aqui.</p>
               </form>
             </div>
 
-            <div id="success-card" class="hidden p-8 sm:p-10 rounded-2xl bg-charcoal-900 border border-cyan/40 shadow-glow text-center">
+            <div id="success-card" hidden tabindex="-1" role="status" class="p-8 sm:p-10 rounded-2xl bg-charcoal-900 border border-cyan/40 shadow-glow text-center">
               <div class="w-14 h-14 mx-auto rounded-full bg-cyan/15 border border-cyan/40 flex items-center justify-center text-teal text-2xl mb-5">✓</div>
               <h2 class="text-2xl font-bold text-snow">Recebemos sua solicitação</h2>
               <p class="mt-3 text-mist text-sm leading-relaxed max-w-sm mx-auto">
-                Obrigado, <span id="success-nome" class="text-snow font-medium"></span>. Enviamos sua mensagem para a equipe Refrain e vamos responder pelo e-mail informado em breve.
+                Obrigado, <span id="success-nome" class="text-snow font-medium"></span>. Registramos seu pedido. Nossa equipe usará o e-mail informado para responder.
               </p>
-              <p class="mt-2 text-xs text-mist/60">Dúvidas urgentes: <a href="mailto:contato@refrain.com.br" class="text-cyan">contato@refrain.com.br</a></p>
+              <p class="mt-5 text-sm text-mist">Protocolo <strong id="protocol" class="font-mono text-snow"></strong></p>
+              <p class="mt-2 text-xs text-mist">Em caso de dúvida, escreva para <a href="mailto:contato@refrain.com.br" class="text-cyan">contato@refrain.com.br</a></p>
               <button type="button" id="reset-btn" class="mt-8 px-6 py-2.5 rounded-xl border border-charcoal-600 text-sm text-snow hover:border-cyan/40 hover:text-cyan transition">
                 Enviar outra mensagem
               </button>
@@ -209,7 +220,6 @@
       <div>
         <a href="index.html" class="inline-block" aria-label="Refrain — início"><img src="assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
         <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
-        <!-- contato@refrain.com.br = placeholder até a caixa de e-mail ser configurada -->
         <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
       </div>
       <div class="flex flex-wrap gap-8 text-sm text-mist">
@@ -221,7 +231,7 @@
           <a href="orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
           <a href="precos.html" class="block hover:text-cyan">Preços</a>
           <a href="contato.html" class="block hover:text-cyan">Contato</a>
-          <a href="portal.html" class="block hover:text-cyan">Portal</a>
+          <a href="https://app.refrain.com.br/#recover" class="block hover:text-cyan">Portal</a>
         </div>
         <div class="space-y-2">
           <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
@@ -238,197 +248,164 @@
 
 
 
-    <script>
+  <script>
     (function () {
-      var cfg = window.REFRAIN || {
-        email: 'contato@refrain.com.br',
-        whatsapp: null,
-        brand: 'Refrain',
-        apiBase: '',
-        formProvider: 'local'
-      };
-      var apiBase = (cfg.apiBase || '').replace(/\/$/, '');
-
+      var cfg = window.REFRAIN || {};
       var emailEl = document.getElementById('contact-email');
-      if (emailEl && cfg.email) {
-        emailEl.href = 'mailto:' + cfg.email;
-        emailEl.textContent = cfg.email;
+      var fallback = document.getElementById('fallback-email');
+      if (cfg.email) {
+        emailEl.href = fallback.href = 'mailto:' + cfg.email;
+        emailEl.textContent = fallback.textContent = cfg.email;
       }
       if (cfg.whatsapp) {
-        var waBlock = document.getElementById('whatsapp-block');
         var waLink = document.getElementById('contact-whatsapp');
-        if (waBlock && waLink) {
-          var digits = String(cfg.whatsapp).replace(/\D/g, '');
-          waBlock.classList.remove('hidden');
-          waLink.href = 'https://wa.me/' + digits;
-          waLink.textContent = 'Abrir WhatsApp';
-          var note = waBlock.nextElementSibling;
-          if (note && note.tagName === 'P') note.classList.add('hidden');
-        }
+        document.getElementById('whatsapp-block').classList.remove('hidden');
+        waLink.href = 'https://wa.me/' + String(cfg.whatsapp).replace(/\D/g, '');
+        waLink.textContent = 'Abrir WhatsApp';
       }
 
       var form = document.getElementById('contact-form');
       var formCard = document.getElementById('form-card');
-      var successCard = document.getElementById('success-card');
-      var successNome = document.getElementById('success-nome');
-      var resetBtn = document.getElementById('reset-btn');
-      var pacoteSelect = document.getElementById('pacote');
-      var submitBtn = document.getElementById('submit-btn');
-      var submitError = document.getElementById('submit-error');
-      if (!form || !pacoteSelect || !submitBtn) return;
+      var success = document.getElementById('success-card');
+      var submit = document.getElementById('submit-btn');
+      var error = document.getElementById('submit-error');
+      var errorText = document.getElementById('submit-error-text');
+      var fields = form.elements;
+      var params = new URLSearchParams(location.search);
+      var local = ['localhost', '127.0.0.1'].includes(location.hostname);
+      var localCX = local && location.port === '8787';
+      var endpoint = local ? 'http://' + location.hostname + ':3210/api/leads' : cfg.contactEndpoint;
+      if (localCX) endpoint = (cfg.apiBase || '').replace(/\/$/, '') + '/api/leads';
 
-      var params = new URLSearchParams(window.location.search);
-      var pacote = params.get('pacote') || params.get('recommended');
-      if (pacote && ['starter', 'growth', 'authority'].indexOf(pacote) !== -1) {
-        pacoteSelect.value = pacote;
+      // Só reaproveita respostas do diagnóstico, nunca parâmetros livres da URL.
+      function plan(value) {
+        return ['starter', 'growth', 'authority'].includes(value) ? value : '';
       }
-      var qualBits = [];
-      ['site', 'seo', 'engines', 'budget', 'urgency', 'category'].forEach(function (k) {
-        if (params.get(k)) qualBits.push(k + '=' + params.get(k));
+      var recommended = plan(params.get('recommended'));
+      fields.pacote.value = plan(params.get('pacote')) || recommended;
+      function updatePrice() {
+        var price = fields.pacote.selectedOptions[0].dataset.price;
+        var note = document.getElementById('plan-price');
+        note.textContent = price || '';
+        note.hidden = !price;
+      }
+      fields.pacote.addEventListener('change', updatePrice);
+      updatePrice();
+      var options = {
+        site: ['yes', 'partial', 'no'], seo: ['active', 'basic', 'none'],
+        engines: ['2', '4', 'unsure'], budget: ['low', 'mid', 'high'],
+        urgency: ['now', 'quarter', 'explore'], category: ['enter', 'scale', 'dominate']
+      };
+      var answers = {};
+      Object.keys(options).forEach(function (k) {
+        if (options[k].includes(params.get(k))) answers[k] = params.get(k);
       });
-      var msgEl = document.getElementById('mensagem');
-      if (qualBits.length && msgEl && !msgEl.value) {
-        msgEl.value = 'Diagnóstico rápido: ' + qualBits.join(', ') + '. Pacote sugerido: ' + (pacote || 'a definir') + '.';
-      }
-
-      function showError(id, show) {
-        var input = document.getElementById(id);
-        var err = document.getElementById('err-' + id);
-        if (!input || !err) return;
-        if (show) { input.classList.add('field-error'); err.classList.add('visible'); }
-        else { input.classList.remove('field-error'); err.classList.remove('visible'); }
-      }
-
-      function isValidEmail(v) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      }
-
-      function validate() {
-        var ok = true;
-        var nome = document.getElementById('nome').value.trim();
-        var email = document.getElementById('email').value.trim();
-        var empresa = document.getElementById('empresa').value.trim();
-        var mensagem = document.getElementById('mensagem').value.trim();
-        var lgpd = document.getElementById('lgpd').checked;
-        showError('nome', nome.length < 2); if (nome.length < 2) ok = false;
-        showError('email', !isValidEmail(email)); if (!isValidEmail(email)) ok = false;
-        showError('empresa', empresa.length < 2); if (empresa.length < 2) ok = false;
-        showError('mensagem', mensagem.length < 20); if (mensagem.length < 20) ok = false;
-        var errLgpd = document.getElementById('err-lgpd');
-        if (!lgpd) { if (errLgpd) errLgpd.classList.add('visible'); ok = false; }
-        else if (errLgpd) errLgpd.classList.remove('visible');
-        return ok;
-      }
-
-      ['nome', 'email', 'empresa', 'mensagem'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('input', function () {
-          showError(id, false);
-          if (submitError) submitError.classList.remove('visible');
-        });
-      });
-      var lgpdEl = document.getElementById('lgpd');
-      if (lgpdEl) {
-        lgpdEl.addEventListener('change', function () {
-          var e = document.getElementById('err-lgpd');
-          if (e) e.classList.remove('visible');
-        });
-      }
-
-      function showSuccess(nome) {
-        if (successNome) successNome.textContent = nome.split(' ')[0];
-        if (formCard) formCard.classList.add('hidden');
-        if (successCard) {
-          successCard.classList.remove('hidden');
-          successCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (Object.keys(answers).length) {
+        document.getElementById('quick-info').hidden = false;
+        if (!fields.mensagem.value) {
+          fields.mensagem.value = 'Fiz o diagnóstico rápido e gostaria de conversar sobre a proposta para minha empresa.';
         }
       }
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (submitError) submitError.classList.remove('visible');
-        if (!validate()) return;
+      var rules = {
+        nome: function (el) { return el.value.trim().length >= 2; },
+        email: function (el) { return el.validity.valid && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()); },
+        empresa: function (el) { return el.value.trim().length >= 2; },
+        mensagem: function (el) { return el.value.trim().length >= 20; },
+        lgpd: function (el) { return el.checked; }
+      };
+      function mark(key, invalid) {
+        fields[key].classList.toggle('field-error', invalid);
+        fields[key].setAttribute('aria-invalid', String(invalid));
+        document.getElementById('err-' + key).classList.toggle('visible', invalid);
+      }
+      Object.keys(rules).forEach(function (key) {
+        fields[key].setAttribute('aria-describedby', 'err-' + key);
+        fields[key].addEventListener('input', function () { mark(key, false); });
+      });
+      form.addEventListener('input', function () { error.hidden = true; });
 
-        var payload = {
-          nome: document.getElementById('nome').value.trim(),
-          email: document.getElementById('email').value.trim(),
-          empresa: document.getElementById('empresa').value.trim(),
-          pacote: pacoteSelect.value,
-          recommended_package: params.get('recommended') || pacoteSelect.value,
-          mensagem: document.getElementById('mensagem').value.trim(),
-          source: params.get('source') || 'site-contato',
-          qualification: {
-            site: params.get('site'),
-            seo: params.get('seo'),
-            engines: params.get('engines'),
-            budget: params.get('budget'),
-            urgency: params.get('urgency'),
-            category: params.get('category')
-          }
-        };
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando…';
-
-        function goObrigado(id, token) {
-          var q = new URLSearchParams({ id: id || '', token: token || '' });
-          window.location.href = 'obrigado.html?' + q.toString();
+      var submissionId;
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (submit.disabled) return;
+        error.hidden = true;
+        var invalid = Object.keys(rules).filter(function (key) {
+          var bad = !rules[key](fields[key]);
+          mark(key, bad);
+          return bad;
+        });
+        if (invalid.length) {
+          fields[invalid[0]].focus();
+          return;
         }
 
-        fetch(apiBase + '/api/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        }).then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        }).then(function (data) {
-          goObrigado(data.id, data.token);
-        }).catch(function () {
-          if (cfg.formProvider === 'formsubmit') {
-            var dest = cfg.email || 'contato@refrain.com.br';
-            return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(dest), {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify(Object.assign({}, payload, {
-                _subject: 'Refrain — lead diagnóstico GEO',
-                _template: 'table',
-                _captcha: 'false'
-              }))
-            }).then(function (res) {
-              if (!res.ok) throw new Error('fs');
-              return res.json().catch(function () { return {}; });
-            }).then(function (data) {
-              // FormSubmit responde success:"false" enquanto o formulário não foi ativado
-              if (data && String(data.success) === 'false') throw new Error('fs-inactive');
-              showSuccess(payload.nome);
-            });
+        submit.disabled = true;
+        submit.textContent = 'Enviando…';
+        form.setAttribute('aria-busy', 'true');
+        var controller = new AbortController();
+        var timeout = setTimeout(function () { controller.abort(); }, 15000);
+        var message = 'Não foi possível confirmar o recebimento. Seus dados continuam no formulário. Tente de novo ou escreva para';
+        try {
+          if (!endpoint) throw new Error('configuration');
+          // Repetir a tentativa na mesma página não cria um segundo pedido.
+          submissionId = submissionId || crypto.randomUUID();
+          var payload = {
+            submission_id: submissionId, lgpd: fields.lgpd.checked,
+            nome: fields.nome.value.trim(), email: fields.email.value.trim(),
+            empresa: fields.empresa.value.trim(), mensagem: fields.mensagem.value.trim(),
+            pacote: fields.pacote.value, recommended_package: recommended,
+            source: Object.keys(answers).length ? 'qualificar' : 'site-contato', qualification: answers
+          };
+          var response = await fetch(endpoint, {
+            method: 'POST', credentials: 'omit', redirect: 'error',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload), signal: controller.signal
+          });
+          if (response.status === 429) message = 'Muitas tentativas. Aguarde dez minutos ou escreva para';
+          if (response.status === 400) message = 'Confira os campos e a autorização de contato ou escreva para';
+          if (!response.ok) throw new Error('contact');
+          var data = await response.json();
+          if (localCX && data.id && data.token) {
+            location.href = 'obrigado.html?' + new URLSearchParams({id: data.id, token: data.token});
+            return;
           }
-          throw new Error('local-api');
-        }).catch(function () {
-          if (submitError) {
-            submitError.classList.add('visible');
-            submitError.textContent = 'Não conseguimos enviar agora. Tente de novo em instantes ou escreva para ' + (cfg.email || 'contato@refrain.com.br') + '.';
+          if (data.ok !== true || data.lead_saved !== true || typeof data.protocol !== 'string' || !/^RF-[A-F0-9]{12}$/.test(data.protocol)) {
+            throw new Error('receipt');
           }
-        }).finally(function () {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Enviar solicitação';
-        });
+          document.getElementById('success-nome').textContent = payload.nome.split(/\s+/)[0];
+          document.getElementById('protocol').textContent = data.protocol;
+          document.getElementById('form-jump').href = '#success-card';
+          document.getElementById('form-jump').textContent = 'Ver protocolo';
+          formCard.hidden = true;
+          success.hidden = false;
+          success.focus();
+        } catch (_) {
+          errorText.textContent = message;
+          error.hidden = false;
+          error.focus();
+        } finally {
+          clearTimeout(timeout);
+          form.removeAttribute('aria-busy');
+          submit.disabled = false;
+          submit.textContent = 'Enviar solicitação';
+        }
       });
+      submit.disabled = false;
 
-      if (resetBtn) {
-        resetBtn.addEventListener('click', function () {
-          form.reset();
-          if (pacote) pacoteSelect.value = pacote;
-          if (successCard) successCard.classList.add('hidden');
-          if (formCard) formCard.classList.remove('hidden');
-          ['nome', 'email', 'empresa', 'mensagem'].forEach(function (id) { showError(id, false); });
-          var e = document.getElementById('err-lgpd');
-          if (e) e.classList.remove('visible');
-          if (submitError) submitError.classList.remove('visible');
-        });
-      }
+      document.getElementById('reset-btn').addEventListener('click', function () {
+        submissionId = null;
+        answers = {};
+        recommended = '';
+        document.getElementById('quick-info').hidden = true;
+        form.reset();
+        updatePrice();
+        document.getElementById('form-jump').href = '#form-card';
+        document.getElementById('form-jump').textContent = 'Ir ao formulário';
+        success.hidden = true;
+        formCard.hidden = false;
+        fields.nome.focus();
+      });
     })();
   </script>
 

@@ -4,7 +4,7 @@ Pasta publicada do marketing site da **Refrain** (agência de GEO/AEO). Para ana
 
 - Tagline: **Seja o refrão que a IA repete.** / *Be the refrain AI repeats.*
 - Domínio canônico: **https://www.refrain.com.br** (refrain.com.br registrado em 01/10/2026 no registro.br; apex → `www`)
-- Contato: **contato@refrain.com.br** — *placeholder até a caixa de e-mail existir* (WhatsApp: a definir)
+- Contato: **contato@refrain.com.br** no Zoho Mail. WhatsApp comercial ainda sem número.
 - Idioma: **pt-BR**
 - Paleta: Tinta `#0B1220` · Azul Refrão `#2F6BFF` · Verde Citado `#00A896` · Papel `#F7F5F1` · Impreciso `#E85D04`
 
@@ -14,14 +14,11 @@ Pasta publicada do marketing site da **Refrain** (agência de GEO/AEO). Para ana
 - URL provisória: https://leanderdulac.github.io/agencia-ai/
 - Sem build step (HTML + Tailwind CDN). `.nojekyll` presente.
 
-### Domínio próprio (quando o DNS estiver no registro.br)
+### Domínio e aplicativos
 
-1. registro.br → refrain.com.br → DNS → "Editar zona" (servidores do registro.br):
-   - `www`  CNAME  `leanderdulac.github.io.`
-   - apex (`refrain.com.br`)  A  `185.199.108.153` · `185.199.109.153` · `185.199.110.153` · `185.199.111.153`
-   - (opcional IPv6) AAAA  `2606:50c0:8000::153` · `2606:50c0:8001::153` · `2606:50c0:8002::153` · `2606:50c0:8003::153`
-2. Depois que o DNS propagar: GitHub → repo → Settings → Pages → Custom domain = `www.refrain.com.br` → Save → marcar **Enforce HTTPS** (isso cria o arquivo `CNAME`).
-3. **Não** criar o arquivo `CNAME` antes do DNS: o github.io passaria a redirecionar para um domínio que ainda não resolve.
+O DNS de `refrain.com.br` fica no Registro.br. O arquivo `CNAME` aponta para
+`www.refrain.com.br`. O Gabarito usa a DigitalOcean e o Social usa o Render.
+Alterar o formulário não requer alterações de DNS, MX ou hospedagem.
 
 ## Conteúdo
 
@@ -29,18 +26,20 @@ Pasta publicada do marketing site da **Refrain** (agência de GEO/AEO). Para ana
 |---------|-----------|
 | `index.html` | Landing (pacotes + FAQ + JSON-LD Organization/WebSite) |
 | `servicos.html` · `metodologia.html` · `case-climatewise.html` | Páginas de conteúdo |
-| `contato.html` | Formulário → API local (se houver) → FormSubmit (`config.js`) |
+| `contato.html` | Formulário → API do Gabarito → protocolo de recebimento |
 | `orcamento.html` | Diagnóstico rápido (client-side) → contato |
-| `obrigado.html` · `onboarding.html` · `portal.html` · `ops.html` | Jornada CX — **exigem a API local** (`/api/*`); no Pages ficam sem dados (noindex) |
+| `portal.html` | Acesso à recuperação do Gabarito. O painel antigo fica restrito ao ambiente local na porta 8787. |
+| `obrigado.html` · `onboarding.html` · `ops.html` | Jornada CX — **exigem a API local** (`/api/*`); no Pages ficam sem dados (noindex) |
 | `privacidade.html` · `termos.html` | Legal (LGPD) |
-| `config.js` | `window.REFRAIN` (e-mail, WhatsApp, provider do form) |
+| `config.js` | `window.REFRAIN` (e-mail, WhatsApp e endereço da API de contato) |
 | `assets/refrain-wordmark*.svg` · `favicon.svg` | Marca |
 | `llms.txt` · `robots.txt` · `sitemap.xml` | GEO/SEO |
 
 ## Formulário em produção
 
-`contato.html` tenta `POST /api/leads` (só existe no stack local) e cai no **FormSubmit** para `contato@refrain.com.br`.
-Enquanto a caixa não existir e o FormSubmit não for ativado (o 1º envio dispara um e-mail de ativação para essa caixa), **os leads não chegam** — o usuário vê uma mensagem de erro com o e-mail. Ver `PRODUCTION-FORM.md`.
+A página envia o pedido a `https://app.refrain.com.br/api/leads`. O protocolo
+aparece após a gravação. Em caso de falha, o visitante pode tentar de novo
+ou abrir o e-mail da Refrain. Veja [o fluxo e a validação local](PRODUCTION-FORM.md).
 
 ## Local
 
