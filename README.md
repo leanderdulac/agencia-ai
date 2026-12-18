@@ -1,11 +1,11 @@
 # Refrain — Site estático (produção)
 
-Pasta publicada do marketing site da **Refrain** (agência de GEO/AEO). Fonte do rebrand: `/workspace/agencia-ai/site/`.
+Pasta publicada do marketing site da **Refrain** (agência de GEO/AEO). Para analisar o repositório, comece por [AGENTS.md](AGENTS.md). A `main` é o site publicado em https://www.refrain.com.br.
 
 - Tagline: **Seja o refrão que a IA repete.** / *Be the refrain AI repeats.*
 - Domínio canônico: **https://www.refrain.com.br** (refrain.com.br registrado em 01/10/2026 no registro.br; apex → `www`)
 - Contato: **contato@refrain.com.br** — *placeholder até a caixa de e-mail existir* (WhatsApp: a definir)
-- Idioma: **pt-BR** · Guia de marca: `/workspace/agencia-ai/marca-refrain.md`
+- Idioma: **pt-BR**
 - Paleta: Tinta `#0B1220` · Azul Refrão `#2F6BFF` · Verde Citado `#00A896` · Papel `#F7F5F1` · Impreciso `#E85D04`
 
 ## Deploy atual — GitHub Pages
@@ -45,7 +45,7 @@ Enquanto a caixa não existir e o FormSubmit não for ativado (o 1º envio dispa
 ## Local
 
 ```bash
-cd /workspace/agencia-ai-pages && python3 -m http.server 8080 --bind 127.0.0.1
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
 `start-local.sh` (API CX em :8787) espera `local-api/server.py`, que **não está nesta pasta** — o stack CX local não sobe sem ele.
