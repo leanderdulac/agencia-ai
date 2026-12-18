@@ -18,7 +18,7 @@ Tagline: "Seja o refrão que a IA repete." Idioma: pt-BR. Não invente CNPJ, end
 
 `main` é produção. O GitHub Pages publica a raiz deste repositório a cada push em `main`. Um arquivo novo na raiz fica público em `https://www.refrain.com.br`.
 
-A branch `cursor/projeto-completo-5fcf` guarda este guia e a correção dos caminhos locais do README. A `main` continua sendo o site publicado.
+Este guia e os caminhos do README fazem parte da `main`.
 
 ## Onde está o código
 
