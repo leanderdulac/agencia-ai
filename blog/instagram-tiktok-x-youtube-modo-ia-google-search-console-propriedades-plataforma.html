@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram, TikTok, X e YouTube no Modo IA do Google: como medir | Blog Refrain</title>
+  <meta name="description" content="Desde dezembro de 2026, o Google Search Console mostra cliques, impressões e grupos de consultas de IA generativa para Instagram, TikTok, X e YouTube — além de relatório unificado com o site e acesso via API. Veja como configurar e o que medir no GEO." />
+  <link rel="canonical" href="https://www.refrain.com.br/blog/instagram-tiktok-x-youtube-modo-ia-google-search-console-propriedades-plataforma.html" />
+  <meta property="og:title" content="Instagram, TikTok, X e YouTube no Modo IA do Google: como ligar suas redes ao Search Console e medir citações" />
+  <meta property="og:description" content="Desde dezembro de 2026, o Google Search Console mostra cliques, impressões e grupos de consultas de IA generativa para Instagram, TikTok, X e YouTube — além de relatório unificado com o site e acesso via API. Veja como configurar e o que medir no GEO." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.refrain.com.br/blog/instagram-tiktok-x-youtube-modo-ia-google-search-console-propriedades-plataforma.html" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Refrain" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://www.refrain.com.br/blog/instagram-tiktok-x-youtube-modo-ia-google-search-console-propriedades-plataforma.html#article",
+   "headline": "Instagram, TikTok, X e YouTube no Modo IA do Google: como ligar suas redes ao Search Console e medir citações",
+   "description": "Desde dezembro de 2026, o Google Search Console mostra cliques, impressões e grupos de consultas de IA generativa para Instagram, TikTok, X e YouTube — além de relatório unificado com o site e acesso via API. Veja como configurar e o que medir no GEO.",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-21",
+   "dateModified": "2026-12-21",
+   "author": {
+    "@type": "Person",
+    "name": "Leandro França de Mello",
+    "description": "Leandro França de Mello é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.",
+    "jobTitle": "Fundador da Refrain",
+    "url": "https://www.refrain.com.br/autor/leandro-franca-de-mello/",
+    "@id": "https://www.refrain.com.br/autor/leandro-franca-de-mello/#person",
+    "worksFor": {
+     "@id": "https://www.refrain.com.br/#organization"
+    },
+    "knowsAbout": [
+     "GEO",
+     "SEO",
+     "Google Ads",
+     "machine learning"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.refrain.com.br/#organization",
+    "name": "Refrain",
+    "url": "https://www.refrain.com.br/"
+   },
+   "mainEntityOfPage": "https://www.refrain.com.br/blog/instagram-tiktok-x-youtube-modo-ia-google-search-console-propriedades-plataforma.html",
+   "isPartOf": {
+    "@id": "https://www.refrain.com.br/blog/#blog"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.refrain.com.br/blog/instagram-tiktok-x-youtube-modo-ia-google-search-console-propriedades-plataforma.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quais redes sociais podem ser conectadas ao Google Search Console?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Atualmente, as propriedades de plataforma do Google Search Console suportam quatro redes: TikTok, Instagram, X e YouTube. Cada conta precisa ser adicionada e verificada individualmente no Search Console — ou vinculada automaticamente caso a marca já tenha reivindicado seu Search profile no Google."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O Search Console mostra visualizações de dentro do aplicativo do Instagram ou do TikTok?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. Segundo a documentação oficial do Google Search Central, as propriedades de plataforma medem apenas como o seu conteúdo aparece e recebe cliques na Busca do Google, no Discover, no Google News e nos recursos de IA generativa (Visões gerais e Modo IA) — incluindo reproduções de vídeo no próprio visualizador do Google, mas nunca o tráfego interno dos aplicativos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Como saber se meus Reels ou Shorts estão aparecendo mais nas buscas com IA do que posts comuns?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No relatório de desempenho da propriedade de plataforma, você pode usar o modo de comparação com filtro de URL: no Instagram, compare URLs contendo /p/ com URLs contendo /reels/; no YouTube, compare /watch com /shorts/. Para o recorte específico de Visões gerais e Modo IA, use o relatório dedicado de desempenho em IA generativa."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "A partir de qual data existem dados históricos para redes sociais no Search Console?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Segundo o comunicado do Google Search Central de 9 de dezembro de 2026, para propriedades de plataforma (Instagram, TikTok, X e YouTube) os dados históricos ficam disponíveis a partir da data em que a propriedade foi verificada no Search Console — por isso vale conectar e verificar suas contas o quanto antes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Conectar as redes ao Search Console substitui monitorar ChatGPT, Perplexity e Gemini?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. O Search Console cobre apenas o ecossistema do Google (Busca, Visões gerais de IA, Modo IA, Discover e Google News) e não exibe posição média nem quebra por consulta individual nos relatórios de IA generativa. Para saber se a sua marca e seus perfis são citados no ChatGPT, no Perplexity e no Gemini, é necessário rodar testes periódicos de prompts de compra nesses motores."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { 950: '#0B1220', 900: '#0f1218', 800: '#161b22', 700: '#1e2530', 600: '#2a3341' },
+            cyan: { DEFAULT: '#2F6BFF', dim: '#2557d6' },
+            teal: { DEFAULT: '#00A896' },
+            cream: { DEFAULT: '#F7F5F1' },
+            warn: { DEFAULT: '#E85D04' },
+            mist: '#a8b2c1',
+            snow: '#e8ecf1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          boxShadow: { 'glow-sm': '0 0 20px rgba(47,107,255,0.2)', glow: '0 0 40px rgba(47,107,255,0.15)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B1220; color: #e8ecf1; }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); }
+    .card-border { border: 1px solid rgba(42,51,65,0.9); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(47,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .field-error { border-color: #E85D04 !important; }
+    .error-msg { color: #E85D04; font-size: 0.75rem; margin-top: 0.35rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+<script src="https://app.refrain.com.br/hub/refrain-1b85fe/geo.js" async></script>
+</head>
+<body class="font-sans antialiased">
+  <style>
+    .prose-r h2 { font-size:1.5rem; font-weight:700; color:#e8ecf1; margin-top:2.5rem; margin-bottom:.75rem; }
+    .prose-r p { color:#c9d1dc; line-height:1.75; margin-top:1rem; }
+    .prose-r ul, .prose-r ol { color:#c9d1dc; margin-top:1rem; padding-left:1.25rem; line-height:1.75; }
+    .prose-r ul { list-style:disc; } .prose-r ol { list-style:decimal; }
+    .prose-r a { color:#2F6BFF; text-decoration:underline; }
+    .prose-r table { width:100%; margin-top:1.25rem; border-collapse:collapse; font-size:.9rem; }
+    .prose-r th, .prose-r td { border:1px solid rgba(42,51,65,0.9); padding:.6rem .75rem; text-align:left; vertical-align:top; color:#c9d1dc; }
+    .prose-r th { background:#161b22; color:#e8ecf1; }
+    .prose-r code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:#161b22; padding:.1rem .3rem; border-radius:.25rem; }
+  </style>
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-charcoal-600/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <img src="../assets/refrain-wordmark.svg" alt="Refrain" width="119" height="32" class="h-8 w-auto" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="../servicos.html" class="hover:text-cyan transition">Serviços</a>
+        <a href="../metodologia.html" class="hover:text-cyan transition">Metodologia</a>
+        <a href="../case-climatewise.html" class="hover:text-cyan transition">Case</a>
+        <a href="../orcamento.html" class="hover:text-cyan transition">Diagnóstico</a>
+        <a href="../index.html#pacotes" class="hover:text-cyan transition">Pacotes</a>
+        <a href="../precos.html" class="hover:text-cyan transition">Preços</a>
+        <a href="./" class="text-cyan">Blog</a>
+        <a href="../contato.html" class="hover:text-cyan transition">Contato</a>
+      </nav>
+      <a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition shadow-glow-sm">Diagnóstico rápido</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 pb-20 sm:pt-32 grid-bg">
+      <article class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-cyan font-mono text-xs uppercase tracking-widest mb-3"><a href="./" class="hover:underline">Blog</a> · 21 de dezembro de 2026</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-snow tracking-tight">Instagram, TikTok, X e YouTube no Modo IA do Google: como ligar suas redes ao Search Console e medir citações</h1>
+        <div class="prose-r">
+        <p><strong>Resposta direta:</strong> desde 1º de dezembro de 2026, o Google Search Console passou a mostrar como os seus perfis do <strong>Instagram, TikTok, X e YouTube</strong> aparecem nas <strong>Visões gerais criadas por IA</strong> e no <strong>Modo IA</strong> do Google — com cliques, impressões, CTR, grupos de consultas e um relatório unificado que soma site e redes sociais da mesma marca. Em 9 de dezembro de 2026, esses mesmos dados também entraram na Search Console API e na exportação para o BigQuery.</p>
+
+        <p>Para PMEs digitais, SaaS, clínicas, e-commerces e instituições de ensino no Brasil, isso muda uma rotina antiga: GEO não acontece só nas páginas do seu domínio. O próprio Google confirmou no <a href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation" rel="noopener">Search Central Blog</a> que a busca média no Modo IA já tem o <strong>triplo do tamanho</strong> de uma busca tradicional, que <strong>1 em cada 5 buscas no Modo IA</strong> no mundo usa voz, imagem ou documento, e que posts e vídeos publicados em redes sociais entram diretamente nas respostas geradas por IA.</p>
+
+        <h2>Quais redes sociais entram no Search Console — e o que ele mede (ou não mede)?</h2>
+
+        <p>Em julho de 2026, o Google lançou as <strong>propriedades de plataforma</strong> (<em>platform properties</em>) no Search Console. Em 1º de dezembro de 2026, o <a href="https://developers.google.com/search/docs/monitor-debug/analyze-social-video-content" rel="noopener">guia oficial do Google Search Central</a> foi atualizado para incluir o desempenho dessas contas nos recursos de IA generativa da Busca.</p>
+
+        <p>Hoje, quatro plataformas são suportadas: <strong>TikTok, Instagram, X e YouTube</strong>. Vale deixar claro o limite da medição desde o início:</p>
+
+        <ul>
+          <li><strong>O que o Search Console mede:</strong> impressões, cliques e CTR dos seus posts, Reels, Shorts, vídeos e perfis quando aparecem na Busca do Google, no Discover, no Google News, nas Visões gerais de IA e no Modo IA — inclusive quando o usuário dá play no seu vídeo dentro do próprio visualizador de vídeo do Google.</li>
+          <li><strong>O que ele NÃO mede:</strong> visualizações, curtidas ou alcance orgânico dentro dos aplicativos do Instagram, TikTok, X ou YouTube. É uma lente exclusiva sobre o tráfego e as citações vindos do Google.</li>
+        </ul>
+
+        <h2>O que mudou em dezembro de 2026 nos relatórios de IA generativa e na API?</h2>
+
+        <p>Até novembro de 2026, quem ligava uma conta social ao Search Console via apenas o desempenho geral na Busca, no Discover e no Google News. Com as atualizações de 1º e 9 de dezembro de 2026, quatro recursos novos entraram no painel e na API:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Recurso no Search Console</th>
+              <th>O que mostra para redes sociais</th>
+              <th>Quando usar no GEO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Relatório Insights (grupos de consultas de IA)</strong></td>
+              <td>Agrupa os temas de buscas onde respostas de IA generativa incluíram link para o seu perfil/post, exibindo impressões totais e <em>impression share</em> em 5 faixas (de 0–20% até 80–100%).</td>
+              <td>Descobrir em quais temas comerciais seus vídeos e posts já são citados — e onde existem lacunas.</td>
+            </tr>
+            <tr>
+              <td><strong>Desempenho em IA generativa</strong></td>
+              <td>Cliques, impressões e CTR ao longo do tempo por URL (post ou vídeo), país, dispositivo e data nas Visões gerais, no Modo IA e em recursos de IA no Discover.</td>
+              <td>Medir quais conteúdos sociais realmente levam visitas qualificadas vindas das respostas de IA.</td>
+            </tr>
+            <tr>
+              <td><strong>Grupos de propriedades (<em>property groups</em>)</strong></td>
+              <td>Unifica automaticamente site + perfis verificados da mesma marca em duas visões: alcance total na Busca e recorte de IA generativa com a contribuição de cada canal (em liberação gradual).</td>
+              <td>Provar para a diretoria quanto da visibilidade em IA vem do site versus YouTube, Instagram, TikTok e X.</td>
+            </tr>
+            <tr>
+              <td><strong>Search Console API + BigQuery (09/12/2026)</strong></td>
+              <td>Permite consultar propriedades de plataforma via <code>siteUrl</code> com prefixo <code>sc-creator-profile:</code>, <code>scope: "generativeAi"</code> e metadados de <code>platform</code> e <code>handle</code> em <code>sites.list</code>.</td>
+              <td>Automatizar dashboards semanais que cruzam site + redes sociais sem exportação manual.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>Se você já acompanha esses números para o domínio principal — como mostramos nos guias sobre <a href="search-console-cliques-ctr-modo-ia-visoes-gerais-grupos-de-consultas-participacao.html">cliques e CTR do Modo IA no Search Console</a> e sobre <a href="api-search-console-dados-modo-ia-visoes-gerais-relatorio-semanal.html">automação pela API do Search Console</a> —, o ganho agora é enxergar a sua pegada completa de marca, e não apenas o site.</p>
+
+        <h2>Como ligar Instagram, TikTok, X e YouTube ao Search Console passo a passo?</h2>
+
+        <p>O ponto mais importante antes de começar é o relógio dos dados históricos: segundo o <a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener">anúncio oficial de 9 de dezembro de 2026</a>, para propriedades de plataforma o histórico fica disponível <strong>a partir da data em que a propriedade é verificada no Search Console</strong>. Quem deixar para verificar daqui a três meses começa do zero naquela data.</p>
+
+        <ol>
+          <li><strong>Adicione e verifique cada conta no Search Console:</strong> inclua individualmente os perfis oficiais da empresa no YouTube, Instagram, TikTok e X. (Se a marca já reivindicou o <em>Search profile</em> no Google, as contas verificadas lá são adicionadas automaticamente como propriedades no Search Console.)</li>
+          <li><strong>Aguarde alguns dias pela coleta inicial:</strong> o Google informa que uma propriedade recém-adicionada leva alguns dias para começar a exibir dados de Busca e IA generativa.</li>
+          <li><strong>Verifique se o grupo de propriedades apareceu no seletor:</strong> quando site e contas sociais verificadas pertencem à mesma marca, o Search Console organiza tudo em um <em>property group</em> (recurso em liberação gradual).</li>
+          <li><strong>Conecte à API se você já tem painel semanal:</strong> chame <code>sites.list</code> para obter o <code>siteUrl</code> no formato <code>sc-creator-profile:</code> de cada rede e passe <code>"scope": "generativeAi"</code> na <code>searchanalytics.query</code>. Note que adicionar ou remover propriedades de plataforma ainda precisa ser feito pela interface, não pela API.</li>
+        </ol>
+
+        <h2>Como usar esses dados na prática para aparecer mais no Modo IA?</h2>
+
+        <p>Conectar as contas é só o passo zero. A documentação do Google Search Central destaca quatro análises rápidas que funcionam bem para equipes enxutas no Brasil:</p>
+
+        <ul>
+          <li><strong>Comparar formatos por padrão de URL:</strong> no relatório de desempenho, use o modo de comparação para medir no Instagram <code>/p/</code> contra <code>/reels/</code> e, no YouTube, <code>/watch</code> contra <code>/shorts/</code>. Assim uma clínica ou e-commerce descobre se vídeos curtos respondendo dúvidas específicas geram mais impressões em IA do que carrosséis ou vídeos longos — complementando o que já vimos sobre <a href="youtube-fonte-mais-citada-visoes-gerais-modo-ia-vale-fazer-video-geo.html">o peso do YouTube nas Visões gerais</a>.</li>
+          <li><strong>Usar o filtro de 24 horas para picos repentinos:</strong> o filtro de 24h mostra quando um vídeo no TikTok ou no YouTube começa a puxar buscas no Google no dia seguinte à publicação. Quando isso acontece, vale criar uma página de resposta no site sobre a mesma pergunta e reforçar o tema nas outras redes.</li>
+          <li><strong>Cruzar lacunas entre redes e site:</strong> no cartão de grupos de consultas de IA generativa do relatório Insights, veja em quais temas um Reel ou vídeo do YouTube já aparece, mas o seu site ainda não tem página dedicada (ou vice-versa). Um SaaS B2B, por exemplo, pode transformar um vídeo de demonstração que já ganha impressões no Modo IA em uma página técnica com tabela comparativa e FAQ.</li>
+          <li><strong>Usar anotações ao ajustar títulos e legendas:</strong> sempre que você reescrever o título de um vídeo no YouTube ou a legenda de um post no TikTok/Instagram para responder melhor a uma pergunta real de busca, adicione uma anotação com a data no Search Console para conferir o impacto real nas semanas seguintes.</li>
+        </ul>
+
+        <h2>O que o Search Console ainda não mostra — e como complementar no seu GEO?</h2>
+
+        <p>Mesmo com o avanço de dezembro de 2026, há três limitações que toda empresa precisa considerar antes de tomar decisões olhando apenas para o Search Console:</p>
+
+        <ul>
+          <li><strong>Só mede o Google:</strong> o painel não informa se seus vídeos, posts ou páginas estão sendo citados no <strong>ChatGPT</strong>, no <strong>Perplexity</strong> ou em conversas diretas no <strong>Gemini</strong> fora da Busca.</li>
+          <li><strong>Sem posição média nem consulta individual em IA generativa:</strong> nos relatórios de IA generativa (tanto na interface quanto na API com <code>scope=generativeAi</code>), o Google não exibe posição média nem a lista detalhada de cada prompt individual — apenas grupos de consultas no Insights e métricas agregadas por página/URL, país, dispositivo e data.</li>
+          <li><strong>Não separa ganho editorial de erro técnico fora do Google:</strong> se um concorrente aparece na sua frente no ChatGPT ou no Perplexity porque seu site bloqueia robôs de busca de IA ou não tem resposta estruturada, o Search Console das redes sociais não vai acusar esse problema.</li>
+        </ul>
+
+        <p>O caminho mais seguro é combinar as duas frentes: usar as propriedades de plataforma do Search Console para acompanhar o desempenho real do seu site + Instagram, TikTok, X e YouTube no Modo IA do Google, e rodar medições periódicas com perguntas reais de compra no ChatGPT, no Perplexity e no Gemini.</p>
+
+        <h2>Perguntas frequentes</h2>
+
+        <h3>Quais redes sociais podem ser conectadas ao Google Search Console?</h3>
+        <p>Atualmente, as propriedades de plataforma do Google Search Console suportam quatro redes: TikTok, Instagram, X e YouTube. Cada conta precisa ser adicionada e verificada individualmente no Search Console — ou vinculada automaticamente caso a marca já tenha reivindicado seu Search profile no Google.</p>
+
+        <h3>O Search Console mostra visualizações de dentro do aplicativo do Instagram ou do TikTok?</h3>
+        <p>Não. Segundo a documentação oficial do Google Search Central, as propriedades de plataforma medem apenas como o seu conteúdo aparece e recebe cliques na Busca do Google, no Discover, no Google News e nos recursos de IA generativa (Visões gerais e Modo IA) — incluindo reproduções de vídeo no próprio visualizador do Google, mas nunca o tráfego interno dos aplicativos.</p>
+
+        <h3>Como saber se meus Reels ou Shorts estão aparecendo mais nas buscas com IA do que posts comuns?</h3>
+        <p>No relatório de desempenho da propriedade de plataforma, você pode usar o modo de comparação com filtro de URL: no Instagram, compare URLs contendo /p/ com URLs contendo /reels/; no YouTube, compare /watch com /shorts/. Para o recorte específico de Visões gerais e Modo IA, use o relatório dedicado de desempenho em IA generativa.</p>
+
+        <h3>A partir de qual data existem dados históricos para redes sociais no Search Console?</h3>
+        <p>Segundo o comunicado do Google Search Central de 9 de dezembro de 2026, para propriedades de plataforma (Instagram, TikTok, X e YouTube) os dados históricos ficam disponíveis a partir da data em que a propriedade foi verificada no Search Console — por isso vale conectar e verificar suas contas o quanto antes.</p>
+
+        <h3>Conectar as redes ao Search Console substitui monitorar ChatGPT, Perplexity e Gemini?</h3>
+        <p>Não. O Search Console cobre apenas o ecossistema do Google (Busca, Visões gerais de IA, Modo IA, Discover e Google News) e não exibe posição média nem quebra por consulta individual nos relatórios de IA generativa. Para saber se a sua marca e seus perfis são citados no ChatGPT, no Perplexity e no Gemini, é necessário rodar testes periódicos de prompts de compra nesses motores.</p>
+
+        <h2>Fontes</h2>
+        <ul>
+          <li><a href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation" rel="noopener">Google Search Central Blog (01/12/2026) — How to be heard within the AI search conversation</a></li>
+          <li><a href="https://developers.google.com/search/docs/monitor-debug/analyze-social-video-content" rel="noopener">Google Search Central Documentation (atualizada em 01/12/2026) — Analyze your social and video platform content performance in Search Console</a></li>
+          <li><a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener">Google Search Central Blog (09/12/2026) — Generative AI performance data and platform properties in the Search Console API</a></li>
+        </ul>
+        </div>
+        <div class="mt-12 rounded-2xl card-border bg-charcoal-800 p-6">
+          <p class="text-snow font-semibold text-lg">Quer saber como sua marca aparece hoje no ChatGPT, no Perplexity e no Gemini — além do Google?</p>
+          <p class="mt-2 text-mist text-sm">O Gabarito GEO da Refrain testa perguntas reais do seu mercado nos principais motores de IA, separa menções de citações com link e entrega score, gaps técnicos e checklist priorizado em minutos. R$ 497, pagamento único.</p>
+          <div class="mt-4 flex flex-wrap gap-3"><a href="../precos.html" class="text-sm font-medium px-4 py-2 rounded-lg bg-cyan text-charcoal-950 hover:bg-cyan-dim transition">Ver preços do Gabarito</a><a href="../orcamento.html" class="text-sm font-medium px-4 py-2 rounded-lg border border-charcoal-600 text-snow hover:border-cyan/40 hover:text-cyan transition">Fazer diagnóstico rápido</a></div>
+        </div>
+      
+        <aside class="mt-12 p-5 rounded-xl border border-white/10 bg-white/5" aria-label="Sobre o autor">
+          <p class="text-snow font-semibold">Sobre o autor</p>
+          <p class="mt-2 text-sm text-mist"><a href="/autor/leandro-franca-de-mello/" class="text-cyan hover:underline">Leandro França de Mello</a> é Google Developer, engenheiro de ML e foi um dos pioneiros em Google Ads e campanhas de SEO no início dos anos 2000. Fundou a Refrain conjugando essas competências pra criar uma agência 100% automatizada de GEO e com alcance mundial.</p>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-charcoal-700 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-8">
+      <div>
+        <a href="../index.html" class="inline-block" aria-label="Refrain — início"><img src="../assets/refrain-wordmark.svg" alt="Refrain" width="104" height="28" class="h-7 w-auto" /></a>
+        <p class="mt-2 text-sm text-mist max-w-xs">Seja o refrão que a IA repete. GEO + Caçador de Citações.</p>
+        <p class="mt-2 text-sm text-mist"><a href="mailto:contato@refrain.com.br" class="hover:text-cyan">contato@refrain.com.br</a></p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-mist">
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Site</p>
+          <a href="../servicos.html" class="block hover:text-cyan">Serviços</a>
+          <a href="../metodologia.html" class="block hover:text-cyan">Metodologia</a>
+          <a href="../case-climatewise.html" class="block hover:text-cyan">Case</a>
+          <a href="../orcamento.html" class="block hover:text-cyan">Diagnóstico</a>
+          <a href="../precos.html" class="block hover:text-cyan">Preços</a>
+          <a href="./" class="block hover:text-cyan">Artigos</a>
+          <a href="/estudos/quem-as-ias-citam-no-brasil/" class="block hover:text-cyan">Estudo: quem as IAs citam</a>
+          <a href="/autor/leandro-franca-de-mello/" class="block hover:text-cyan">Autor</a>
+          <a href="../contato.html" class="block hover:text-cyan">Contato</a>
+          <a href="../portal.html" class="block hover:text-cyan">Portal</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-snow font-medium text-xs uppercase tracking-wider">Legal</p>
+          <a href="../privacidade.html" class="block hover:text-cyan">Privacidade</a>
+          <a href="../termos.html" class="block hover:text-cyan">Termos</a>
+          <a href="../llms.txt" class="block hover:text-cyan font-mono text-xs">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-charcoal-700 text-xs text-mist/50">
+      © 2026 Refrain · Leandro França de Mello
+    </div>
+  </footer>
+<script src="https://app.refrain.com.br/chat-widget.js" async></script>
+</body>
+</html>
