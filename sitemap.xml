@@ -47,9 +47,15 @@
   </url>
   <url>
     <loc>https://www.refrain.com.br/blog/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.refrain.com.br/blog/ia-menciona-sua-marca-sem-link-chatgpt-perplexity-como-corrigir.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.refrain.com.br/blog/geo-para-saas-b2b-como-aparecer-no-chatgpt-e-perplexity.html</loc>
